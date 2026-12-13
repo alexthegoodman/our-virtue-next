@@ -160,7 +160,7 @@ export default function Home() {
           See what&rsquo;s inside
         </button>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
+        {/* <form className={styles.form} onSubmit={handleSubmit}>
           <label htmlFor="email" className={styles.label}>
             Enter your email to begin
           </label>
@@ -247,7 +247,11 @@ export default function Home() {
           <p className={styles.fineprint}>
             Get verses to your inbox every 3 days. You can set a password anytime from your profile.
           </p>
-        </form>
+        </form> */}
+
+        <button className={styles.submit} onClick={handleSkip} type="button">
+          Enter Our Virtue
+        </button>
 
         <div className={styles.stats}>
           <span>{totalPoems} Poems</span>
@@ -257,9 +261,9 @@ export default function Home() {
           <span>10 Languages</span>
         </div>
 
-        <button className={styles.skip} onClick={handleSkip} type="button">
+        {/* <button className={styles.skip} onClick={handleSkip} type="button">
           Skip and continue without email
-        </button>
+        </button> */}
       </div>
 
       <WhatsInsideModal

@@ -87,11 +87,12 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
           </Link>
           <div className={styles.navLinks}>
             <Link href="/select-language">Poems</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/poverty-data">Poverty Data</Link>
-            <Link href="/free-book">Free Book</Link>
+            {/* <Link href="/free-book">Free Book</Link>
             <Link href="/churches">
               Churches <span className={styles.badge}>New</span>
-            </Link>
+            </Link> */}
             {user && user.isAdmin && (
               <Link href="/admin/book-requests">Book Requests</Link>
             )}
@@ -149,14 +150,20 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
         <div className={styles.mobileMenu}>
           <div className={styles.mobileNavLinks}>
             <span
-              // href="/select-language"
-              // onPressEnd={() => setIsMobileMenuOpen(false)}
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 router.push("/select-language");
               }}
             >
               Poems
+            </span>
+            <span
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                router.push("/blog");
+              }}
+            >
+              Blog
             </span>
             <span
               // href="/poverty-data"
@@ -168,9 +175,7 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
             >
               Poverty Data
             </span>
-            <span
-              // href="/free-book"
-              // onPressEnd={() => setIsMobileMenuOpen(false)}
+            {/* <span
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 router.push("/free-book");
@@ -179,15 +184,13 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
               Free Book
             </span>
             <span
-              // href="/churches"
-              // onPressEnd={() => setIsMobileMenuOpen(false)}
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 router.push("/churches");
               }}
             >
               Churches <span className={styles.badge}>New</span>
-            </span>
+            </span> */}
             {user && user.isAdmin && (
               <span
                 // href="/admin/book-requests"

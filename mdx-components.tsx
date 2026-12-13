@@ -1,9 +1,9 @@
 import type { MDXComponents } from "mdx/types";
-import PoemLayout from "@/components/PoemLayout";
+import MdxWrapper from "@/components/MdxWrapper";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     ...components,
-    wrapper: ({ children }) => <PoemLayout>{children}</PoemLayout>,
+    wrapper: ({ children }) => <MdxWrapper>{children}</MdxWrapper>,
   };
 }
