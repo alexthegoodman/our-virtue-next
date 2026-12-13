@@ -4,9 +4,18 @@ import { blogPosts } from "@/content/blogPosts";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Blog | Our Virtue",
+  title: "Blog",
   description:
     "Reflections on faith, culture, and current events from Our Virtue's poetic perspective.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    title: "Blog | Our Virtue",
+    description:
+      "Reflections on faith, culture, and current events from Our Virtue's poetic perspective.",
+    url: "/blog",
+  },
 };
 
 export default function BlogIndexPage() {

@@ -4,6 +4,7 @@ import { poemList } from "@/content/poems";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
+import NextLink from "next/link";
 import styles from "./PrimaryLayout.module.css";
 import { Link } from "react-aria-components";
 import { useAuth } from "@/contexts/AuthContext";
@@ -93,6 +94,10 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
               <div className={styles.poemList}>
                 <ul>
                   {currentPoems?.map((poem, i) => {
+                    const finalPath =
+                      currentLanguage === "en"
+                        ? poem.path
+                        : `/${currentLanguage}${poem.path}`;
                     return (
                       <li
                         key={`poem${i}`}
@@ -101,9 +106,17 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
                             ? styles.selected
                             : ""
                         }
-                        onClick={() => handlePoemClick(poem.path)}
                       >
-                        {poem.title}
+                        <NextLink
+                          href={finalPath}
+                          style={{
+                            display: "block",
+                            color: "inherit",
+                            textDecoration: "none",
+                          }}
+                        >
+                          {poem.title}
+                        </NextLink>
                       </li>
                     );
                   })}

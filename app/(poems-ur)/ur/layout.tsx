@@ -2,10 +2,8 @@ import CategoryLayout from "@/components/CategoryLayout";
 
 export default function PoemsLayout({ children = null }) {
   return (
-    <>
-      <CategoryLayout>
-        {children}
-      </CategoryLayout>
-    </>
+    <div lang="ur" dir="rtl">
+      <CategoryLayout>{children}</CategoryLayout>
+    </div>
   );
 }

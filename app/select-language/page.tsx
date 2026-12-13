@@ -1,7 +1,15 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import type { Metadata } from "next";
+import Link from "next/link";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Select Language",
+  description:
+    "Read Our Virtue in 10 languages: English, Arabic, Bengali, Spanish, French, Hindi, Indonesian, Korean, Urdu, and Chinese.",
+  alternates: {
+    canonical: "/select-language",
+  },
+};
 
 const languages = [
   { code: "en", name: "English", nativeName: "English" },
@@ -17,33 +25,32 @@ const languages = [
 ];
 
 export default function SelectLanguage() {
-  const router = useRouter();
-
-  const handleLanguageSelect = (languageCode: string) => {
-    if (languageCode === "en") {
-      router.push("/salvation/believe-in-god");
-    } else {
-      router.push(`/${languageCode}/salvation/believe-in-god`);
-    }
-  };
-
   return (
     <div className={styles.container}>
       <div className={styles.content}>
         <h1 className={styles.title}>Select Your Language</h1>
         <p className={styles.subtitle}>Choose a language to read Our Virtue</p>
-        
+
         <div className={styles.languageGrid}>
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              className={styles.languageCard}
-              onClick={() => handleLanguageSelect(language.code)}
-            >
-              <div className={styles.languageName}>{language.name}</div>
-              <div className={styles.languageNative}>{language.nativeName}</div>
-            </button>
-          ))}
+          {languages.map((language) => {
+            const href =
+              language.code === "en"
+                ? "/salvation/believe-in-god"
+                : `/${language.code}/salvation/believe-in-god`;
+
+            return (
+              <Link
+                key={language.code}
+                href={href}
+                hrefLang={language.code}
+                className={styles.languageCard}
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <div className={styles.languageName}>{language.name}</div>
+                <div className={styles.languageNative}>{language.nativeName}</div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

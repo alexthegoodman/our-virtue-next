@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowSquareOut } from "@phosphor-icons/react";
 import { blogPosts } from "@/content/blogPosts";
+import JsonLd from "./JsonLd";
+import { SITE_NAME, SITE_URL, getAbsoluteUrl } from "@/lib/seo";
 import styles from "./BlogPostLayout.module.css";
 
 interface BlogPostLayoutProps {
@@ -15,9 +17,40 @@ export default function BlogPostLayout({ children }: BlogPostLayoutProps) {
   const pathname = usePathname();
   const slug = pathname?.replace(/^\/blog\/?/, "").replace(/\/$/, "");
   const post = blogPosts.find((p) => p.slug === slug);
+  const postUrl = post ? getAbsoluteUrl(`/blog/${post.slug}`) : undefined;
 
   return (
     <div className={styles.container}>
+      {post && postUrl && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.publishedAt,
+            dateModified: post.publishedAt,
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": postUrl,
+            },
+            url: postUrl,
+            author: {
+              "@type": "Person",
+              name: "Alex Woodman",
+            },
+            publisher: {
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: {
+                "@type": "ImageObject",
+                url: `${SITE_URL}/logo.png`,
+              },
+            },
+          }}
+        />
+      )}
       <Link href="/blog" className={styles.backLink}>
         <ArrowLeft size={16} />
         Back to Our Virtue Blog

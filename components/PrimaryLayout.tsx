@@ -79,10 +79,10 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
       <header className={styles.header}>
         <div className={styles.left}>
           <Link href="/" className={styles.brand}>
-            <img src="/logo.png" alt="Our Virtue Logo" />
+            <img src="/logo.png" alt="Our Virtue Logo" width={40} height={40} />
             <div className={styles.brandText}>
-              <h1>Our Virtue</h1>
-              <h2>An Introduction to God</h2>
+              <span className={styles.brandTitle}>Our Virtue</span>
+              <span className={styles.brandSubtitle}>An Introduction to God</span>
             </div>
           </Link>
           <div className={styles.navLinks}>
