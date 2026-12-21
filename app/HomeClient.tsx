@@ -141,15 +141,32 @@ export default function Home() {
           Email is offered to grow the community. Thank you.
         </p> */}
 
-        <p className={styles.copy}>
+        {/* <p className={styles.copy}>
           Are you looking for friends who share a faith in Jesus Christ? Do you crave
           a spiritual movement that emphasizes Jesus&apos; greatest teachings? Whether that
           be giving away all your belongings, or making peace in the face of violence,
           or loving your enemies. At Our Virtue meetings, we are focused on the Gospel, but place
           less emphasis on the other books in the Bible. <br />If this appeals to you, Welcome!<br />
-          {/* You may enter your email below to connect and read our book which reiterates many of Jesus teachings
-          for the sake of clarity and strength. */}
           Enter your email below to join a small group of regular people from all walks of life, living out Jesus&apos; teachings together. You&apos;ll also get access to our book, which explores many of these ideas further.
+        </p> */}
+
+        {/* <p className={styles.copy}>
+          Hey there, friend! <br />
+          Our Virtue is a faith for those who believe Jesus Christ is the Son of God, <br /> yet we are far from traditional.<br />
+          We believe Jesus genuinely wants us to give everything away and follow him. We believe he wants us
+          to make peace in the face of violence, and we believe in loving our enemies. We don&rsquo;t consider these to be radical or
+          extreme beliefs. <br /> 
+          Many people find these views to be &ldquo;heretical&rdquo; or &ldquo;incorrect&rdquo;. <br />Read on and decide for yourself!
+        </p> */}
+
+        <p className={styles.copy}>
+          Our God is greater than all things,<br />
+
+          He exalts the humble and the small,<br />
+
+          He brings the poor up from down low,<br />
+
+          and brings the lost into the light
         </p>
 
         <button
@@ -157,7 +174,7 @@ export default function Home() {
           onClick={() => setShowModal(true)}
           type="button"
         >
-          See what&rsquo;s inside
+          See what&rsquo;s in the book
         </button>
 
         {/* <form className={styles.form} onSubmit={handleSubmit}>
@@ -284,24 +301,25 @@ export default function Home() {
           Alex Woodman
         </h2>
         <p className={styles.aboutCopy}>
-          I didn&rsquo;t arrive at this book through study. I arrived at it
-          through fire. Across my life I&rsquo;ve walked through real
-          suffering - loss, uncertainty, seasons where faith was the
+          I didn&rsquo;t arrive at this book merely through study. I arrived at it
+          through fire and revelation. Across my life I&rsquo;ve walked through real
+          suffering - trauma, loss, and times where faith was the
           only thing left to hold onto. And in that fire, God kept showing
-          up: answered prayers with no reasonable explanation, moments too
-          specific and too timed to call coincidence. I can only call them
-          miracles.
+          up: answered prayers in ways that no angel could, miracles too
+          specific and too timed to call coincidence. And He spoke to me for 6 years 
+          through His Son, Jesus Christ, in ways which no angel can hijack.
         </p>
         <p className={styles.aboutCopy}>
           Our Virtue grew out of those years. It isn&rsquo;t a theory about
-          God - it&rsquo;s a record of what happened when I gave
-          everything away and trusted Him with the rest.
+          God - it&rsquo;s an introduction to God, built on a life of devotion.
+          The Gospel remains our only Holy Book. Our Virtue is merely one path
+          to the Gospel.
         </p>
         <p className={styles.aboutCopy}>
           Now I&rsquo;m building something bigger than a book: a real
           community of faithful believers living out Jesus&rsquo; teachings
-          together, in person, online, and in the quiet daily choices
-          between. If that&rsquo;s you, I&rsquo;d love to have you along.
+          together, in person, online, and in the daily choices
+          between. If that&rsquo;s you, I&rsquo;d love to have you.
         </p>
         <span className={styles.aboutSignature}>
           &mdash; Alex, Founder of Our Virtue
