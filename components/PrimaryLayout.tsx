@@ -96,12 +96,12 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
             {user && user.isAdmin && (
               <Link href="/admin/book-requests">Book Requests</Link>
             )}
-            {/* <SearchBar
-              showButton={true}
-              buttonText="Search poems"
+            <SearchBar
               currentLanguage={currentLanguage}
-              placeholder="Search in natural language..."
-            /> */}
+              buttonText="Search poems"
+              placeholder="Search poems, phrases, or verses..."
+              enableShortcut={true}
+            />
           </div>
         </div>
         <div className={styles.right}>
@@ -204,14 +204,16 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
               </span>
             )}
           </div>
-          {/* <div className={styles.mobileSearchContainer}>
+          <div className={styles.mobileSearchContainer}>
             <SearchBar
-              showButton={true}
-              buttonText="Search poems"
               currentLanguage={currentLanguage}
-              placeholder="Search in natural language..."
+              buttonText="Search poems"
+              placeholder="Search poems, phrases, or verses..."
+              enableShortcut={false}
+              fullWidth={true}
+              onNavigate={() => setIsMobileMenuOpen(false)}
             />
-          </div> */}
+          </div>
           <div className={styles.mobileAuth}>
             {user ? (
               <div className={styles.userSection}>
