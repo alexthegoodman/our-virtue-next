@@ -6,6 +6,7 @@ import { Cormorant_Garamond } from "next/font/google";
 import posthog from "posthog-js";
 import { poemList } from "@/content/poems";
 import WhatsInsideModal from "@/components/WhatsInsideModal";
+import SocialQuotes from "@/components/SocialQuotes";
 import * as fpixel from "@/lib/fpixel";
 import { useAuth } from "@/contexts/AuthContext";
 import { getCategoryDisplayName } from "@/lib/churchCategories";
@@ -288,6 +289,8 @@ export default function Home() {
         onClose={() => setShowModal(false)}
       />
     </div>
+
+    <SocialQuotes serifClassName={serif.className} />
 
     <section className={styles.about}>
       <div className={styles.aboutFrame}>
