@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Cormorant_Garamond } from "next/font/google";
 import posthog from "posthog-js";
@@ -291,6 +292,48 @@ export default function Home() {
     </div>
 
     <SocialQuotes serifClassName={serif.className} />
+
+    <section className={styles.mapSection} aria-labelledby="poverty-map-heading">
+      <div className={styles.mapFrame}>
+        <span className={styles.mapKicker}>Poverty Data Repository</span>
+        <h2
+          id="poverty-map-heading"
+          className={`${styles.mapHeading} ${serif.className}`}
+        >
+          See Where the Need Is Greatest
+        </h2>
+        <p className={styles.mapCopy}>
+          Explore our interactive regional map of Africa covering poverty,
+          health, mortality, agriculture, and economic opportunity &mdash;
+          complete with verified sources, full data tables, and original
+          citations.
+        </p>
+
+        <Link
+          href="/poverty-data/map"
+          className={styles.mapPreviewLink}
+          aria-label="Open the interactive Africa Regional Poverty Map"
+        >
+          <img
+            src="/geo/map2.png"
+            alt="Preview of the interactive Africa Regional Poverty Map showing regional choropleth shading and Central Africa data panel"
+            className={styles.mapPreviewImage}
+          />
+          <span className={styles.mapPreviewHint}>
+            Open interactive map &rarr;
+          </span>
+        </Link>
+
+        <div className={styles.mapActions}>
+          <Link href="/poverty-data/map" className={styles.mapPrimaryCta}>
+            Explore the Poverty Map
+          </Link>
+          <Link href="/poverty-data" className={styles.mapSecondaryLink}>
+            Browse the data repository
+          </Link>
+        </div>
+      </div>
+    </section>
 
     <section className={styles.about}>
       <div className={styles.aboutFrame}>

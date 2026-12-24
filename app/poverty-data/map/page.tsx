@@ -53,10 +53,10 @@ export default function PovertyMapPage() {
       {/* Compact Editorial Header */}
       <header className={styles.header}>
         <div className={styles.headerLeft}>
-          <Link href="/poverty-data" className={styles.backLink}>
+          {/* <Link href="/poverty-data" className={styles.backLink}>
             <ArrowLeft size={15} />
             Back to Poverty Data Repository
-          </Link>
+          </Link> */}
           <h1 className={styles.title}>Africa Regional Poverty Map</h1>
           <p className={styles.subtitle}>
             Explore crowdsourced poverty, health, agricultural, and economic
