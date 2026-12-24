@@ -20,6 +20,35 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: "scripture-under-bamboo-stalks",
+    title:
+      "Scripture Under Bamboo Stalks: Audio Bibles, Courage, and Carrying the Word",
+    subtitle:
+      "Reflecting on the surge of Bible apps and solar-powered audio Scripture across Africa through Our Virtue’s poems on modern tools, enduring affliction, literacy, and serving the poor.",
+    publishedAt: "2026-12-24",
+    readingTime: "8 min read",
+    excerpt:
+      "From forty worshipers meeting under bamboo stalks in rural Nigeria to translators laboring from hideouts, how should believers view technology, literacy, and sacrifice in spreading Scripture? Our Virtue’s poems on modern tools, endurance, and caring for the poor offer a grounded answer.",
+    sourceArticle: {
+      title: "Use of Bible Apps Surges in Africa",
+      publication: "Christianity Today",
+      author: "Emmanuel Nwachukwu",
+      publishedAt: "2026-12-18",
+      url: "https://www.christianitytoday.com/2026/12/use-of-bible-apps-surges-in-parts-of-africa/",
+    },
+    referencedPoems: [
+      { title: "Be Generous", path: "/salvation/be-generous" },
+      { title: "One Church", path: "/the-people/one-church" },
+      { title: "Spread the Word", path: "/the-way/spread-the-word" },
+      { title: "Practice the Word", path: "/the-straight-path/practice-the-word" },
+      { title: "One Book", path: "/the-people/one-book" },
+      { title: "Being Hated", path: "/evildoers-and-wicked-people/being-hated" },
+      { title: "Endure Affliction", path: "/suffering/endure-affliction" },
+      { title: "Our Mission", path: "/salvation/our-mission" },
+      { title: "Blessed Costs", path: "/the-way/blessed-costs" },
+    ],
+  },
+  {
     slug: "a-manger-without-walls",
     title:
       "A Manger Without Walls: Hospitality, Peace, and Sharing Jesus in Bethlehem",
