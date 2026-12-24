@@ -1,38 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PovertyDataSource } from "@prisma/client";
-import PrimaryLayout from "@/components/PrimaryLayout";
-import PovertyMap from "@/components/poverty-data/PovertyMap";
 import Link from "next/link";
-import { ArrowLeft, Database, MapPin } from "@phosphor-icons/react";
+import {
+  ArrowLeft,
+  CheckCircle,
+  Database,
+  GlobeHemisphereEast,
+} from "@phosphor-icons/react";
+import PovertyMap from "@/components/poverty-data/PovertyMap";
+import {
+  normalizeGeographicScope,
+  PovertyMapRecord,
+} from "@/lib/povertyMapData";
 import styles from "./page.module.css";
 
-interface PovertyDataWithSubmitter extends PovertyDataSource {
-  submitter: {
-    username: string;
-    email: string;
-  } | null;
-}
-
 export default function PovertyMapPage() {
-  const [povertyData, setPovertyData] = useState<PovertyDataWithSubmitter[]>(
-    []
-  );
+  const [povertyData, setPovertyData] = useState<PovertyMapRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await fetch(
-          "/api/poverty-data?includeSubmitter=true&noPagination=true"
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setPovertyData(data.data || []);
+        const response = await fetch("/api/poverty-data?noPagination=true");
+        if (!response.ok) {
+          throw new Error("Failed to load poverty data sources.");
         }
-      } catch (error) {
-        console.error("Error fetching poverty data:", error);
+        const json = await response.json();
+        setPovertyData(json.data || []);
+      } catch (err) {
+        console.error("Error fetching poverty data:", err);
+        setError("Unable to load poverty data right now. Please try again.");
       } finally {
         setIsLoading(false);
       }
@@ -42,132 +41,151 @@ export default function PovertyMapPage() {
   }, []);
 
   const totalDataSources = povertyData.length;
-  const verifiedSources = povertyData.filter(
-    (source) => source.isVerified
-  ).length;
+  const verifiedSources = povertyData.filter((s) => s.isVerified).length;
   const uniqueRegions = new Set(
-    povertyData.map((source) => source.geographicScope)
+    povertyData.map(
+      (s) => normalizeGeographicScope(s.geographicScope) || s.geographicScope
+    )
   ).size;
 
   return (
     <div className={styles.container}>
-      {/* Header */}
-      {/* <div className={styles.header}>
-        <div className={styles.breadcrumb}>
+      {/* Compact Editorial Header */}
+      <header className={styles.header}>
+        <div className={styles.headerLeft}>
           <Link href="/poverty-data" className={styles.backLink}>
-            <ArrowLeft size={16} />
-            Back to Poverty Data
+            <ArrowLeft size={15} />
+            Back to Poverty Data Repository
           </Link>
-        </div>
-
-        <div className={styles.hero}>
-          <h1 className={styles.title}>Interactive Poverty Map</h1>
-          <p className={styles.description}>
-            Explore regional poverty data and agricultural insights across the
-            globe. Each circle represents a geographic region with available
-            data sources.
+          <h1 className={styles.title}>Africa Regional Poverty Map</h1>
+          <p className={styles.subtitle}>
+            Explore crowdsourced poverty, health, agricultural, and economic
+            indicators across Africa&apos;s five subregions. Click any shaded
+            region—or the continental pills—to inspect complete data tables and
+            sources.
           </p>
         </div>
-      </div> */}
 
-      {/* Map Section */}
-      <div className={styles.mapSection}>
+        <div className={styles.headerRight}>
+          <div className={styles.statChips}>
+            <div className={styles.statChip}>
+              <Database size={16} />
+              <span className={styles.statValue}>{totalDataSources}</span>
+              <span className={styles.statLabel}>Sources</span>
+            </div>
+            <div className={styles.statChip}>
+              <GlobeHemisphereEast size={16} />
+              <span className={styles.statValue}>{uniqueRegions}</span>
+              <span className={styles.statLabel}>Regions</span>
+            </div>
+            <div className={styles.statChip}>
+              <CheckCircle size={16} weight="fill" className={styles.verifiedIcon} />
+              <span className={styles.statValue}>{verifiedSources}</span>
+              <span className={styles.statLabel}>Verified</span>
+            </div>
+          </div>
+
+          <Link href="/poverty-data" className={styles.contributeHeaderBtn}>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+            Contribute Data
+          </Link>
+        </div>
+      </header>
+
+      {/* Interactive Choropleth Map */}
+      <section className={styles.mapSection} aria-label="Interactive poverty map">
         {isLoading ? (
           <div className={styles.loading}>
             <div className={styles.loadingSpinner} />
             <p>Loading poverty data...</p>
+          </div>
+        ) : error ? (
+          <div className={styles.noData}>
+            <h3>Could Not Load Map Data</h3>
+            <p>{error}</p>
           </div>
         ) : povertyData.length > 0 ? (
           <PovertyMap data={povertyData} />
         ) : (
           <div className={styles.noData}>
             <h3>No Data Available</h3>
-            <p>No poverty data sources found. Be the first to contribute!</p>
-            <Link href="/poverty-data" className={styles.contributeButton}>
+            <p>No poverty data sources found yet. Be the first to contribute!</p>
+            <Link href="/poverty-data" className={styles.primaryButton}>
               Contribute Data Source
             </Link>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Stats */}
-      <div className={styles.stats}>
-        <div className={styles.statCard}>
-          <Database size={24} />
-          <div>
-            <div className={styles.statNumber}>{totalDataSources}</div>
-            <div className={styles.statLabel}>Data Sources</div>
-          </div>
-        </div>
-        <div className={styles.statCard}>
-          <MapPin size={24} />
-          <div>
-            <div className={styles.statNumber}>{uniqueRegions}</div>
-            <div className={styles.statLabel}>Regions</div>
-          </div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.verifiedIcon}>✓</div>
-          <div>
-            <div className={styles.statNumber}>{verifiedSources}</div>
-            <div className={styles.statLabel}>Verified</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Instructions */}
-      <div className={styles.instructions}>
-        <h2>How to Use the Map</h2>
+      {/* How to Use */}
+      <section className={styles.instructions}>
+        <h2>How to Explore the Map</h2>
         <div className={styles.instructionGrid}>
           <div className={styles.instructionItem}>
             <div className={styles.instructionIcon}>1</div>
             <div>
-              <h3>Explore Regions</h3>
+              <h3>Read Regional Shading</h3>
               <p>
-                Click on circles to view detailed poverty data for each region.
-                Circle size indicates the number of data sources available.
+                Each African subregion is shaded by its peak priority score or
+                total dataset count. Switch between <strong>Severity</strong>{" "}
+                and <strong>Source Count</strong> anytime above the map.
               </p>
             </div>
           </div>
           <div className={styles.instructionItem}>
             <div className={styles.instructionIcon}>2</div>
             <div>
-              <h3>Filter by Data Type</h3>
+              <h3>Filter Topics &amp; Broader Reports</h3>
               <p>
-                Use the filter controls to focus on specific types of poverty
-                indicators like income distribution or food insecurity.
+                Narrow the map by topic—Health &amp; Mortality, Poverty &amp;
+                Agriculture, or Economy &amp; Enterprise—and use the dedicated
+                pills to inspect <strong>Continental Africa</strong> and{" "}
+                <strong>Sub-Saharan Africa</strong> analyses.
               </p>
             </div>
           </div>
           <div className={styles.instructionItem}>
             <div className={styles.instructionIcon}>3</div>
             <div>
-              <h3>View Data Details</h3>
+              <h3>Inspect Full Tables &amp; Export</h3>
               <p>
-                Pop-up windows show data source titles, verification status, and
-                quick summaries for each region.
+                Click any region to open its full source panel with complete
+                data tables, verification status, original attribution links,
+                and one-click CSV downloads.
               </p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Call to Action */}
-      <div className={styles.cta}>
-        <h2>Contribute to the Map</h2>
+      <section className={styles.cta}>
+        <h2>Help Keep This Data Accurate</h2>
         <p>
-          Help expand our poverty data repository by contributing verified data
-          sources from your region.
+          Contribute verified regional datasets with proper attribution so
+          readers can better understand the challenges facing communities across
+          Africa.
         </p>
         <div className={styles.ctaButtons}>
           <Link href="/poverty-data" className={styles.primaryButton}>
             Add Data Source
           </Link>
           <Link href="/poverty-data" className={styles.secondaryButton}>
-            View All Data
+            Browse All Data
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

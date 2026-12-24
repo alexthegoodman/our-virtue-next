@@ -42,7 +42,10 @@ export async function GET(request: NextRequest) {
     const skip = noPagination ? undefined : (page - 1) * limit;
     const take = noPagination ? undefined : limit;
 
-    const submitterSelect = includeSubmitter 
+    const requestUser = getUserFromRequest(request);
+    const canViewEmail = includeSubmitter && Boolean(requestUser?.isAdmin);
+
+    const submitterSelect = canViewEmail
       ? {
           id: true,
           username: true,

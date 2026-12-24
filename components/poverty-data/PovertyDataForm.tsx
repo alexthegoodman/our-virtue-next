@@ -187,16 +187,27 @@ export default function PovertyDataForm({
             <input
               id="geographicScope"
               type="text"
+              list="geographic-scope-options"
               value={formData.geographicScope}
               onChange={(e) =>
                 setFormData({ ...formData, geographicScope: e.target.value })
               }
               required
               maxLength={100}
-              placeholder="e.g., United States, California, Global, etc."
+              placeholder="e.g., East Africa, West Africa, Continental Africa"
             />
+            <datalist id="geographic-scope-options">
+              <option value="North Africa" />
+              <option value="West Africa" />
+              <option value="Central Africa" />
+              <option value="East Africa" />
+              <option value="Southern Africa" />
+              <option value="Sub-Saharan Africa" />
+              <option value="Continental Africa" />
+            </datalist>
             <small className={styles.fieldHelp}>
-              The geographic area this data covers
+              Choose a canonical African region so your submission appears on
+              the choropleth map automatically.
             </small>
           </div>
 
