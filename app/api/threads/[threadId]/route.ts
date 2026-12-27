@@ -116,6 +116,18 @@ export async function PUT(
 
     const { title, content, tags } = await request.json();
 
+    const dbUser = await prisma.user.findUnique({
+      where: { id: user.userId },
+      select: { isActive: true, isAdmin: true },
+    });
+
+    if (!dbUser || !dbUser.isActive) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
     // Check if user owns the thread or is admin
     const existingThread = await prisma.thread.findUnique({
       where: { id: params.threadId },
@@ -129,7 +141,7 @@ export async function PUT(
       );
     }
 
-    if (existingThread.authorId !== user.userId && !user.isAdmin) {
+    if (existingThread.authorId !== user.userId && !dbUser.isAdmin) {
       return NextResponse.json(
         { error: 'Forbidden' },
         { status: 403 }
@@ -176,6 +188,18 @@ export async function DELETE(
       );
     }
 
+    const dbUser = await prisma.user.findUnique({
+      where: { id: user.userId },
+      select: { isActive: true, isAdmin: true },
+    });
+
+    if (!dbUser || !dbUser.isActive) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
     // Check if user owns the thread or is admin
     const existingThread = await prisma.thread.findUnique({
       where: { id: params.threadId },
@@ -189,7 +213,7 @@ export async function DELETE(
       );
     }
 
-    if (existingThread.authorId !== user.userId && !user.isAdmin) {
+    if (existingThread.authorId !== user.userId && !dbUser.isAdmin) {
       return NextResponse.json(
         { error: 'Forbidden' },
         { status: 403 }

@@ -40,6 +40,11 @@ export default function DiscussionPanel({ stanzaPath }: DiscussionPanelProps) {
     window.history.replaceState({}, "", url.toString());
   };
 
+  const handleThreadDeleted = () => {
+    handleCloseThread();
+    setRefreshTrigger((prev) => prev + 1);
+  };
+
   return (
     <div className={styles.panel}>
       <div className={styles.header}>
@@ -73,7 +78,11 @@ export default function DiscussionPanel({ stanzaPath }: DiscussionPanelProps) {
       />
 
       {threadId && (
-        <ThreadView threadId={threadId} onClose={handleCloseThread} />
+        <ThreadView
+          threadId={threadId}
+          onClose={handleCloseThread}
+          onThreadDeleted={handleThreadDeleted}
+        />
       )}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/hooks/useAuth';
 import styles from './ThreadList.module.css';
 
 interface Thread {
@@ -27,9 +28,11 @@ interface ThreadListProps {
 }
 
 export default function ThreadList({ stanzaPath, refreshTrigger }: ThreadListProps) {
+  const { user } = useAuth();
   const [threads, setThreads] = useState<Thread[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -78,6 +81,32 @@ export default function ThreadList({ stanzaPath, refreshTrigger }: ThreadListPro
     router.push(currentUrl.toString());
   };
 
+  const handleDeleteThread = async (e: React.MouseEvent, threadId: string) => {
+    e.stopPropagation();
+    if (!confirm('Are you sure you want to delete this thread and all its comments?')) return;
+
+    setDeletingId(threadId);
+    try {
+      const response = await fetch(`/api/threads/${threadId}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('auth-token')}`,
+        },
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || 'Failed to delete thread');
+      }
+
+      setThreads((prev) => prev.filter((t) => t.id !== threadId));
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   if (loading) {
     return <div className={styles.loading}>Loading discussions...</div>;
   }
@@ -110,9 +139,21 @@ export default function ThreadList({ stanzaPath, refreshTrigger }: ThreadListPro
             >
               {thread.type.replace('_', ' ')}
             </span>
-            <span className={styles.voteScore}>
-              {thread.voteScore > 0 ? '+' : ''}{thread.voteScore}
-            </span>
+            <div className={styles.threadHeaderActions}>
+              <span className={styles.voteScore}>
+                {thread.voteScore > 0 ? '+' : ''}{thread.voteScore}
+              </span>
+              {user?.isAdmin && (
+                <button
+                  type="button"
+                  onClick={(e) => handleDeleteThread(e, thread.id)}
+                  className={styles.deleteButton}
+                  disabled={deletingId === thread.id}
+                >
+                  {deletingId === thread.id ? 'Deleting...' : 'Delete'}
+                </button>
+              )}
+            </div>
           </div>
           
           <h4 className={styles.threadTitle}>{thread.title}</h4>

@@ -118,6 +118,12 @@
   font-size: 0.75rem;
 }
 
+.threadActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .voteControls {
   display: flex;
   align-items: center;
@@ -216,6 +222,34 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deleteButton {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: #dc2626;
+  color: white;
+}
+
+.deleteButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .replyButton {

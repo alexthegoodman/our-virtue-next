@@ -37,9 +37,10 @@ interface Comment {
 interface ThreadViewProps {
   threadId: string;
   onClose: () => void;
+  onThreadDeleted?: () => void;
 }
 
-export default function ThreadView({ threadId, onClose }: ThreadViewProps) {
+export default function ThreadView({ threadId, onClose, onThreadDeleted }: ThreadViewProps) {
   const { user } = useAuth();
   const [thread, setThread] = useState<Thread | null>(null);
   const [loading, setLoading] = useState(true);
@@ -47,6 +48,7 @@ export default function ThreadView({ threadId, onClose }: ThreadViewProps) {
   const [newComment, setNewComment] = useState('');
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [submitLoading, setSubmitLoading] = useState(false);
+  const [deletingTarget, setDeletingTarget] = useState<string | null>(null);
 
   useEffect(() => {
     fetchThread();
@@ -128,6 +130,68 @@ export default function ThreadView({ threadId, onClose }: ThreadViewProps) {
     }
   };
 
+  const handleDeleteThread = async () => {
+    if (!thread) return;
+    if (!confirm('Are you sure you want to delete this thread and all its comments?')) return;
+
+    setDeletingTarget(thread.id);
+    try {
+      const response = await fetch(`/api/threads/${thread.id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('auth-token')}`,
+        },
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || 'Failed to delete thread');
+      }
+
+      if (onThreadDeleted) {
+        onThreadDeleted();
+      } else {
+        onClose();
+      }
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setDeletingTarget(null);
+    }
+  };
+
+  const handleDeleteComment = async (commentId: string, replyCount: number = 0) => {
+    if (!thread) return;
+    const message = replyCount > 0
+      ? `Are you sure you want to delete this comment and its ${replyCount} ${replyCount === 1 ? 'reply' : 'replies'}?`
+      : 'Are you sure you want to delete this comment?';
+    if (!confirm(message)) return;
+
+    setDeletingTarget(commentId);
+    try {
+      const response = await fetch(`/api/threads/${thread.id}/comments/${commentId}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('auth-token')}`,
+        },
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || 'Failed to delete comment');
+      }
+
+      if (replyingTo === commentId) {
+        setReplyingTo(null);
+      }
+      fetchThread();
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setDeletingTarget(null);
+    }
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -173,22 +237,34 @@ export default function ThreadView({ threadId, onClose }: ThreadViewProps) {
               </div>
             )}
 
-            <div className={styles.voteControls}>
-              <button 
-                onClick={() => handleVote(thread.id, true)}
-                className={styles.voteButton}
-                disabled={!user}
-              >
-                ↑
-              </button>
-              <span className={styles.voteScore}>{thread.voteScore}</span>
-              <button 
-                onClick={() => handleVote(thread.id, false)}
-                className={styles.voteButton}
-                disabled={!user}
-              >
-                ↓
-              </button>
+            <div className={styles.threadActions}>
+              <div className={styles.voteControls}>
+                <button 
+                  onClick={() => handleVote(thread.id, true)}
+                  className={styles.voteButton}
+                  disabled={!user}
+                >
+                  ↑
+                </button>
+                <span className={styles.voteScore}>{thread.voteScore}</span>
+                <button 
+                  onClick={() => handleVote(thread.id, false)}
+                  className={styles.voteButton}
+                  disabled={!user}
+                >
+                  ↓
+                </button>
+              </div>
+              {user?.isAdmin && (
+                <button
+                  type="button"
+                  onClick={handleDeleteThread}
+                  className={styles.deleteButton}
+                  disabled={deletingTarget === thread.id}
+                >
+                  {deletingTarget === thread.id ? 'Deleting...' : 'Delete Thread'}
+                </button>
+              )}
             </div>
           </div>
 
@@ -236,14 +312,26 @@ export default function ThreadView({ threadId, onClose }: ThreadViewProps) {
                       ↓
                     </button>
                   </div>
-                  {user && (
-                    <button 
-                      onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
-                      className={styles.replyButton}
-                    >
-                      Reply
-                    </button>
-                  )}
+                  <div className={styles.actionButtons}>
+                    {user && (
+                      <button 
+                        onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
+                        className={styles.replyButton}
+                      >
+                        Reply
+                      </button>
+                    )}
+                    {user?.isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteComment(comment.id, comment.replies.length)}
+                        className={styles.deleteButton}
+                        disabled={deletingTarget === comment.id}
+                      >
+                        {deletingTarget === comment.id ? 'Deleting...' : 'Delete'}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {replyingTo === comment.id && (
@@ -274,22 +362,34 @@ export default function ThreadView({ threadId, onClose }: ThreadViewProps) {
                     <p className={styles.commentText}>
                       <MentionText content={reply.content} />
                     </p>
-                    <div className={styles.voteControls}>
-                      <button 
-                        onClick={() => handleVote(reply.id, true, true)}
-                        className={styles.voteButton}
-                        disabled={!user}
-                      >
-                        ↑
-                      </button>
-                      <span className={styles.voteScore}>{reply.voteScore}</span>
-                      <button 
-                        onClick={() => handleVote(reply.id, false, true)}
-                        className={styles.voteButton}
-                        disabled={!user}
-                      >
-                        ↓
-                      </button>
+                    <div className={styles.commentActions}>
+                      <div className={styles.voteControls}>
+                        <button 
+                          onClick={() => handleVote(reply.id, true, true)}
+                          className={styles.voteButton}
+                          disabled={!user}
+                        >
+                          ↑
+                        </button>
+                        <span className={styles.voteScore}>{reply.voteScore}</span>
+                        <button 
+                          onClick={() => handleVote(reply.id, false, true)}
+                          className={styles.voteButton}
+                          disabled={!user}
+                        >
+                          ↓
+                        </button>
+                      </div>
+                      {user?.isAdmin && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteComment(reply.id)}
+                          className={styles.deleteButton}
+                          disabled={deletingTarget === reply.id}
+                        >
+                          {deletingTarget === reply.id ? 'Deleting...' : 'Delete'}
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
