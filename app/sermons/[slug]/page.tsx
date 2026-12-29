@@ -117,7 +117,7 @@ export default function SermonDetailPage({
         <p className={styles.excerpt}>{sermon.excerpt}</p>
       </header>
 
-      <SermonPlayer sermon={sermon} />
+      <SermonPlayer sermon={sermon} showTranscripts={true} />
     </div>
   );
 }

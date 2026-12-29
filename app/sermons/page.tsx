@@ -98,7 +98,7 @@ export default function SermonsPage() {
             <p className={styles.excerpt}>{featuredSermon.excerpt}</p>
           </div>
 
-          <SermonPlayer sermon={featuredSermon} />
+          <SermonPlayer sermon={featuredSermon} showTranscripts={false} />
         </article>
       )}
 

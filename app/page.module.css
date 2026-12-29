@@ -265,6 +265,11 @@
   text-decoration-color: #96742f;
 }
 
+.videoContainer {
+  min-width: 560px;
+  margin-bottom: 16px;
+}
+
 @media (max-width: 560px) {
   .title {
     font-size: 2.3rem;
@@ -273,6 +278,10 @@
   .stats {
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .videoContainer {
+    min-width: 300px;
   }
 }
 

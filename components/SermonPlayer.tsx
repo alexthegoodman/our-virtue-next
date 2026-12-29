@@ -6,6 +6,7 @@ import styles from "./SermonPlayer.module.css";
 
 interface SermonPlayerProps {
   sermon: SermonMeta;
+  showTranscripts: boolean;
 }
 
 function buildEmbedSrc(baseUrl: string, startSeconds: number | null): string {
@@ -16,7 +17,7 @@ function buildEmbedSrc(baseUrl: string, startSeconds: number | null): string {
   return `${baseUrl}${separator}start=${startSeconds}&autoplay=1`;
 }
 
-export default function SermonPlayer({ sermon }: SermonPlayerProps) {
+export default function SermonPlayer({ sermon, showTranscripts = false }: SermonPlayerProps) {
   const [activeSeconds, setActiveSeconds] = useState<number | null>(null);
   const [seekKey, setSeekKey] = useState(0);
 
@@ -47,6 +48,7 @@ export default function SermonPlayer({ sermon }: SermonPlayerProps) {
         />
       </div>
 
+      {showTranscripts ? 
       <section
         className={styles.transcriptCard}
         aria-labelledby={`transcript-heading-${sermon.slug}`}
@@ -96,6 +98,7 @@ export default function SermonPlayer({ sermon }: SermonPlayerProps) {
           })}
         </div>
       </section>
+      : <></>}
     </div>
   );
 }

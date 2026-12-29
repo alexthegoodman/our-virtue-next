@@ -13,6 +13,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { getCategoryDisplayName } from "@/lib/churchCategories";
 import { getMemberCountLabel } from "@/lib/memberCountLabel";
 import styles from "./page.module.css";
+import { sermons } from "@/content/sermons";
+import SermonPlayer from "@/components/SermonPlayer";
 
 interface ChurchOption {
   id: string;
@@ -43,6 +45,10 @@ export default function Home() {
   );
   const [error, setError] = useState("");
   const [showModal, setShowModal] = useState(false);
+
+  const sermon = sermons.find((s) => s.slug === "peace-over-success");
+
+  console.info('sermin', sermon)
 
   const totalPoems = poemList.reduce(
     (sum, chapter) => sum + chapter.items.length,
@@ -160,6 +166,8 @@ export default function Home() {
           extreme beliefs. <br /> 
           Many people find these views to be &ldquo;heretical&rdquo; or &ldquo;incorrect&rdquo;. <br />Read on and decide for yourself!
         </p> */}
+
+        {sermon ? <div className={styles.videoContainer}><SermonPlayer sermon={sermon} showTranscripts={false} /></div> : <></>}
 
         <p className={styles.copy}>
           Our God is greater than all things,<br />
