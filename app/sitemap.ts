@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blogPosts";
+import { sermons } from "@/content/sermons";
 import {
   SUPPORTED_LOCALES,
   getAbsoluteUrl,
@@ -27,6 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: getAbsoluteUrl("/blog"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: getAbsoluteUrl("/sermons"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -59,6 +65,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const sermonRoutes: MetadataRoute.Sitemap = sermons.map((sermon) => ({
+    url: getAbsoluteUrl(`/sermons/${sermon.slug}`),
+    lastModified: new Date(`${sermon.publishedAt}T12:00:00Z`),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const poemRoutes: MetadataRoute.Sitemap = [];
   for (const poem of getAllPoemEntries()) {
     const languages = getPoemLanguageMap(poem.path);
@@ -74,5 +87,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  return [...staticRoutes, ...blogRoutes, ...poemRoutes];
+  return [...staticRoutes, ...blogRoutes, ...sermonRoutes, ...poemRoutes];
 }

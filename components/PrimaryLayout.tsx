@@ -88,6 +88,7 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
           <div className={styles.navLinks}>
             <Link href="/select-language">Poems</Link>
             <Link href="/blog">Blog</Link>
+            <Link href="/sermons">Sermons</Link>
             <Link href="/poverty-data">Poverty Data</Link>
             {/* <Link href="/free-book">Free Book</Link>
             <Link href="/churches">
@@ -164,6 +165,14 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
               }}
             >
               Blog
+            </span>
+            <span
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                router.push("/sermons");
+              }}
+            >
+              Sermons
             </span>
             <span
               // href="/poverty-data"
