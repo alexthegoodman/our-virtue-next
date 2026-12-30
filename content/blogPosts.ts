@@ -20,6 +20,41 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: "the-cost-of-staying",
+    title:
+      "The Cost of Staying: Caregiving, Lament, and Being Seen in the Low Spot",
+    subtitle:
+      "Reflecting on Wendy Kiyomi’s Christianity Today essay on full-time caregiving through Our Virtue’s poems on love as suffering, honest prayer, carrying burdens together, and serving in secret.",
+    publishedAt: "2026-12-30",
+    readingTime: "9 min read",
+    excerpt:
+      "When a mother caring full-time for her disabled adult daughter names the loneliness, exhaustion, and silence of unanswered prayer, what does faith have to offer? Our Virtue’s poems on costly love, lament, and taking action for the helpless meet caregivers in the low spot—and call the church to show up.",
+    sourceArticle: {
+      title: "Blessed Are the Caregivers",
+      publication: "Christianity Today",
+      author: "Wendy Kiyomi",
+      publishedAt: "2026-12-30",
+      url: "https://www.christianitytoday.com/2026/12/blessed-are-the-caregivers-wendy-kiyomi/",
+    },
+    referencedPoems: [
+      { title: "Love One Another", path: "/salvation/love-one-another" },
+      { title: "Blessed Costs", path: "/the-way/blessed-costs" },
+      { title: "Follow The Doctor", path: "/being-together/follow-the-doctor" },
+      { title: "Cry No More", path: "/suffering/cry-no-more" },
+      { title: "Call to Him", path: "/salvation/call-to-him" },
+      { title: "Endure Affliction", path: "/suffering/endure-affliction" },
+      { title: "Be Not Weak", path: "/suffering/be-not-weak" },
+      { title: "Be Humble", path: "/the-straight-path/be-humble" },
+      { title: "Be Generous", path: "/salvation/be-generous" },
+      { title: "Act in Secret", path: "/the-straight-path/act-in-secret" },
+      { title: "Be Understanding", path: "/being-together/be-understanding" },
+      {
+        title: "Peaceful Thoughts",
+        path: "/worry-and-painful-thoughts/peaceful-thoughts",
+      },
+    ],
+  },
+  {
     slug: "scripture-under-bamboo-stalks",
     title:
       "Scripture Under Bamboo Stalks: Audio Bibles, Courage, and Carrying the Word",
