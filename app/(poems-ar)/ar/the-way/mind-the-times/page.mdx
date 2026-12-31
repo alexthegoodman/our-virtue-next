@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "انتبه للأوقات",
-  description: "تجمع الطقوس الناس معًا كعادات تبني التضامن مُعَظَّمة زيفًا كوسيلة للخلاص تحمل الأعباء وتخففها أيضًا عندما يتم فعل شيء بانتظام من أجل الله لا يهم إلا...",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "ar"),
-};
+  description: "تجمع الطقوس الناس معًا / كعادات تبني التضامن / مُعَظَّمة زيفًا كوسيلة للخلاص / تحمل الأعباء وتخففها أيضًا / عندما يتم فعل شيء بانتظام من أجل الله",
+  poemPath: "/the-way/mind-the-times",
+  locale: "ar",
+});
 
 # انتبه للأوقات
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "그의 길을 가라",
-  description: "우리 하나님은 하늘과 땅을 창조하셨다 그는 무엇이 선한지를 정하시고 그것을 자신의 것으로 부르셨다 사탄은 다른 모든 것을 행하였고 그것은 모두 악이었다 지혜와 의로움은 추구해야 할 것이다 어리석음과 악행은 사탄의 기쁨이며 그것은 죄이다 하나님의 자녀들은 빛의 편에 있다",
-  alternates: getPoemAlternates("/the-way/go-his-way", "ko"),
-};
+  description: "우리 하나님은 하늘과 땅을 창조하셨다 / 그는 무엇이 선한지를 정하시고 그것을 자신의 것으로 부르셨다 / 사탄은 다른 모든 것을 행하였고 그것은 모두 악이었다 / 지혜와 의로움은 추구해야 할 것이다 / 어리석음과 악행은 사탄의 기쁨이며 그것은 죄이다",
+  poemPath: "/the-way/go-his-way",
+  locale: "ko",
+});
 
 # 그의 길을 가라
 

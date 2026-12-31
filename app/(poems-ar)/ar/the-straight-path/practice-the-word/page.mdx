@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ممارسة الكلمة",
-  description: "الكلمة للمؤمنين شعبه يطبق كلمته في حياتهم لا يترددون في الالتزام بتعليمه لأنهم ليسوا متكبرين بل يغفرون ويُغفر لهم من قبله أبانا يعلم الحكمة والخير...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "ar"),
-};
+  description: "الكلمة للمؤمنين / شعبه يطبق كلمته في حياتهم / لا يترددون في الالتزام بتعليمه / لأنهم ليسوا متكبرين بل يغفرون ويُغفر لهم من قبله / أبانا يعلم الحكمة والخير",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "ar",
+});
 
 # ممارسة الكلمة
 

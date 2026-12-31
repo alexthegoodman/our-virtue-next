@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sus Siervos",
-  description: "Los profetas han bendecido el conocimiento sobre nosotros Han dado sus vidas por la causa de Dios Solo son deudores a Nuestro Señor, el Único Verdadero...",
-  alternates: getPoemAlternates("/the-people/his-servants", "es"),
-};
+  description: "Los profetas han bendecido el conocimiento sobre nosotros / Han dado sus vidas por la causa de Dios",
+  poemPath: "/the-people/his-servants",
+  locale: "es",
+});
 
 # Sus Siervos
 

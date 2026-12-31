@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Controla tu Ser",
-  description: "Dios permite dificultades en la Tierra Los problemas de ira inhiben a personas inocentes Los deseos sexuales arrastran a la oscuridad La pobreza pone a...",
-  alternates: getPoemAlternates("/the-straight-path/control-yourself", "es"),
-};
+  description: "Dios permite dificultades en la Tierra / Los problemas de ira inhiben a personas inocentes / Los deseos sexuales arrastran a la oscuridad",
+  poemPath: "/the-straight-path/control-yourself",
+  locale: "es",
+});
 
 # Controla tu Ser
 

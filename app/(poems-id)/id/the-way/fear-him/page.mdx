@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Takutlah Kepada-Nya",
-  description: "Namun tetaplah waspada Pastikan kamu sadar diri Karena Tuhan kita selalu mengawasi Dan Dia selalu menjadi pemenang Bersiaplah, orang-orang kaya Dan...",
-  alternates: getPoemAlternates("/the-way/fear-him", "id"),
-};
+  description: "Namun tetaplah waspada / Pastikan kamu sadar diri / Karena Tuhan kita selalu mengawasi / Dan Dia selalu menjadi pemenang / Bersiaplah, orang-orang kaya",
+  poemPath: "/the-way/fear-him",
+  locale: "id",
+});
 
 # Takutlah Kepada-Nya
 

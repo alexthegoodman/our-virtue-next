@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Llamado a Él",
-  description: "> Oración de Virtud: > Cuando luche, ayúdame a no luchar > Cuando esté impaciente, ayúdame a ser paciente > Cuando esté orgulloso, ayúdame a ser humilde",
-  alternates: getPoemAlternates("/salvation/call-to-him", "es"),
-};
+  description: "Oración de Virtud: / Cuando luche, ayúdame a no luchar / Cuando esté impaciente, ayúdame a ser paciente / Cuando esté orgulloso, ayúdame a ser humilde",
+  poemPath: "/salvation/call-to-him",
+  locale: "es",
+});
 
 # Llamado a Él
 

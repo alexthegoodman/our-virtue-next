@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "가족을 존중하라",
-  description: "우리 아버지는 그의 자녀들을 돌보신다 그를 사랑하는 자들을 높이신다 그는 모든 것을 아시는 완전한 지식으로 지켜보신다 그러니 자제력을 가지고 태어나고, 사랑으로 가득 차라 두 사람이 얼마나 비극적인가 영으로 묶인 형제로서의 운명에 의로움이 아닌 죄로 갈라지는 것 모욕적인...",
-  alternates: getPoemAlternates("/the-straight-path/respect-your-family", "ko"),
-};
+  description: "우리 아버지는 그의 자녀들을 돌보신다 / 그를 사랑하는 자들을 높이신다 / 그는 모든 것을 아시는 완전한 지식으로 지켜보신다 / 그러니 자제력을 가지고 태어나고, 사랑으로 가득 차라 / 두 사람이 얼마나 비극적인가 / 영으로 묶인 형제로서의 운명에 / 의로움이 아닌 죄로 갈라지는 것",
+  poemPath: "/the-straight-path/respect-your-family",
+  locale: "ko",
+});
 
 # 가족을 존중하라
 

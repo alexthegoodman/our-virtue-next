@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jadilah Dermawan",
-  description: "Apa arti hidup sama sekali, Jika kau tidak memiliki apa pun untuk diingat? Mengapa seorang anak tidak memiliki tempat untuk berpaling, Berteriak,...",
-  alternates: getPoemAlternates("/salvation/be-generous", "id"),
-};
+  description: "Apa arti hidup sama sekali, / Jika kau tidak memiliki apa pun untuk diingat? / Mengapa seorang anak tidak memiliki tempat untuk berpaling,",
+  poemPath: "/salvation/be-generous",
+  locale: "id",
+});
 
 # Jadilah Dermawan
 

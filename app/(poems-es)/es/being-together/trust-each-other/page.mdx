@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Confíen el Uno en el Otro",
-  description: "La confianza esparce su semilla por doquier Tendrás crecimiento en cada rincón La confianza se multiplicará una y otra vez Cada año construyendo sobre...",
-  alternates: getPoemAlternates("/being-together/trust-each-other", "es"),
-};
+  description: "La confianza esparce su semilla por doquier / Tendrás crecimiento en cada rincón / La confianza se multiplicará una y otra vez",
+  poemPath: "/being-together/trust-each-other",
+  locale: "es",
+});
 
 # Confíen el Uno en el Otro
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "하나님을 믿으세요",
-  description: "우리 하나님은 모든 것보다 크십니다, 그는 겸손하고 작은 자를 높이십니다, 그는 가난한 자를 낮은 곳에서 끌어올리시고, 잃어버린 자를 빛으로 인도하십니다. 그의 뜻은 사람의 뜻보다 큽니다. 그는 모든 비밀과 진리를 아십니다. 우리 하나님은 선하신 하나님이시니, 자비와...",
-  alternates: getPoemAlternates("/salvation/believe-in-god", "ko"),
-};
+  description: "우리 하나님은 모든 것보다 크십니다, / 그는 겸손하고 작은 자를 높이십니다, / 그는 가난한 자를 낮은 곳에서 끌어올리시고, / 잃어버린 자를 빛으로 인도하십니다. / 그의 뜻은 사람의 뜻보다 큽니다. / 그는 모든 비밀과 진리를 아십니다.",
+  poemPath: "/salvation/believe-in-god",
+  locale: "ko",
+});
 
 # 하나님을 믿으세요
 

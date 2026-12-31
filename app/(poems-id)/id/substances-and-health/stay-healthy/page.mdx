@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Tetap Sehat",
-  description: "Pencipta kita adalah ilmuwan terbesar Ia memiliki pengetahuan tentang hal-hal terkecil Jadi, waspadalah terhadap apa yang ada di sekitarmu Juga...",
-  alternates: getPoemAlternates("/substances-and-health/stay-healthy", "id"),
-};
+  description: "Pencipta kita adalah ilmuwan terbesar / Ia memiliki pengetahuan tentang hal-hal terkecil / Jadi, waspadalah terhadap apa yang ada di sekitarmu",
+  poemPath: "/substances-and-health/stay-healthy",
+  locale: "id",
+});
 
 # Tetap Sehat
 

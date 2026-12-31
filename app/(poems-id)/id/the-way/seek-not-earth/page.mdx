@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jangan Cari di Bumi",
-  description: "Orang-orang mencari kehidupan dari Bumi Bumi yang tak bernyawa di bawah kaki mereka Parfum hanya untuk waktu yang singkat Tetapi kasihmu tak seharusnya...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "id"),
-};
+  description: "Orang-orang mencari kehidupan dari Bumi / Bumi yang tak bernyawa di bawah kaki mereka / Parfum hanya untuk waktu yang singkat",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "id",
+});
 
 # Jangan Cari di Bumi
 

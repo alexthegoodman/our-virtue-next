@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ne jamais violer un autre",
-  description: "Le Peuple est intime La plupart d'entre eux sont sexuellement enclins Chagrin et douleur, traumatisme et dommages Ce sont (souvent) les fruits du péché...",
-  alternates: getPoemAlternates("/authority/never-violate-another", "fr"),
-};
+  description: "Le Peuple est intime / La plupart d'entre eux sont sexuellement enclins / Chagrin et douleur, traumatisme et dommages",
+  poemPath: "/authority/never-violate-another",
+  locale: "fr",
+});
 
 # Ne jamais violer un autre
 

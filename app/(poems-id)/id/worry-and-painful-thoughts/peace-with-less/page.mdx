@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Damai dengan Sedikit",
-  description: "Kemiskinan adalah kutukan hidup Tubuh mungkin lemah Dan mungkin ditaklukkan oleh penyakit Pikiran terjerat oleh kejahatan Dihantui oleh kengerian Penuh...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "id"),
-};
+  description: "Kemiskinan adalah kutukan hidup / Tubuh mungkin lemah / Dan mungkin ditaklukkan oleh penyakit / Pikiran terjerat oleh kejahatan / Dihantui oleh kengerian",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "id",
+});
 
 # Damai dengan Sedikit
 

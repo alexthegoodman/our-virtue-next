@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Esperanza para una Nueva Vida",
-  description: "La vida está llena de sufrimiento y ninguno es perdonado La Tierra apenas sostiene a su gente Porque el hombre no necesita grano, sino el Amor de Dios",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "es"),
-};
+  description: "La vida está llena de sufrimiento y ninguno es perdonado / La Tierra apenas sostiene a su gente / Porque el hombre no necesita grano, sino el Amor de Dios",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "es",
+});
 
 # Esperanza para una Nueva Vida
 

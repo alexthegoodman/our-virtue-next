@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اپنے آپ کو کنٹرول کریں",
-  description: "خدا ہمیں زمین پر مشکلات کا سامنا کرنے کی اجازت دیتا ہے غصے کے مسائل معصوم لوگوں کو روکتے ہیں جنسی خواہشات لوگوں کو تاریکی میں کھینچتی ہیں غربت ہر ایک...",
-  alternates: getPoemAlternates("/the-straight-path/control-yourself", "ur"),
-};
+  description: "خدا ہمیں زمین پر مشکلات کا سامنا کرنے کی اجازت دیتا ہے / غصے کے مسائل معصوم لوگوں کو روکتے ہیں / جنسی خواہشات لوگوں کو تاریکی میں کھینچتی ہیں",
+  poemPath: "/the-straight-path/control-yourself",
+  locale: "ur",
+});
 
 # اپنے آپ کو کنٹرول کریں
 

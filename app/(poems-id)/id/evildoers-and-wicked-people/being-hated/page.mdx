@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Dibenci",
-  description: "Membawa beban Tuhan itu sulit Bahkan tanpa mereka yang menginginkan keharmonianmu Melayani Tuhan dengan dekat membawa kebencian Kau akan mendapati...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "id"),
-};
+  description: "Membawa beban Tuhan itu sulit / Bahkan tanpa mereka yang menginginkan keharmonianmu / Melayani Tuhan dengan dekat membawa kebencian",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "id",
+});
 
 # Dibenci
 

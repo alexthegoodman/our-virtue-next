@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Go His Way",
-  description: "আমাদের ঈশ্বর আকাশ ও পৃথিবী সৃষ্টি করেছেন তিনি যা ভালো তা নির্ধারণ করেছেন এবং এটিকে তাঁর নিজস্ব বলেছেন যখন শয়তান সবকিছু অন্যভাবে করেছে এবং তা সবই দুষ্ট",
-  alternates: getPoemAlternates("/the-way/go-his-way", "bn"),
-};
+  description: "আমাদের ঈশ্বর আকাশ ও পৃথিবী সৃষ্টি করেছেন / তিনি যা ভালো তা নির্ধারণ করেছেন এবং এটিকে তাঁর নিজস্ব বলেছেন / যখন শয়তান সবকিছু অন্যভাবে করেছে এবং তা সবই দুষ্ট",
+  poemPath: "/the-way/go-his-way",
+  locale: "bn",
+});
 
 # Go His Way
 

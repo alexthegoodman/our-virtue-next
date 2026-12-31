@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Endure Affliction",
-  description: "Anak-anak Tuhan seperti para Malaikat Lebih besar dalam hati dan pikiran, penuh kasih Serangan dan jebakan tidak mengalihkan mereka Mereka berbuat...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "id"),
-};
+  description: "Anak-anak Tuhan seperti para Malaikat / Lebih besar dalam hati dan pikiran, penuh kasih / Serangan dan jebakan tidak mengalihkan mereka",
+  poemPath: "/suffering/endure-affliction",
+  locale: "id",
+});
 
 # Endure Affliction
 

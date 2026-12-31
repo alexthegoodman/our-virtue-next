@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "لا تنتهك حقوق الآخرين",
-  description: "الشعب قريبون معظمهم يميلون نحو الشهوة الحزن والأسى، الصدمة والأذى هذه هي (غالبًا) ثمار الخطيئة الجنسية (أحداث تغير الحياة) الحب والحميمية، العاطفة والقرب",
-  alternates: getPoemAlternates("/authority/never-violate-another", "ar"),
-};
+  description: "الشعب قريبون / معظمهم يميلون نحو الشهوة / الحزن والأسى، الصدمة والأذى / هذه هي (غالبًا) ثمار الخطيئة الجنسية (أحداث تغير الحياة)",
+  poemPath: "/authority/never-violate-another",
+  locale: "ar",
+});
 
 # لا تنتهك حقوق الآخرين
 

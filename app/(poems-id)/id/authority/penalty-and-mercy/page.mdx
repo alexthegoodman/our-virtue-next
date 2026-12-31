@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Hukuman dan Rahmat",
-  description: "Bagaimana mungkin sebuah hukuman bisa menyenangkan? Bisakah seorang hamba Tuhan menemukannya menyenangkan? Pastilah, ia akan menganggapnya langka dan...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "id"),
-};
+  description: "Bagaimana mungkin sebuah hukuman bisa menyenangkan? / Bisakah seorang hamba Tuhan menemukannya menyenangkan?",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "id",
+});
 
 # Hukuman dan Rahmat
 

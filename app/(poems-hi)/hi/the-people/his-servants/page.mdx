@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "उसके सेवक",
-  description: "नबी हमारे ऊपर आशीर्वादित ज्ञान लाए हैं उन्होंने भगवान के कारण अपने जीवन को समर्पित किया है वे केवल हमारे प्रभु, एकमात्र सच्चे भगवान के प्रति उत्तरदायी हैं",
-  alternates: getPoemAlternates("/the-people/his-servants", "hi"),
-};
+  description: "नबी हमारे ऊपर आशीर्वादित ज्ञान लाए हैं / उन्होंने भगवान के कारण अपने जीवन को समर्पित किया है / वे केवल हमारे प्रभु, एकमात्र सच्चे भगवान के प्रति उत्तरदायी हैं",
+  poemPath: "/the-people/his-servants",
+  locale: "hi",
+});
 
 # उसके सेवक
 

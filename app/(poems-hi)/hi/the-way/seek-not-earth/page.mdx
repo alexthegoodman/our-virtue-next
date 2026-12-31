@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "पृथ्वी की खोज न करें",
-  description: "लोग जीवन की खोज में हैं पृथ्वी से उनके पैरों के नीचे निर्जीव पृथ्वी खुशबू केवल थोड़े समय के लिए है लेकिन आपका प्रेम कभी नहीं मुरझाना चाहिए आग केवल कुछ...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "hi"),
-};
+  description: "लोग जीवन की खोज में हैं पृथ्वी से / उनके पैरों के नीचे निर्जीव पृथ्वी / खुशबू केवल थोड़े समय के लिए है / लेकिन आपका प्रेम कभी नहीं मुरझाना चाहिए",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "hi",
+});
 
 # पृथ्वी की खोज न करें
 

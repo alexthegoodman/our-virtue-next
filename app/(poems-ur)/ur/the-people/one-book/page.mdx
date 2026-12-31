@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "One Book",
-  description: "سب سے عظیم کتابوں میں سے ایک آپ کو داؤد کے زبور ملیں گے اس کے ساتھ ہی سلیمان کی حکمتیں ہیں سب کو بلا رہی ہیں جو خدا اور حکمت کی تلاش میں ہیں لیکن صرف...",
-  alternates: getPoemAlternates("/the-people/one-book", "ur"),
-};
+  description: "سب سے عظیم کتابوں میں سے ایک / آپ کو داؤد کے زبور ملیں گے / اس کے ساتھ ہی سلیمان کی حکمتیں ہیں / سب کو بلا رہی ہیں جو خدا اور حکمت کی تلاش میں ہیں",
+  poemPath: "/the-people/one-book",
+  locale: "ur",
+});
 
 # One Book
 

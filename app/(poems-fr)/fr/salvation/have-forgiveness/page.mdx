@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ayez Pardon",
-  description: "Notre Créateur voit ce dont nous ne sommes pas conscients Il pardonne et nous montre miséricorde chaque jour Pourtant, Il ne pardonne pas aux personnes...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "fr"),
-};
+  description: "Notre Créateur voit ce dont nous ne sommes pas conscients / Il pardonne et nous montre miséricorde chaque jour",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "fr",
+});
 
 # Ayez Pardon
 

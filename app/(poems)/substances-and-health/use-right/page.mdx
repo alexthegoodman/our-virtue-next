@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Use Right",
-  description: "Our Father is not pleased by drunkenness He does not like outbursts or aggression Nor does He love sleeping all the time One should walk and talk carefully",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "en"),
-};
+  description: "Our Father is not pleased by drunkenness / He does not like outbursts or aggression / Nor does He love sleeping all the time",
+  poemPath: "/substances-and-health/use-right",
+  locale: "en",
+});
 
 # Use Right
 

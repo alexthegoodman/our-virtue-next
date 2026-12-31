@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "न्याय सही तरीके से करें",
-  description: "न्याय करना लोगों के लिए उचित नहीं है केवल हमारे सृष्टिकर्ता के पास पूर्ण ज्ञान है कोई भी ऐसा नहीं समझ सकता या जान सकता हमारा पिता सभी को वही विकल्प देता है",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "hi"),
-};
+  description: "न्याय करना लोगों के लिए उचित नहीं है / केवल हमारे सृष्टिकर्ता के पास पूर्ण ज्ञान है / कोई भी ऐसा नहीं समझ सकता या जान सकता",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "hi",
+});
 
 # न्याय सही तरीके से करें
 

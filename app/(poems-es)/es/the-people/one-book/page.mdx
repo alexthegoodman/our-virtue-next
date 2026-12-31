@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Un Libro",
-  description: "Entre los grandes libros de todos los tiempos Encontrarás los Salmos de David Al lado de ellos están los Proverbios de Salomón Llamando a todos los que...",
-  alternates: getPoemAlternates("/the-people/one-book", "es"),
-};
+  description: "Entre los grandes libros de todos los tiempos / Encontrarás los Salmos de David / Al lado de ellos están los Proverbios de Salomón",
+  poemPath: "/the-people/one-book",
+  locale: "es",
+});
 
 # Un Libro
 

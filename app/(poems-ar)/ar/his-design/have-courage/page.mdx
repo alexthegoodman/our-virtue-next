@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "كن شجاعًا",
-  description: "بكلماته الهادية، شكل خالقنا الأرض وبأوامره العليا يحدد ما يشاء لماذا تخاف من الخسارة في الطريق؟ وأنت تعلم أن أباك معك لا تخف من أحد ولا حتى من نفسك...",
-  alternates: getPoemAlternates("/his-design/have-courage", "ar"),
-};
+  description: "بكلماته الهادية، / شكل خالقنا الأرض / وبأوامره العليا / يحدد ما يشاء / لماذا تخاف من الخسارة في الطريق؟ / وأنت تعلم أن أباك معك / لا تخف من أحد",
+  poemPath: "/his-design/have-courage",
+  locale: "ar",
+});
 
 # كن شجاعًا
 

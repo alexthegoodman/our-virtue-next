@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "शब्द का अभ्यास",
-  description: "शब्द विश्वासियों के लिए है उसकी प्रजा उसके शब्द को व्यवहार में लाती है वे उसके शिक्षाओं का पालन करने में तनाव नहीं करते क्योंकि वे गर्वित नहीं हैं...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "hi"),
-};
+  description: "शब्द विश्वासियों के लिए है / उसकी प्रजा उसके शब्द को व्यवहार में लाती है / वे उसके शिक्षाओं का पालन करने में तनाव नहीं करते",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "hi",
+});
 
 # शब्द का अभ्यास
 

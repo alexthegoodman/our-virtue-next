@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Valora el Peso",
-  description: "La vida está llena de distracciones efímeras La Tierra misma hace promesas que no puede cumplir La superficie revela poco de lo que hay dentro Mientras...",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "es"),
-};
+  description: "La vida está llena de distracciones efímeras / La Tierra misma hace promesas que no puede cumplir / La superficie revela poco de lo que hay dentro",
+  poemPath: "/his-design/value-the-weight",
+  locale: "es",
+});
 
 # Valora el Peso
 

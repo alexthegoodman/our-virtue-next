@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Claim God's House",
-  description: "گھر کا مالک ذمہ داری اور بوجھ اٹھاتا ہے لیکن ایک گھر کا مالک قابل اعتماد ہونا چاہیے رہنما غفلت سے ناخوش ہیں وہ اپنے لوگوں کی بہت قدر کرتے ہیں اور ان کی...",
-  alternates: getPoemAlternates("/authority/claim-gods-house", "ur"),
-};
+  description: "گھر کا مالک / ذمہ داری اور بوجھ اٹھاتا ہے / لیکن ایک گھر کا مالک قابل اعتماد ہونا چاہیے / رہنما غفلت سے ناخوش ہیں / وہ اپنے لوگوں کی بہت قدر کرتے ہیں",
+  poemPath: "/authority/claim-gods-house",
+  locale: "ur",
+});
 
 # Claim God's House
 

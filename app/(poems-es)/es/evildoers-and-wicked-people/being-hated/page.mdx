@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ser Odiado",
-  description: "Cargar con las cargas de Dios es difícil Incluso sin aquellos que buscan tu daño Servir a Dios de cerca trae odio Te encontrarás con enemigos Se...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "es"),
-};
+  description: "Cargar con las cargas de Dios es difícil / Incluso sin aquellos que buscan tu daño / Servir a Dios de cerca trae odio / Te encontrarás con enemigos",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "es",
+});
 
 # Ser Odiado
 

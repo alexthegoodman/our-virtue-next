@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Bersyukurlah",
-  description: "Ada suatu ketika ketika Seorang wanita tertentu datang kepada Yesus Dia melakukan sesuatu yang indah untuknya Dengan menuangkan minyak wangi di kepalanya",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "id"),
-};
+  description: "Ada suatu ketika ketika / Seorang wanita tertentu datang kepada Yesus / Dia melakukan sesuatu yang indah untuknya",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "id",
+});
 
 # Bersyukurlah
 

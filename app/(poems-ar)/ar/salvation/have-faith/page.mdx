@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "كن مؤمناً",
-  description: "من يستطيع أن يصف الإيمان بالكلمات؟ هل يمكن لأي لغة أن تصفه؟ الإيمان لا يمكن أن يُحاصر في زجاجة الإيمان لا يمكن رؤيته بالعين المجردة فقط بما يلمسه...",
-  alternates: getPoemAlternates("/salvation/have-faith", "ar"),
-};
+  description: "من يستطيع أن يصف الإيمان بالكلمات؟ / هل يمكن لأي لغة أن تصفه؟ / الإيمان لا يمكن أن يُحاصر في زجاجة / الإيمان لا يمكن رؤيته بالعين المجردة",
+  poemPath: "/salvation/have-faith",
+  locale: "ar",
+});
 
 # كن مؤمناً
 

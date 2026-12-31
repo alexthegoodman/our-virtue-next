@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jangan Cintai Racun",
-  description: "Betapa mudahnya menghormati orang yang luar biasa Namun cermin penuh dengan ketidaksetujuan Apakah kau membenci dirimu karena hidupmu? Namun Penciptamu...",
-  alternates: getPoemAlternates("/substances-and-health/dont-love-poison", "id"),
-};
+  description: "Betapa mudahnya menghormati orang yang luar biasa / Namun cermin penuh dengan ketidaksetujuan / Apakah kau membenci dirimu karena hidupmu?",
+  poemPath: "/substances-and-health/dont-love-poison",
+  locale: "id",
+});
 
 # Jangan Cintai Racun
 

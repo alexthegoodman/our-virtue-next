@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Habla con Sabiduría",
-  description: "Ten cuidado con tu habla Las palabras pueden llevar a las personas a destinos pacíficos Y tienen el poder de destruir décadas de trabajo Recuerda lo...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "es"),
-};
+  description: "Ten cuidado con tu habla / Las palabras pueden llevar a las personas a destinos pacíficos / Y tienen el poder de destruir décadas de trabajo",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "es",
+});
 
 # Habla con Sabiduría
 

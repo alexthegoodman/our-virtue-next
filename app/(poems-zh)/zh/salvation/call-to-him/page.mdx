@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "呼唤祂",
-  description: "> 美德的祷告： > 当我争斗时，帮助我不要争斗 > 当我不耐烦时，帮助我保持耐心 > 当我骄傲时，帮助我谦卑 > 当我狂野时，帮助我自我控制 > 当我心怀怨恨时，帮助我放下 > 当我愤怒时，帮助我找到内心的平静 > 当我欺骗他人时，帮助我净化自己 > 阿门 人们被赋予了力量 内心发声并被倾听的力量",
-  alternates: getPoemAlternates("/salvation/call-to-him", "zh"),
-};
+  description: "美德的祷告： / 当我争斗时，帮助我不要争斗 / 当我不耐烦时，帮助我保持耐心 / 当我骄傲时，帮助我谦卑 / 当我狂野时，帮助我自我控制 / 当我心怀怨恨时，帮助我放下 / 当我愤怒时，帮助我找到内心的平静 / 当我欺骗他人时，帮助我净化自己 / 阿门 / 人们被赋予了力量 / 内心发声并被倾听的力量",
+  poemPath: "/salvation/call-to-him",
+  locale: "zh",
+});
 
 # 呼唤祂
 

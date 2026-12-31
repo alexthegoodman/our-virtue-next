@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Personas Malvadas",
-  description: "Las personas malvadas son difíciles de entender Actúan de manera impredecible Cometen atrocidades horribles Muchos de ellos están llenos de demonios...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "es"),
-};
+  description: "Las personas malvadas son difíciles de entender / Actúan de manera impredecible / Cometen atrocidades horribles / Muchos de ellos están llenos de demonios",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "es",
+});
 
 # Personas Malvadas
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Dark Feelings",
-  description: "Anger has snared countless people Indeed, the angry often feel justified Yet one should be far from their anger For it will never serve anybody Yet...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "en"),
-};
+  description: "Anger has snared countless people / Indeed, the angry often feel justified / Yet one should be far from their anger / For it will never serve anybody",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "en",
+});
 
 # Dark Feelings
 

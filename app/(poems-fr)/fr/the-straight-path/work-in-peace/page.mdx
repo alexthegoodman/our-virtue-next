@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Travailler en Paix",
-  description: "La vie est pleine de travail Car par ta contribution Tu gagneras une juste récompense Nourrissant ainsi toi-même et tes enfants Alors cherche la...",
-  alternates: getPoemAlternates("/the-straight-path/work-in-peace", "fr"),
-};
+  description: "La vie est pleine de travail / Car par ta contribution / Tu gagneras une juste récompense / Nourrissant ainsi toi-même et tes enfants",
+  poemPath: "/the-straight-path/work-in-peace",
+  locale: "fr",
+});
 
 # Travailler en Paix
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ثقوا ببعضكم",
-  description: "تنتشر الثقة بذورها في كل مكان ستشهد نموًا في كل زاوية ستتضاعف الثقة مرة بعد مرة كل عام يبني على ما قبله تُحاصر الخداع والسرية الكثيرين تخنق النمو،...",
-  alternates: getPoemAlternates("/being-together/trust-each-other", "ar"),
-};
+  description: "تنتشر الثقة بذورها في كل مكان / ستشهد نموًا في كل زاوية / ستتضاعف الثقة مرة بعد مرة / كل عام يبني على ما قبله / تُحاصر الخداع والسرية الكثيرين",
+  poemPath: "/being-together/trust-each-other",
+  locale: "ar",
+});
 
 # ثقوا ببعضكم
 

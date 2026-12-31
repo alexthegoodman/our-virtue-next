@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "كن شاكراً",
-  description: "كان هناك وقت عندما جاءت امرأة معينة إلى يسوع فعلت شيئاً جميلاً له بسكب العطر على رأسه التقدير والامتنان يأتيان من القلب اللامبالاة تظهر نقص الفهم ندرة...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "ar"),
-};
+  description: "كان هناك وقت عندما / جاءت امرأة معينة إلى يسوع / فعلت شيئاً جميلاً له / بسكب العطر على رأسه / التقدير والامتنان / يأتيان من القلب / اللامبالاة تظهر نقص الفهم",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "ar",
+});
 
 # كن شاكراً
 

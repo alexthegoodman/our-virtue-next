@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "امن قائم کرو",
-  description: "> اپنے اندر یا اپنے خلاف نہ لڑو > اپنے ہمسایوں سے نہ لڑو > اپنے مخالفین سے نہ لڑو > اپنے خاندان سے نہ لڑو > اپنے دوستوں سے نہ لڑو > ہتھیاروں سے نہ لڑو",
-  alternates: getPoemAlternates("/being-together/make-peace", "ur"),
-};
+  description: "اپنے اندر یا اپنے خلاف نہ لڑو / اپنے ہمسایوں سے نہ لڑو / اپنے مخالفین سے نہ لڑو / اپنے خاندان سے نہ لڑو / اپنے دوستوں سے نہ لڑو / ہتھیاروں سے نہ لڑو",
+  poemPath: "/being-together/make-peace",
+  locale: "ur",
+});
 
 # امن قائم کرو
 

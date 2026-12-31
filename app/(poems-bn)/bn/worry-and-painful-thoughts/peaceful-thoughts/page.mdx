@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "শান্তিপূর্ণ চিন্তা",
-  description: "যন্ত্রণাদায়ক চিন্তা প্রায়ই সংঘর্ষে থাকে যন্ত্রণাদায়ক চিন্তা একটি অপচয় এবং বোঝা এগুলি সারাদিন ঘুরপাক খায় এগুলি আপনাকে দীর্ঘ সময় ভোগায় কেন...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peaceful-thoughts", "bn"),
-};
+  description: "যন্ত্রণাদায়ক চিন্তা প্রায়ই সংঘর্ষে থাকে / যন্ত্রণাদায়ক চিন্তা একটি অপচয় এবং বোঝা / এগুলি সারাদিন ঘুরপাক খায় / এগুলি আপনাকে দীর্ঘ সময় ভোগায়",
+  poemPath: "/worry-and-painful-thoughts/peaceful-thoughts",
+  locale: "bn",
+});
 
 # শান্তিপূর্ণ চিন্তা
 

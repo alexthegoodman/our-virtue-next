@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Be Grateful",
-  description: "There was a time when A certain woman came to Jesus She did a beautiful thing to him By pouring perfume on his head Appreciation and gratefulness They...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "en"),
-};
+  description: "There was a time when / A certain woman came to Jesus / She did a beautiful thing to him / By pouring perfume on his head / Appreciation and gratefulness",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "en",
+});
 
 # Be Grateful
 

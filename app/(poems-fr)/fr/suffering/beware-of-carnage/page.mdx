@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Méfiez-vous du Carnage",
-  description: "Ô, Père, aide le naufragé Aide ceux pris par la calamité Les ouragans réduisent les maisons en ruines Le feu de forêt laisse des cendres derrière En...",
-  alternates: getPoemAlternates("/suffering/beware-of-carnage", "fr"),
-};
+  description: "Ô, Père, aide le naufragé / Aide ceux pris par la calamité / Les ouragans réduisent les maisons en ruines / Le feu de forêt laisse des cendres derrière",
+  poemPath: "/suffering/beware-of-carnage",
+  locale: "fr",
+});
 
 # Méfiez-vous du Carnage
 

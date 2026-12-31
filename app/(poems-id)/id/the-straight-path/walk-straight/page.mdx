@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jalan Lurus",
-  description: "Orang munafik mengharapkan perilaku yang benar dari orang lain Tetapi mereka sendiri tidak mempraktikkannya Mereka mengutuk orang lain karena perbuatan...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "id"),
-};
+  description: "Orang munafik mengharapkan perilaku yang benar dari orang lain / Tetapi mereka sendiri tidak mempraktikkannya",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "id",
+});
 
 # Jalan Lurus
 

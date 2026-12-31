@@ -76,15 +76,29 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
               <div className={styles.chapterList}>
                 <ul>
                   {poemList.map((chapter, i) => {
+                    const firstPoemPath = chapter.items[0]?.path;
+                    const localizedFirstPath = firstPoemPath
+                      ? currentLanguage === "en"
+                        ? firstPoemPath
+                        : `/${currentLanguage}${firstPoemPath}`
+                      : "/summary";
                     return (
                       <li
                         key={`chapter${i}`}
                         className={
                           chapter.key === currentSection ? styles.selected : ""
                         }
-                        onClick={() => handleChapterClick(chapter.key)}
                       >
-                        {chapter.title}
+                        <NextLink
+                          href={localizedFirstPath}
+                          style={{
+                            display: "block",
+                            color: "inherit",
+                            textDecoration: "none",
+                          }}
+                        >
+                          {chapter.title}
+                        </NextLink>
                       </li>
                     );
                   })}
@@ -124,7 +138,7 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
               </div>
             </section>
             <section className={styles.alert}>
-              <h1>Are you called to be a Dove?</h1>
+              <h2>Are you called to be a Dove?</h2>
               <p>We cannot be lukewarm and argumentative like the others. Adopt Our Virtue and become like Doves.</p>
               <p>The others only concern themselves with dogma and tradition. They care more about Jesus supernatural qualities than they do
                 about love, peace, and forgiveness. They concern themselves with Jesus resurrection, but ignore the precepts of God.

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Godaan",
-  description: "Satan adalah pengemudi dosa Ia mencari kesejahteraannya Dan ia memelihara perkembangannya Di antara kita ada banyak godaan Di dalam diri kita hanya ada...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/temptations", "id"),
-};
+  description: "Satan adalah pengemudi dosa / Ia mencari kesejahteraannya / Dan ia memelihara perkembangannya / Di antara kita ada banyak godaan",
+  poemPath: "/worry-and-painful-thoughts/temptations",
+  locale: "id",
+});
 
 # Godaan
 

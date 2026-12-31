@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "مشاعر مظلمة",
-  description: "لقد أوقع الغضب عددًا لا يحصى من الناس فإن الغاضبين غالبًا ما يشعرون بأنهم مبررون ومع ذلك يجب أن يبتعد المرء عن غضبه لأنه لن يخدم أحدًا أبدًا لكن أفراح...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "ar"),
-};
+  description: "لقد أوقع الغضب عددًا لا يحصى من الناس / فإن الغاضبين غالبًا ما يشعرون بأنهم مبررون / ومع ذلك يجب أن يبتعد المرء عن غضبه / لأنه لن يخدم أحدًا أبدًا",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "ar",
+});
 
 # مشاعر مظلمة
 

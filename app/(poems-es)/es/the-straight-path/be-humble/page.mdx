@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sé Humilde",
-  description: "Recuerda cuando Nuestro Salvador se humilló Y mostró su amor y corazón de perdón Al lavar los pies de sus discípulos a mano ¿Quién puede apartarse de...",
-  alternates: getPoemAlternates("/the-straight-path/be-humble", "es"),
-};
+  description: "Recuerda cuando Nuestro Salvador se humilló / Y mostró su amor y corazón de perdón / Al lavar los pies de sus discípulos a mano",
+  poemPath: "/the-straight-path/be-humble",
+  locale: "es",
+});
 
 # Sé Humilde
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pergilah di Jalannya",
-  description: "Tuhan kita menciptakan Langit dan Bumi Ia menentukan apa yang baik dan menyebutnya milik-Nya Sementara Setan melakukan segala sesuatu yang lain dan itu...",
-  alternates: getPoemAlternates("/the-way/go-his-way", "id"),
-};
+  description: "Tuhan kita menciptakan Langit dan Bumi / Ia menentukan apa yang baik dan menyebutnya milik-Nya",
+  poemPath: "/the-way/go-his-way",
+  locale: "id",
+});
 
 # Pergilah di Jalannya
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Orang Jahat",
-  description: "Orang jahat sulit untuk dipahami Mereka bertindak tidak terduga Mereka melakukan kekejaman yang mengerikan Banyak dari mereka dipenuhi dengan iblis...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "id"),
-};
+  description: "Orang jahat sulit untuk dipahami / Mereka bertindak tidak terduga / Mereka melakukan kekejaman yang mengerikan / Banyak dari mereka dipenuhi dengan iblis",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "id",
+});
 
 # Orang Jahat
 

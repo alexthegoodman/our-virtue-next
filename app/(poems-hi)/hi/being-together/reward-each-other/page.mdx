@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Reward Each Other",
-  description: "ईश्वर, हमारे पिता ने सुसमाचार भेजा है उन्होंने संघर्ष में पड़े लोगों को शांति के लिए बुलाया है और यह आपके विरोधियों की अभियोजन नहीं है जिस पर वह चाहता...",
-  alternates: getPoemAlternates("/being-together/reward-each-other", "hi"),
-};
+  description: "ईश्वर, हमारे पिता ने सुसमाचार भेजा है / उन्होंने संघर्ष में पड़े लोगों को शांति के लिए बुलाया है / और यह आपके विरोधियों की अभियोजन नहीं है",
+  poemPath: "/being-together/reward-each-other",
+  locale: "hi",
+});
 
 # Reward Each Other
 

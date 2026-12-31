@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Salahkan Diri Sendiri",
-  description: "Yang tanpa pamrih tidak mencari hidup mereka sendiri Mereka tidak bekerja untuk mengisi rekening mereka sendiri Yang bijak melihat kesalahan dalam...",
-  alternates: getPoemAlternates("/being-together/blame-yourself", "id"),
-};
+  description: "Yang tanpa pamrih tidak mencari hidup mereka sendiri / Mereka tidak bekerja untuk mengisi rekening mereka sendiri",
+  poemPath: "/being-together/blame-yourself",
+  locale: "id",
+});
 
 # Salahkan Diri Sendiri
 

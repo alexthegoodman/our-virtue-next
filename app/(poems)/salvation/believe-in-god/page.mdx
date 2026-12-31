@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Believe in God",
-  description: "Our God is greater than all things, He exalts the humble and the small, He brings the poor up from down low, and brings the lost into the light His...",
-  alternates: getPoemAlternates("/salvation/believe-in-god", "en"),
-};
+  description: "Our God is greater than all things, / He exalts the humble and the small, / He brings the poor up from down low, / and brings the lost into the light",
+  poemPath: "/salvation/believe-in-god",
+  locale: "en",
+});
 
 # Believe in God
 

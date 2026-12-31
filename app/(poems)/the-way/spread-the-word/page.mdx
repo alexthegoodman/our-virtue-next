@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Spread the Word",
-  description: "Never leave the lost behind For darkness is waiting to overtake them Your Father loves the little birds He even gives life to the ants and bees...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "en"),
-};
+  description: "Never leave the lost behind / For darkness is waiting to overtake them / Your Father loves the little birds / He even gives life to the ants and bees",
+  poemPath: "/the-way/spread-the-word",
+  locale: "en",
+});
 
 # Spread the Word
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "भगवान में विश्वास करें",
-  description: "हमारा भगवान सभी चीजों से बड़ा है, वह विनम्र और छोटे को ऊँचा उठाता है, वह गरीबों को नीचे से ऊपर लाता है, और खोए हुए को प्रकाश में लाता है उसकी इच्छा...",
-  alternates: getPoemAlternates("/salvation/believe-in-god", "hi"),
-};
+  description: "हमारा भगवान सभी चीजों से बड़ा है, / वह विनम्र और छोटे को ऊँचा उठाता है, / वह गरीबों को नीचे से ऊपर लाता है, / और खोए हुए को प्रकाश में लाता है",
+  poemPath: "/salvation/believe-in-god",
+  locale: "hi",
+});
 
 # भगवान में विश्वास करें
 

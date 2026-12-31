@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Una Iglesia",
-  description: "Como creyentes nos reunimos juntos Juntos alabamos y adoramos a nuestro Dios en amor Compartimos enseñanzas y nos ayudamos a crecer en la Palabra Y...",
-  alternates: getPoemAlternates("/the-people/one-church", "es"),
-};
+  description: "Como creyentes nos reunimos juntos / Juntos alabamos y adoramos a nuestro Dios en amor / Compartimos enseñanzas y nos ayudamos a crecer en la Palabra",
+  poemPath: "/the-people/one-church",
+  locale: "es",
+});
 
 # Una Iglesia
 

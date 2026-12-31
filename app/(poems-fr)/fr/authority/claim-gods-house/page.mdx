@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Revendiquer la Maison de Dieu",
-  description: "Le propriétaire de la maison Porte la culpabilité et ses fardeaux Mais un propriétaire devrait être fiable Les dirigeants sont dégoûtés par la négligence",
-  alternates: getPoemAlternates("/authority/claim-gods-house", "fr"),
-};
+  description: "Le propriétaire de la maison / Porte la culpabilité et ses fardeaux / Mais un propriétaire devrait être fiable",
+  poemPath: "/authority/claim-gods-house",
+  locale: "fr",
+});
 
 # Revendiquer la Maison de Dieu
 

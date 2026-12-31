@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Beware of Carnage",
-  description: "O, Father, help the stranded one Help those taken by calamity Hurricanes lay homes to ruin The wildfire leaves ash behind Indeed, the chronic pains are...",
-  alternates: getPoemAlternates("/suffering/beware-of-carnage", "en"),
-};
+  description: "O, Father, help the stranded one / Help those taken by calamity / Hurricanes lay homes to ruin / The wildfire leaves ash behind",
+  poemPath: "/suffering/beware-of-carnage",
+  locale: "en",
+});
 
 # Beware of Carnage
 

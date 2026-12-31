@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Be Not Weak",
-  description: "ہمارا باپ غریبوں کا وکیل ہے وہ بے کسوں کی مدد کرتا ہے اس کے بغیر، ظالموں کا غصہ بڑھتا ہے سنے جانے والوں کی کوئی آواز نہیں ہوتی جب زلزلہ بڑا ہو اور...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "ur"),
-};
+  description: "ہمارا باپ غریبوں کا وکیل ہے / وہ بے کسوں کی مدد کرتا ہے / اس کے بغیر، ظالموں کا غصہ بڑھتا ہے / سنے جانے والوں کی کوئی آواز نہیں ہوتی / جب زلزلہ بڑا ہو",
+  poemPath: "/suffering/be-not-weak",
+  locale: "ur",
+});
 
 # Be Not Weak
 

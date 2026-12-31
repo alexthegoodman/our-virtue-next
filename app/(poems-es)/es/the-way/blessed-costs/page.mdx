@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Costos Benditos",
-  description: "Si realmente te importaran los pobres, trabajarías por su bien Si realmente te importaran los pobres, asumirías sus dificultades Si realmente te...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "es"),
-};
+  description: "Si realmente te importaran los pobres, trabajarías por su bien / Si realmente te importaran los pobres, asumirías sus dificultades",
+  poemPath: "/the-way/blessed-costs",
+  locale: "es",
+});
 
 # Costos Benditos
 

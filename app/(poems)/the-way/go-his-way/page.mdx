@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Go His Way",
-  description: "Our God created the Heavens and the Earth He determined what is good and called it His own While Satan did everything else and it was all evil Wisdom...",
-  alternates: getPoemAlternates("/the-way/go-his-way", "en"),
-};
+  description: "Our God created the Heavens and the Earth / He determined what is good and called it His own / While Satan did everything else and it was all evil",
+  poemPath: "/the-way/go-his-way",
+  locale: "en",
+});
 
 # Go His Way
 

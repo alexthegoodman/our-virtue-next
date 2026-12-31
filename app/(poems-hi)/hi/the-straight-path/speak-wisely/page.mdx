@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "बुद्धिमानी से बोलें",
-  description: "अपने भाषण का ध्यान रखें शब्द लोगों को शांतिपूर्ण स्थलों की ओर ले जा सकते हैं और उनके पास दशकों के काम को नष्ट करने की शक्ति है याद रखें कि सबसे...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "hi"),
-};
+  description: "अपने भाषण का ध्यान रखें / शब्द लोगों को शांतिपूर्ण स्थलों की ओर ले जा सकते हैं / और उनके पास दशकों के काम को नष्ट करने की शक्ति है",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "hi",
+});
 
 # बुद्धिमानी से बोलें
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Marcher Droit",
-  description: "Les hypocrites s'attendent à ce que les autres se comportent correctement Mais ils ne le pratiquent pas eux-mêmes Ils condamnent les autres pour des...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "fr"),
-};
+  description: "Les hypocrites s'attendent à ce que les autres se comportent correctement / Mais ils ne le pratiquent pas eux-mêmes",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "fr",
+});
 
 # Marcher Droit
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "संतुलन का उपयोग करें",
-  description: "अत्यधिकता मूर्खों के लिए जाल है विपरीत प्रभावी और असंगत फिर भी अनजान आँखों के लिए आकर्षक कुछ भी न अधिक करें न कम सावधान और संतुलित रहें और जो सबसे...",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "hi"),
-};
+  description: "अत्यधिकता मूर्खों के लिए जाल है / विपरीत प्रभावी और असंगत / फिर भी अनजान आँखों के लिए आकर्षक / कुछ भी न अधिक करें न कम / सावधान और संतुलित रहें",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "hi",
+});
 
 # संतुलन का उपयोग करें
 

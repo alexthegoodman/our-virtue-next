@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sentimientos Oscuros",
-  description: "La ira ha atrapado a innumerables personas De hecho, los enojados a menudo se sienten justificados Sin embargo, uno debería alejarse de su ira Porque...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "es"),
-};
+  description: "La ira ha atrapado a innumerables personas / De hecho, los enojados a menudo se sienten justificados / Sin embargo, uno debería alejarse de su ira",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "es",
+});
 
 # Sentimientos Oscuros
 

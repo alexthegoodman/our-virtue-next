@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "예수님을 따르세요",
-  description: "실로, 우리의 하나님은 지구에서 살았던 아들을 두셨습니다 그는 이타적이며 사랑과 평화로 가득했습니다 그러나 그는 가난과 어려움의 삶을 살았습니다 네, 우리의 아버지는 그를 자신의 것으로 부르기로 선택하셨습니다 그리고 선택된 그분은 우리를 형제와 자매라 불렀습니다 그의...",
-  alternates: getPoemAlternates("/salvation/follow-jesus", "ko"),
-};
+  description: "실로, 우리의 하나님은 지구에서 살았던 아들을 두셨습니다 / 그는 이타적이며 사랑과 평화로 가득했습니다 / 그러나 그는 가난과 어려움의 삶을 살았습니다 / 네, 우리의 아버지는 그를 자신의 것으로 부르기로 선택하셨습니다 / 그리고 선택된 그분은 우리를 형제와 자매라 불렀습니다",
+  poemPath: "/salvation/follow-jesus",
+  locale: "ko",
+});
 
 # 예수님을 따르세요
 

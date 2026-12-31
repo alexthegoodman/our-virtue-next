@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Endure Affliction",
-  description: "God's Children do like the Angels Greater in heart and in mind, full of love Attacks and traps do not distract them They be kind, they wish blessings...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "en"),
-};
+  description: "God's Children do like the Angels / Greater in heart and in mind, full of love / Attacks and traps do not distract them",
+  poemPath: "/suffering/endure-affliction",
+  locale: "en",
+});
 
 # Endure Affliction
 

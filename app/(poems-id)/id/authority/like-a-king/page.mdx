@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Seperti Seorang Raja",
-  description: "Di Kerajaan Tuhan, para Raja bukanlah penguasa Mereka menempatkan diri di bawah rakyatnya Di Kerajaan Tuhan, para Raja seperti hamba Mereka mencari...",
-  alternates: getPoemAlternates("/authority/like-a-king", "id"),
-};
+  description: "Di Kerajaan Tuhan, para Raja bukanlah penguasa / Mereka menempatkan diri di bawah rakyatnya / Di Kerajaan Tuhan, para Raja seperti hamba",
+  poemPath: "/authority/like-a-king",
+  locale: "id",
+});
 
 # Seperti Seorang Raja
 

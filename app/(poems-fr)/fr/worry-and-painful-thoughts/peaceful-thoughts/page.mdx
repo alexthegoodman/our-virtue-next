@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pensées Pacifiques",
-  description: "Les pensées douloureuses sont souvent en conflit Les pensées douloureuses sont un gaspillage et un fardeau Elles tournent en boucle toute la journée...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peaceful-thoughts", "fr"),
-};
+  description: "Les pensées douloureuses sont souvent en conflit / Les pensées douloureuses sont un gaspillage et un fardeau / Elles tournent en boucle toute la journée",
+  poemPath: "/worry-and-painful-thoughts/peaceful-thoughts",
+  locale: "fr",
+});
 
 # Pensées Pacifiques
 

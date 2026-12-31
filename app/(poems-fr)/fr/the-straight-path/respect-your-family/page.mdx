@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Respectez votre famille",
-  description: "Notre Père veille sur Ses Enfants Ceux qui L’aiment, Il les élève Il observe, complet en connaissance Alors naissez de la maîtrise de soi, soyez pleins...",
-  alternates: getPoemAlternates("/the-straight-path/respect-your-family", "fr"),
-};
+  description: "Notre Père veille sur Ses Enfants / Ceux qui L’aiment, Il les élève / Il observe, complet en connaissance",
+  poemPath: "/the-straight-path/respect-your-family",
+  locale: "fr",
+});
 
 # Respectez votre famille
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "미움받는 것",
-  description: "하나님의 짐을 지는 것은 힘들다 당신의 해를 바라는 이들이 없어도 하나님을 가까이 섬기면 미움이 따르니 당신은 적들과 함께하게 될 것이다 그들은 당신을 조롱하고 깎아내릴 것이다 그들은 당신을 정당하지 않다고 하고 함정을 놓을 것이다 당신을 미워하는 이들은 해를 끼치려...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "ko"),
-};
+  description: "하나님의 짐을 지는 것은 힘들다 / 당신의 해를 바라는 이들이 없어도 / 하나님을 가까이 섬기면 미움이 따르니 / 당신은 적들과 함께하게 될 것이다 / 그들은 당신을 조롱하고 깎아내릴 것이다 / 그들은 당신을 정당하지 않다고 하고 함정을 놓을 것이다",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "ko",
+});
 
 # 미움받는 것
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Hakim dengan Adil",
-  description: "Penghakiman tidak layak bagi manusia Hanya Pencipta Kita yang memiliki pengetahuan lengkap Tak ada yang dapat membedakan atau memahami dengan cara yang...",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "id"),
-};
+  description: "Penghakiman tidak layak bagi manusia / Hanya Pencipta Kita yang memiliki pengetahuan lengkap",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "id",
+});
 
 # Hakim dengan Adil
 

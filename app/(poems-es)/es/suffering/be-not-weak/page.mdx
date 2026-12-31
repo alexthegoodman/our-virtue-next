@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "No Seas Débil",
-  description: "Nuestro Padre es el defensor de los pobres Él ayuda a los desamparados Sin Él, los tiranos reinarían Los no escuchados no tendrían voz Cuando el...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "es"),
-};
+  description: "Nuestro Padre es el defensor de los pobres / Él ayuda a los desamparados / Sin Él, los tiranos reinarían / Los no escuchados no tendrían voz",
+  poemPath: "/suffering/be-not-weak",
+  locale: "es",
+});
 
 # No Seas Débil
 

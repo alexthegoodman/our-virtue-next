@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Love One Another",
-  description: "Jesus spoke God’s Word And he gave commands from God Yet only few commands were given To love your God is the greatest commandment One without wisdom...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "en"),
-};
+  description: "Jesus spoke God’s Word / And he gave commands from God / Yet only few commands were given / To love your God is the greatest commandment",
+  poemPath: "/salvation/love-one-another",
+  locale: "en",
+});
 
 # Love One Another
 

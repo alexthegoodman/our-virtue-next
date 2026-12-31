@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "افعل الخير",
-  description: "تخيل ما فعله الناس لتحقيق النجاح فكر في المسافات التي يقطعونها لنيل الثروة لقد تعب الناس من أجل الكنوز الأرضية مع علمهم أن هذه الكنوز تختفي عندما يأتي...",
-  alternates: getPoemAlternates("/the-way/do-good", "ar"),
-};
+  description: "تخيل ما فعله الناس لتحقيق النجاح / فكر في المسافات التي يقطعونها لنيل الثروة / لقد تعب الناس من أجل الكنوز الأرضية",
+  poemPath: "/the-way/do-good",
+  locale: "ar",
+});
 
 # افعل الخير
 

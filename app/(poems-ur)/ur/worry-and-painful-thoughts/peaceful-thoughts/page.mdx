@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Peaceful Thoughts",
-  description: "دردناک خیالات اکثر تنازع میں ہوتے ہیں دردناک خیالات ایک بوجھ اور ضیاع ہیں یہ سارا دن چکر لگاتے ہیں یہ آپ کو طویل عرصے تک ستاتے ہیں کیوں ناقابل تبدیلی...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peaceful-thoughts", "ur"),
-};
+  description: "دردناک خیالات اکثر تنازع میں ہوتے ہیں / دردناک خیالات ایک بوجھ اور ضیاع ہیں / یہ سارا دن چکر لگاتے ہیں / یہ آپ کو طویل عرصے تک ستاتے ہیں",
+  poemPath: "/worry-and-painful-thoughts/peaceful-thoughts",
+  locale: "ur",
+});
 
 # Peaceful Thoughts
 

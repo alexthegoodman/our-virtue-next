@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pilihlah dengan Bebas",
-  description: "Bapa kita menciptakan setiap orang Setiap satu adalah individu Ia memberi kita pikiran dan hati kita sendiri Untuk membuat pilihan antara benar dan salah",
-  alternates: getPoemAlternates("/his-design/choose-freely", "id"),
-};
+  description: "Bapa kita menciptakan setiap orang / Setiap satu adalah individu / Ia memberi kita pikiran dan hati kita sendiri",
+  poemPath: "/his-design/choose-freely",
+  locale: "id",
+});
 
 # Pilihlah dengan Bebas
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "谦卑",
-  description: "回想我们的救主谦卑自己 展现他的爱与宽恕之心 亲手为门徒洗脚 谁能放弃所有财富， 谁能放弃所有权力， 以便向他的人民展现爱？ 这就是耶稣基督的爱 这就是谦卑心的价值 所以在你的事务中不要占据高位 而是无畏地选择低位 因为这反映了你对上帝的心 不要以傲慢的方式行走 不要自以为是或自我中心 而是让自己显得低于他人",
-  alternates: getPoemAlternates("/the-straight-path/be-humble", "zh"),
-};
+  description: "回想我们的救主谦卑自己 / 展现他的爱与宽恕之心 / 亲手为门徒洗脚 / 谁能放弃所有财富， / 谁能放弃所有权力， / 以便向他的人民展现爱？ / 这就是耶稣基督的爱 / 这就是谦卑心的价值 / 所以在你的事务中不要占据高位 / 而是无畏地选择低位 / 因为这反映了你对上帝的心 / 不要以傲慢的方式行走",
+  poemPath: "/the-straight-path/be-humble",
+  locale: "zh",
+});
 
 # 谦卑
 

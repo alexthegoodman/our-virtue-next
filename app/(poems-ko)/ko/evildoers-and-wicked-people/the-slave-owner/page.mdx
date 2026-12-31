@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "The Slave Owner",
-  description: "악마들은 가학적인 거짓말쟁이들이다 그들의 아버지는 죄의 발명가이다 고문자들은 사탄과 두 손을 나누고 사람들을 소유하는 자들은 그와 함께 침대를 나눈다 사람들의 자유 의지를 훔치는 자는 가장 잔인한 짓을 저지른 자이다 그리고 죽음보다 더 끔찍한 비극을 만들어냈다 그런...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/the-slave-owner", "ko"),
-};
+  description: "악마들은 가학적인 거짓말쟁이들이다 / 그들의 아버지는 죄의 발명가이다 / 고문자들은 사탄과 두 손을 나누고 / 사람들을 소유하는 자들은 그와 함께 침대를 나눈다 / 사람들의 자유 의지를 훔치는 자는 / 가장 잔인한 짓을 저지른 자이다 / 그리고 죽음보다 더 끔찍한 비극을 만들어냈다",
+  poemPath: "/evildoers-and-wicked-people/the-slave-owner",
+  locale: "ko",
+});
 
 # The Slave Owner
 

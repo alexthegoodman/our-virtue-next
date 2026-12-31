@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Cry No More",
-  description: "اندھیرا ہمیشہ وقت پر آتا ہے ہم سب وقت کے ساتھ غم کرتے ہیں، کیونکہ زمین کوئی گھر نہیں ہے ہمارا ماضی آج بھی ہمیں ستاتا ہے مشکلات اپنی امید سے بہت آگے تک...",
-  alternates: getPoemAlternates("/suffering/cry-no-more", "ur"),
-};
+  description: "اندھیرا ہمیشہ وقت پر آتا ہے / ہم سب وقت کے ساتھ غم کرتے ہیں، کیونکہ زمین کوئی گھر نہیں ہے / ہمارا ماضی آج بھی ہمیں ستاتا ہے",
+  poemPath: "/suffering/cry-no-more",
+  locale: "ur",
+});
 
 # Cry No More
 

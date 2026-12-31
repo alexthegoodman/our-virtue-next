@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "শাস্তি এবং করুণা",
-  description: "শাস্তি কিভাবে আনন্দদায়ক হতে পারে? একজন ঈশ্বরের মানুষ কি তাদের আনন্দদায়ক মনে করবে? নিশ্চয়ই, তিনি তাদের বিরল এবং দুঃখজনক মনে করবেন ঈশ্বরের সন্তানরা সব...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "bn"),
-};
+  description: "শাস্তি কিভাবে আনন্দদায়ক হতে পারে? / একজন ঈশ্বরের মানুষ কি তাদের আনন্দদায়ক মনে করবে? / নিশ্চয়ই, তিনি তাদের বিরল এবং দুঃখজনক মনে করবেন",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "bn",
+});
 
 # শাস্তি এবং করুণা
 

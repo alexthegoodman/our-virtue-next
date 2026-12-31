@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "نفرت کا سامنا",
-  description: "خدا کے بوجھ اٹھانا مشکل ہے یہاں تک کہ ان کے بغیر جو آپ کو نقصان پہنچانے کی کوشش کرتے ہیں خدا کی خدمت کرنا نفرت کو جنم دیتا ہے آپ اپنے دشمنوں کے ساتھ...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "ur"),
-};
+  description: "خدا کے بوجھ اٹھانا مشکل ہے / یہاں تک کہ ان کے بغیر جو آپ کو نقصان پہنچانے کی کوشش کرتے ہیں / خدا کی خدمت کرنا نفرت کو جنم دیتا ہے",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "ur",
+});
 
 # نفرت کا سامنا
 

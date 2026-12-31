@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Value the Weight",
-  description: "जीवन क्षणिक व्याकुलताओं से भरा है पृथ्वी स्वयं वादे करती है जिन्हें वह निभा नहीं सकती सतह भीतर के बारे में बहुत कम प्रकट करती है जबकि तुच्छ चीजें बहुत...",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "hi"),
-};
+  description: "जीवन क्षणिक व्याकुलताओं से भरा है / पृथ्वी स्वयं वादे करती है जिन्हें वह निभा नहीं सकती / सतह भीतर के बारे में बहुत कम प्रकट करती है",
+  poemPath: "/his-design/value-the-weight",
+  locale: "hi",
+});
 
 # Value the Weight
 

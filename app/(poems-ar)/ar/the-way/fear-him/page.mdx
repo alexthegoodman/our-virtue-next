@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "خاف منه",
-  description: "لكن ابقَ حذرًا تأكد أنك واعٍ لنفسك فإلهنا يراقب دائمًا وهو دائمًا الفائز كن مستعدًا، الأغنياء وأيضًا الأشرار فقد أُعدت عقوبة وهي حقًا لا تُحتمل على عكس...",
-  alternates: getPoemAlternates("/the-way/fear-him", "ar"),
-};
+  description: "لكن ابقَ حذرًا / تأكد أنك واعٍ لنفسك / فإلهنا يراقب دائمًا / وهو دائمًا الفائز / كن مستعدًا، الأغنياء / وأيضًا الأشرار / فقد أُعدت عقوبة / وهي حقًا لا تُحتمل",
+  poemPath: "/the-way/fear-him",
+  locale: "ar",
+});
 
 # خاف منه
 

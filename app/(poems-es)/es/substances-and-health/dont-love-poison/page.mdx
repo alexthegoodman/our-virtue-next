@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "No Ame el Veneno",
-  description: "Qué fácil es honrar a una persona excelente Pero el espejo está lleno de desaprobación ¿Despreciarás tu vida por ti mismo? Sin embargo, tu Creador ama...",
-  alternates: getPoemAlternates("/substances-and-health/dont-love-poison", "es"),
-};
+  description: "Qué fácil es honrar a una persona excelente / Pero el espejo está lleno de desaprobación / ¿Despreciarás tu vida por ti mismo?",
+  poemPath: "/substances-and-health/dont-love-poison",
+  locale: "es",
+});
 
 # No Ame el Veneno
 

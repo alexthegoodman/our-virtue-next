@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "सीधे चलो",
-  description: "पाखंडी दूसरों से सही व्यवहार की अपेक्षा करते हैं लेकिन वे स्वयं इसे नहीं अपनाते वे दूसरों को बुरे कर्मों के लिए दोषी ठहराते हैं लेकिन जब उन्हें भी दोषी...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "hi"),
-};
+  description: "पाखंडी दूसरों से सही व्यवहार की अपेक्षा करते हैं / लेकिन वे स्वयं इसे नहीं अपनाते / वे दूसरों को बुरे कर्मों के लिए दोषी ठहराते हैं",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "hi",
+});
 
 # सीधे चलो
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Allez Son Chemin",
-  description: "Notre Dieu a créé les Cieux et la Terre Il a déterminé ce qui est bon et l'a appelé le Sien Tandis que Satan faisait tout le reste et que tout était mal",
-  alternates: getPoemAlternates("/the-way/go-his-way", "fr"),
-};
+  description: "Notre Dieu a créé les Cieux et la Terre / Il a déterminé ce qui est bon et l'a appelé le Sien / Tandis que Satan faisait tout le reste et que tout était mal",
+  poemPath: "/the-way/go-his-way",
+  locale: "fr",
+});
 
 # Allez Son Chemin
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Utiliser le Droit",
-  description: "Notre Père n'est pas content de l'ivresse Il n'aime pas les éclats ni l'agression Ni n'aime-t-Il dormir tout le temps On devrait marcher et parler...",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "fr"),
-};
+  description: "Notre Père n'est pas content de l'ivresse / Il n'aime pas les éclats ni l'agression / Ni n'aime-t-Il dormir tout le temps",
+  poemPath: "/substances-and-health/use-right",
+  locale: "fr",
+});
 
 # Utiliser le Droit
 

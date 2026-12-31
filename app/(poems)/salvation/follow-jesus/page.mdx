@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Follow Jesus",
-  description: "Indeed, Our God had a Son who lived on Earth He was selfless and full of love and peace Yet he lived a life of poverty and difficulty Yes, Our Father...",
-  alternates: getPoemAlternates("/salvation/follow-jesus", "en"),
-};
+  description: "Indeed, Our God had a Son who lived on Earth / He was selfless and full of love and peace / Yet he lived a life of poverty and difficulty",
+  poemPath: "/salvation/follow-jesus",
+  locale: "en",
+});
 
 # Follow Jesus
 

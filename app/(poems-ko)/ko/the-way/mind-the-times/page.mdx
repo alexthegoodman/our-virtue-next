@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "시대를 생각하라",
-  description: "의식은 사람들을 더 가깝게 만든다 습관으로서 연대를 형성한다 구원의 수단으로 거짓으로 높여지며 그들은 짐을 지고 또한 그것을 덜어준다 하나님을 위해 정기적으로 행해질 때 마음으로 행할 때만 중요하다 하나님께 진실한 이는 그를 기쁘게 하며 마지못해 순종하는 이는 기도해야 한다",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "ko"),
-};
+  description: "의식은 사람들을 더 가깝게 만든다 / 습관으로서 연대를 형성한다 / 구원의 수단으로 거짓으로 높여지며 / 그들은 짐을 지고 또한 그것을 덜어준다 / 하나님을 위해 정기적으로 행해질 때 / 마음으로 행할 때만 중요하다 / 하나님께 진실한 이는 그를 기쁘게 하며",
+  poemPath: "/the-way/mind-the-times",
+  locale: "ko",
+});
 
 # 시대를 생각하라
 

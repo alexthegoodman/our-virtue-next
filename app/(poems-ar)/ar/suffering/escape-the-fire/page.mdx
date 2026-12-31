@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Escape the Fire",
-  description: "النار ستغلي ذاتك الداخلية ومسؤولوها سيلومونك يا له من منزل مؤسف هل يمكنك أن تتعلم رغم ذلك؟ هل يمكنك أن تقدر خالقك لكي يفيض حبك، حتى ترى النور في سجانيك؟",
-  alternates: getPoemAlternates("/suffering/escape-the-fire", "ar"),
-};
+  description: "النار ستغلي ذاتك الداخلية / ومسؤولوها سيلومونك / يا له من منزل مؤسف / هل يمكنك أن تتعلم رغم ذلك؟ / هل يمكنك أن تقدر خالقك / لكي يفيض حبك،",
+  poemPath: "/suffering/escape-the-fire",
+  locale: "ar",
+});
 
 # Escape the Fire
 

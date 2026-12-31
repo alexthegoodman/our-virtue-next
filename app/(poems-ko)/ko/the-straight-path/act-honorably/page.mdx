@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "존경스럽게 행동하라",
-  description: "우리 하나님은 지혜를 구하는 자를 기뻐하신다 그는 존경받고자 하는 자를 지지하신다 우리 하나님은 의로운 자의 편에 계신다 다른 이들에게 안전한 본보기를 보여라 그들이 너처럼 행동한다면, 선함을 발견할 것이다 그러니 존경스럽고 반복 가능한 일을 하라 성공하는 자들의 선함을 찾아라",
-  alternates: getPoemAlternates("/the-straight-path/act-honorably", "ko"),
-};
+  description: "우리 하나님은 지혜를 구하는 자를 기뻐하신다 / 그는 존경받고자 하는 자를 지지하신다 / 우리 하나님은 의로운 자의 편에 계신다 / 다른 이들에게 안전한 본보기를 보여라 / 그들이 너처럼 행동한다면, 선함을 발견할 것이다 / 그러니 존경스럽고 반복 가능한 일을 하라",
+  poemPath: "/the-straight-path/act-honorably",
+  locale: "ko",
+});
 
 # 존경스럽게 행동하라
 

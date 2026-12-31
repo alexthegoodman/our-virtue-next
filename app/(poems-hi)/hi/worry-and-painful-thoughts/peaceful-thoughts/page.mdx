@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "शांति के विचार",
-  description: "दुखद विचार अक्सर संघर्ष में होते हैं दुखद विचार एक बर्बादी और बोझ हैं वे पूरे दिन चक्कर लगाते हैं वे आपको लंबे समय तक परेशान करते हैं क्यों बदलें अचूक को",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peaceful-thoughts", "hi"),
-};
+  description: "दुखद विचार अक्सर संघर्ष में होते हैं / दुखद विचार एक बर्बादी और बोझ हैं / वे पूरे दिन चक्कर लगाते हैं / वे आपको लंबे समय तक परेशान करते हैं",
+  poemPath: "/worry-and-painful-thoughts/peaceful-thoughts",
+  locale: "hi",
+});
 
 # शांति के विचार
 

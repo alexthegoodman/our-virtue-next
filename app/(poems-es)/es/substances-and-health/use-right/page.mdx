@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Uso Correcto",
-  description: "Nuestro Padre no se complace en la embriaguez No le gustan los arrebatos ni la agresión Tampoco ama dormir todo el tiempo Uno debe caminar y hablar con...",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "es"),
-};
+  description: "Nuestro Padre no se complace en la embriaguez / No le gustan los arrebatos ni la agresión / Tampoco ama dormir todo el tiempo",
+  poemPath: "/substances-and-health/use-right",
+  locale: "es",
+});
 
 # Uso Correcto
 

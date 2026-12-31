@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pikiran Damai",
-  description: "Pikiran menyakitkan sering kali bertentangan Pikiran menyakitkan adalah pemborosan dan beban Mereka berputar sepanjang hari Mereka menghantuimu dalam...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peaceful-thoughts", "id"),
-};
+  description: "Pikiran menyakitkan sering kali bertentangan / Pikiran menyakitkan adalah pemborosan dan beban / Mereka berputar sepanjang hari",
+  poemPath: "/worry-and-painful-thoughts/peaceful-thoughts",
+  locale: "id",
+});
 
 # Pikiran Damai
 

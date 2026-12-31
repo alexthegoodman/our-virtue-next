@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "শান্তি প্রতিষ্ঠা করুন",
-  description: "> নিজের মধ্যে বা নিজের বিরুদ্ধে লড়াই করবেন না > প্রতিবেশীদের সঙ্গে লড়াই করবেন না > প্রতিপক্ষের সঙ্গে লড়াই করবেন না > পরিবারের সঙ্গে লড়াই করবেন না >...",
-  alternates: getPoemAlternates("/being-together/make-peace", "bn"),
-};
+  description: "নিজের মধ্যে বা নিজের বিরুদ্ধে লড়াই করবেন না / প্রতিবেশীদের সঙ্গে লড়াই করবেন না / প্রতিপক্ষের সঙ্গে লড়াই করবেন না / পরিবারের সঙ্গে লড়াই করবেন না",
+  poemPath: "/being-together/make-peace",
+  locale: "bn",
+});
 
 # শান্তি প্রতিষ্ঠা করুন
 

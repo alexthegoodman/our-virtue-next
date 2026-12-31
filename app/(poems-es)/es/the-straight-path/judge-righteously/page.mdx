@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Juzga Justamente",
-  description: "El juicio no es propio de las personas Solo Nuestro Creador tiene conocimiento completo Nadie puede discernir o comprender de igual manera Nuestro...",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "es"),
-};
+  description: "El juicio no es propio de las personas / Solo Nuestro Creador tiene conocimiento completo / Nadie puede discernir o comprender de igual manera",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "es",
+});
 
 # Juzga Justamente
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Evil People",
-  description: "অসৎ মানুষদের বোঝা কঠিন তারা অনিশ্চিতভাবে আচরণ করে তারা ভয়ঙ্কর অত্যাচার করে তাদের অনেকেই দানব দ্বারা পূর্ণ সম্পূর্ণ পাগল, নিজেদের যন্ত্রণার অধীনে তবুও...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "bn"),
-};
+  description: "অসৎ মানুষদের বোঝা কঠিন / তারা অনিশ্চিতভাবে আচরণ করে / তারা ভয়ঙ্কর অত্যাচার করে / তাদের অনেকেই দানব দ্বারা পূর্ণ / সম্পূর্ণ পাগল, নিজেদের যন্ত্রণার অধীনে",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "bn",
+});
 
 # Evil People
 

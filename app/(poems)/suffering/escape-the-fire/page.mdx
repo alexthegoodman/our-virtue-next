@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Escape the Fire",
-  description: "The fire will boil your inner self Its caretakers will blame you What a woeful home it is Might you learn despite this? Might you have reverence for...",
-  alternates: getPoemAlternates("/suffering/escape-the-fire", "en"),
-};
+  description: "The fire will boil your inner self / Its caretakers will blame you / What a woeful home it is / Might you learn despite this?",
+  poemPath: "/suffering/escape-the-fire",
+  locale: "en",
+});
 
 # Escape the Fire
 

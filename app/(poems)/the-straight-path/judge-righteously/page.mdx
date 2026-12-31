@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Judge Righteously",
-  description: "Judgement is not befitting of people Only Our Creator has complete knowledge None can discern or comprehend likewise Our Father gives the same choice...",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "en"),
-};
+  description: "Judgement is not befitting of people / Only Our Creator has complete knowledge / None can discern or comprehend likewise",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "en",
+});
 
 # Judge Righteously
 

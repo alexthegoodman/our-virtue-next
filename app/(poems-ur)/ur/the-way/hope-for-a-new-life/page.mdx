@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "نئی زندگی کی امید",
-  description: "زندگی دکھوں سے بھری ہوئی ہے اور کوئی بھی محفوظ نہیں زمین بمشکل اپنے لوگوں کو سہارا دیتی ہے کیونکہ انسان کو اناج کی ضرورت نہیں، بلکہ خدا کی محبت کی پھر...",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "ur"),
-};
+  description: "زندگی دکھوں سے بھری ہوئی ہے اور کوئی بھی محفوظ نہیں / زمین بمشکل اپنے لوگوں کو سہارا دیتی ہے / کیونکہ انسان کو اناج کی ضرورت نہیں، بلکہ خدا کی محبت کی",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "ur",
+});
 
 # نئی زندگی کی امید
 

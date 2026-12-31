@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اللوم على نفسك",
-  description: "الذين بلا أنانية لا يسعون لحياتهم الخاصة لا يعملون لملء حساباتهم الخاصة الحكماء يرون الخطأ في طرقهم لكن الحمقى يعتقدون أنهم لم يفعلوا شيئًا خاطئًا كن...",
-  alternates: getPoemAlternates("/being-together/blame-yourself", "ar"),
-};
+  description: "الذين بلا أنانية لا يسعون لحياتهم الخاصة / لا يعملون لملء حساباتهم الخاصة / الحكماء يرون الخطأ في طرقهم / لكن الحمقى يعتقدون أنهم لم يفعلوا شيئًا خاطئًا",
+  poemPath: "/being-together/blame-yourself",
+  locale: "ar",
+});
 
 # اللوم على نفسك
 

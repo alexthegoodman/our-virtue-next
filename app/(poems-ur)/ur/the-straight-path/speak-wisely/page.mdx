@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "سمجھداری سے بات کریں",
-  description: "اپنی زبان کا خیال رکھیں الفاظ لوگوں کو پُرامن مقامات کی طرف لے جا سکتے ہیں اور ان میں دہائیوں کی محنت کو تباہ کرنے کی طاقت ہے یاد رکھیں کہ سب سے عقلمند...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "ur"),
-};
+  description: "اپنی زبان کا خیال رکھیں / الفاظ لوگوں کو پُرامن مقامات کی طرف لے جا سکتے ہیں / اور ان میں دہائیوں کی محنت کو تباہ کرنے کی طاقت ہے",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "ur",
+});
 
 # سمجھداری سے بات کریں
 

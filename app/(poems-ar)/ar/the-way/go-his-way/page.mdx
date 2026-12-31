@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اذهب في طريقه",
-  description: "إلهنا خلق السماوات والأرض حدد ما هو جيد وسمّاه خاصاً به بينما فعل الشيطان كل شيء آخر وكان كل ذلك شراً الحكمة والبر يجب السعي وراءهما الحمق والشر هما...",
-  alternates: getPoemAlternates("/the-way/go-his-way", "ar"),
-};
+  description: "إلهنا خلق السماوات والأرض / حدد ما هو جيد وسمّاه خاصاً به / بينما فعل الشيطان كل شيء آخر وكان كل ذلك شراً / الحكمة والبر يجب السعي وراءهما",
+  poemPath: "/the-way/go-his-way",
+  locale: "ar",
+});
 
 # اذهب في طريقه
 

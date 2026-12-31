@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اختر بحرية",
-  description: "أبونا خلق كل شخص كل واحد فردٌ مميز أعطانا عقولاً وقلوباً خاصة بنا لنختار بين الصواب والخطأ حقاً، إنه يوفر لك بيئة محدودة داخلها يمنحك مساحة للاختيار...",
-  alternates: getPoemAlternates("/his-design/choose-freely", "ar"),
-};
+  description: "أبونا خلق كل شخص / كل واحد فردٌ مميز / أعطانا عقولاً وقلوباً خاصة بنا / لنختار بين الصواب والخطأ / حقاً، إنه يوفر لك بيئة محدودة / داخلها يمنحك مساحة للاختيار",
+  poemPath: "/his-design/choose-freely",
+  locale: "ar",
+});
 
 # اختر بحرية
 

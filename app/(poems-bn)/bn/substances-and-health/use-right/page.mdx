@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Use Right",
-  description: "আমাদের পিতা মদ্যপান দ্বারা সন্তুষ্ট নন তিনি উন্মাদনা বা আক্রমণ পছন্দ করেন না এবং তিনি সারাক্ষণ ঘুমানোও ভালোবাসেন না মানুষকে সাবধানে হাঁটতে এবং কথা বলতে হবে",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "bn"),
-};
+  description: "আমাদের পিতা মদ্যপান দ্বারা সন্তুষ্ট নন / তিনি উন্মাদনা বা আক্রমণ পছন্দ করেন না / এবং তিনি সারাক্ষণ ঘুমানোও ভালোবাসেন না",
+  poemPath: "/substances-and-health/use-right",
+  locale: "bn",
+});
 
 # Use Right
 

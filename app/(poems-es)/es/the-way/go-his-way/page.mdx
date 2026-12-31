@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ve Su Camino",
-  description: "Nuestro Dios creó los Cielos y la Tierra Él determinó lo que es bueno y lo llamó Suyo Mientras Satanás hacía todo lo demás y todo era maldad La...",
-  alternates: getPoemAlternates("/the-way/go-his-way", "es"),
-};
+  description: "Nuestro Dios creó los Cielos y la Tierra / Él determinó lo que es bueno y lo llamó Suyo / Mientras Satanás hacía todo lo demás y todo era maldad",
+  poemPath: "/the-way/go-his-way",
+  locale: "es",
+});
 
 # Ve Su Camino
 

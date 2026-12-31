@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Paix avec moins",
-  description: "La pauvreté est le fléau de la vie Le corps peut être faible Et il peut être vaincu par la maladie L'esprit consumé par le mal Hanté par l'horreur...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "fr"),
-};
+  description: "La pauvreté est le fléau de la vie / Le corps peut être faible / Et il peut être vaincu par la maladie / L'esprit consumé par le mal / Hanté par l'horreur",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "fr",
+});
 
 # Paix avec moins
 

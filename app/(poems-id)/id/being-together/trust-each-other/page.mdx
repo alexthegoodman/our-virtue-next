@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Percayalah Satu Sama Lain",
-  description: "Kepercayaan menyebarkan benihnya ke mana-mana Engkau akan memiliki pertumbuhan di setiap sudut Kepercayaan akan berlipat ganda lagi dan lagi Setiap...",
-  alternates: getPoemAlternates("/being-together/trust-each-other", "id"),
-};
+  description: "Kepercayaan menyebarkan benihnya ke mana-mana / Engkau akan memiliki pertumbuhan di setiap sudut / Kepercayaan akan berlipat ganda lagi dan lagi",
+  poemPath: "/being-together/trust-each-other",
+  locale: "id",
+});
 
 # Percayalah Satu Sama Lain
 

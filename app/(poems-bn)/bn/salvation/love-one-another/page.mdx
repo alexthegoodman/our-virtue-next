@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "একে অপরকে ভালোবাসো",
-  description: "যিশু ঈশ্বরের বাক্য বললেন এবং তিনি ঈশ্বরের আদেশ দিলেন তবে মাত্র কিছু আদেশ দেওয়া হলো তোমার ঈশ্বরকে ভালোবাসা সবচেয়ে বড় আদেশ যিনি জ্ঞানহীন, তিনি এটি...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "bn"),
-};
+  description: "যিশু ঈশ্বরের বাক্য বললেন / এবং তিনি ঈশ্বরের আদেশ দিলেন / তবে মাত্র কিছু আদেশ দেওয়া হলো / তোমার ঈশ্বরকে ভালোবাসা সবচেয়ে বড় আদেশ",
+  poemPath: "/salvation/love-one-another",
+  locale: "bn",
+});
 
 # একে অপরকে ভালোবাসো
 

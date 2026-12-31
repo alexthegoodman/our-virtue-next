@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Tentations",
-  description: "Satan est le conducteur du péché Il cherche son bien-être Et il nourrit son développement Parmi nous, il y a beaucoup de tentations En nous, il n'y a...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/temptations", "fr"),
-};
+  description: "Satan est le conducteur du péché / Il cherche son bien-être / Et il nourrit son développement / Parmi nous, il y a beaucoup de tentations",
+  poemPath: "/worry-and-painful-thoughts/temptations",
+  locale: "fr",
+});
 
 # Tentations
 

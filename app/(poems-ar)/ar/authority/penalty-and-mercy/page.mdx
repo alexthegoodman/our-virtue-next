@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "العقوبة والرحمة",
-  description: "كيف يمكن أن تكون العقوبة ممتعة؟ هل يمكن لرجل من الله أن يجدها مبهجة؟ بالتأكيد، سيعتبرها نادرة وغير سعيدة أبناء الله يقدرون الرحمة فوق كل قانون يستخدمون...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "ar"),
-};
+  description: "كيف يمكن أن تكون العقوبة ممتعة؟ / هل يمكن لرجل من الله أن يجدها مبهجة؟ / بالتأكيد، سيعتبرها نادرة وغير سعيدة / أبناء الله يقدرون الرحمة فوق كل قانون",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "ar",
+});
 
 # العقوبة والرحمة
 

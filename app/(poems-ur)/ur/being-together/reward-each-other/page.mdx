@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ایک دوسرے کو انعام دو",
-  description: "خدا، ہمارے باپ نے انجیل بھیجی ہے اس نے جھگڑالو لوگوں کو امن کی طرف بلایا ہے اور یہ تمہارے مخالفین کی پیروی نہیں ہے جس پر وہ چاہتا ہے کہ تم اپنی امیدیں رکھو",
-  alternates: getPoemAlternates("/being-together/reward-each-other", "ur"),
-};
+  description: "خدا، ہمارے باپ نے انجیل بھیجی ہے / اس نے جھگڑالو لوگوں کو امن کی طرف بلایا ہے / اور یہ تمہارے مخالفین کی پیروی نہیں ہے",
+  poemPath: "/being-together/reward-each-other",
+  locale: "ur",
+});
 
 # ایک دوسرے کو انعام دو
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "নতুন জীবনের আশা",
-  description: "জীবন দুঃখে পরিপূর্ণ এবং কেউ রেহাই পায় না পৃথিবী তার মানুষদের barely ধারণ করে কারণ মানুষের প্রয়োজন শস্য নয়, বরং ঈশ্বরের প্রেম তবুও হতাশায় থাকা...",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "bn"),
-};
+  description: "জীবন দুঃখে পরিপূর্ণ এবং কেউ রেহাই পায় না / পৃথিবী তার মানুষদের barely ধারণ করে / কারণ মানুষের প্রয়োজন শস্য নয়, বরং ঈশ্বরের প্রেম",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "bn",
+});
 
 # নতুন জীবনের আশা
 

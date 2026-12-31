@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Never Violate Another",
-  description: "The People are intimate Most of them are sexually inclined Grief and sorrow, trauma and damage These are (often) the fruits of sexual sin...",
-  alternates: getPoemAlternates("/authority/never-violate-another", "en"),
-};
+  description: "The People are intimate / Most of them are sexually inclined / Grief and sorrow, trauma and damage",
+  poemPath: "/authority/never-violate-another",
+  locale: "en",
+});
 
 # Never Violate Another
 

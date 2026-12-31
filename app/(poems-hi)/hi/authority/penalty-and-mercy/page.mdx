@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "दंड और दया",
-  description: "दंड को आनंददायक कैसे माना जा सकता है? क्या एक ईश्वर का आदमी इसे सुखद मान सकता है? निश्चित रूप से, वह इसे दुर्लभ और दुखद समझेगा ईश्वर के बच्चे दया को...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "hi"),
-};
+  description: "दंड को आनंददायक कैसे माना जा सकता है? / क्या एक ईश्वर का आदमी इसे सुखद मान सकता है? / निश्चित रूप से, वह इसे दुर्लभ और दुखद समझेगा",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "hi",
+});
 
 # दंड और दया
 

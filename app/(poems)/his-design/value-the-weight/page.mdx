@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Value the Weight",
-  description: "Life is full of fleeting distractions The Earth itself makes promises it cannot keep The surface reveals little of what is within While the petty...",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "en"),
-};
+  description: "Life is full of fleeting distractions / The Earth itself makes promises it cannot keep / The surface reveals little of what is within",
+  poemPath: "/his-design/value-the-weight",
+  locale: "en",
+});
 
 # Value the Weight
 

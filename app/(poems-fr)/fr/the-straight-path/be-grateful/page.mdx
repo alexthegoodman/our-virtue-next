@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Soyez Reconnaissant",
-  description: "Il fut un temps où Une certaine femme vint à Jésus Elle lui fit une belle chose En versant du parfum sur sa tête L'appréciation et la gratitude Elles...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "fr"),
-};
+  description: "Il fut un temps où / Une certaine femme vint à Jésus / Elle lui fit une belle chose / En versant du parfum sur sa tête / L'appréciation et la gratitude",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "fr",
+});
 
 # Soyez Reconnaissant
 

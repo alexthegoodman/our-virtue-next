@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Gunakan yang Benar",
-  description: "Bapa kita tidak senang dengan kemabukan Ia tidak suka ledakan atau agresi Ia juga tidak mencintai tidur sepanjang waktu Seseorang harus berjalan dan...",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "id"),
-};
+  description: "Bapa kita tidak senang dengan kemabukan / Ia tidak suka ledakan atau agresi / Ia juga tidak mencintai tidur sepanjang waktu",
+  poemPath: "/substances-and-health/use-right",
+  locale: "id",
+});
 
 # Gunakan yang Benar
 

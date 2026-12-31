@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "एक नए जीवन की आशा",
-  description: "जीवन दुखों से भरा है और कोई भी नहीं बचता पृथ्वी अपने लोगों को मुश्किल से सहारा देती है क्योंकि मनुष्य को अनाज की नहीं, बल्कि भगवान के प्रेम की आवश्यकता है",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "hi"),
-};
+  description: "जीवन दुखों से भरा है और कोई भी नहीं बचता / पृथ्वी अपने लोगों को मुश्किल से सहारा देती है / क्योंकि मनुष्य को अनाज की नहीं, बल्कि भगवान के प्रेम की आवश्यकता है",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "hi",
+});
 
 # एक नए जीवन की आशा
 

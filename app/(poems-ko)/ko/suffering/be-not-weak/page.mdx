@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "약해지지 마라",
-  description: "우리 아버지는 가난한 자의 변호자이시다 그는 무력한 자를 돕는다 그가 없으면, 폭군들은 격렬하게 날뛰고 들리지 않는 자는 목소리를 잃는다 지진이 클 때 그리고 파괴가 더욱 심할 때 강한 자들은 산산조각 나고 오래된 생각들은 잊혀지지 않고 악을 키우기 위해 돌아온다 힘이...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "ko"),
-};
+  description: "우리 아버지는 가난한 자의 변호자이시다 / 그는 무력한 자를 돕는다 / 그가 없으면, 폭군들은 격렬하게 날뛰고 / 들리지 않는 자는 목소리를 잃는다 / 지진이 클 때 / 그리고 파괴가 더욱 심할 때 / 강한 자들은 산산조각 나고 / 오래된 생각들은 잊혀지지 않고",
+  poemPath: "/suffering/be-not-weak",
+  locale: "ko",
+});
 
 # 약해지지 마라
 

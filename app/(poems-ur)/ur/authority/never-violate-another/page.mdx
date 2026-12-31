@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "کبھی بھی کسی کی خلاف ورزی نہ کریں",
-  description: "لوگ قریب ہیں ان میں سے زیادہ تر جنسی طور پر مائل ہیں غم اور افسوس، صدمہ اور نقصان یہ اکثر جنسی گناہ کے پھل ہیں (زندگی بدلنے والے واقعات) محبت اور قربت،...",
-  alternates: getPoemAlternates("/authority/never-violate-another", "ur"),
-};
+  description: "لوگ قریب ہیں / ان میں سے زیادہ تر جنسی طور پر مائل ہیں / غم اور افسوس، صدمہ اور نقصان / یہ اکثر جنسی گناہ کے پھل ہیں (زندگی بدلنے والے واقعات)",
+  poemPath: "/authority/never-violate-another",
+  locale: "ur",
+});
 
 # کبھی بھی کسی کی خلاف ورزی نہ کریں
 

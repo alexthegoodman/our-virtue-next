@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Spread the Word",
-  description: "کبھی بھی کھوئے ہوئے لوگوں کو پیچھے مت چھوڑو کیونکہ تاریکی ان پر چھا جانے کو تیار ہے تمہارا باپ چھوٹے پرندوں سے محبت کرتا ہے وہ تو چیونٹیوں اور شہد کی...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "ur"),
-};
+  description: "کبھی بھی کھوئے ہوئے لوگوں کو پیچھے مت چھوڑو / کیونکہ تاریکی ان پر چھا جانے کو تیار ہے / تمہارا باپ چھوٹے پرندوں سے محبت کرتا ہے",
+  poemPath: "/the-way/spread-the-word",
+  locale: "ur",
+});
 
 # Spread the Word
 

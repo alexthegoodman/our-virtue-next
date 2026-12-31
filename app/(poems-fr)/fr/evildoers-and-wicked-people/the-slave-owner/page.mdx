@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Le Propriétaire d'Esclaves",
-  description: "Les démons sont des menteurs sadistes Leur père est l'inventeur du péché Les tortionnaires partagent leurs deux mains avec Satan Les possesseurs de...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/the-slave-owner", "fr"),
-};
+  description: "Les démons sont des menteurs sadistes / Leur père est l'inventeur du péché / Les tortionnaires partagent leurs deux mains avec Satan",
+  poemPath: "/evildoers-and-wicked-people/the-slave-owner",
+  locale: "fr",
+});
 
 # Le Propriétaire d'Esclaves
 

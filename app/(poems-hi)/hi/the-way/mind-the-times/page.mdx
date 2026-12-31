@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "समय का ध्यान रखें",
-  description: "अनुष्ठान लोगों को एक साथ लाते हैं जैसे आदतें एकता का निर्माण करती हैं गलत तरीके से उद्धार का साधन समझा जाता है वे बोझ उठाते हैं और उन्हें हल्का भी करते हैं",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "hi"),
-};
+  description: "अनुष्ठान लोगों को एक साथ लाते हैं / जैसे आदतें एकता का निर्माण करती हैं / गलत तरीके से उद्धार का साधन समझा जाता है",
+  poemPath: "/the-way/mind-the-times",
+  locale: "hi",
+});
 
 # समय का ध्यान रखें
 

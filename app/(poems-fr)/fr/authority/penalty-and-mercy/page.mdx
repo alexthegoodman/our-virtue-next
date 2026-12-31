@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pénalité et Miséricorde",
-  description: "Comment une pénalité peut-elle être agréable ? Un homme de Dieu pourrait-il les trouver plaisantes ? Sûrement, il les considérerait rares et malheureuses",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "fr"),
-};
+  description: "Comment une pénalité peut-elle être agréable ? / Un homme de Dieu pourrait-il les trouver plaisantes ? / Sûrement, il les considérerait rares et malheureuses",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "fr",
+});
 
 # Pénalité et Miséricorde
 

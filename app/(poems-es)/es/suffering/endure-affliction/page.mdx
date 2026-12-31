@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Soporta la Aflicción",
-  description: "Los Hijos de Dios son como los Ángeles Mayores en corazón y en mente, llenos de amor Los ataques y trampas no los distraen Son amables, desean...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "es"),
-};
+  description: "Los Hijos de Dios son como los Ángeles / Mayores en corazón y en mente, llenos de amor / Los ataques y trampas no los distraen",
+  poemPath: "/suffering/endure-affliction",
+  locale: "es",
+});
 
 # Soporta la Aflicción
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Actúa en Secreto",
-  description: "No presumimos de nuestra creencia No llevamos nuestra fe De hecho, no hacemos buenas obras para ser vistos Aunque dejamos que nuestra luz brille ante...",
-  alternates: getPoemAlternates("/the-straight-path/act-in-secret", "es"),
-};
+  description: "No presumimos de nuestra creencia / No llevamos nuestra fe / De hecho, no hacemos buenas obras para ser vistos",
+  poemPath: "/the-straight-path/act-in-secret",
+  locale: "es",
+});
 
 # Actúa en Secreto
 

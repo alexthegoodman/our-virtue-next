@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "उसे डराओ",
-  description: "फिर भी अपने सतर्क रहो सुनिश्चित करो कि तुम आत्म-जागरूक हो क्योंकि हमारा भगवान हमेशा देख रहा है और वह हमेशा विजेता है तैयार रहो, अमीर लोग और बुरे लोग...",
-  alternates: getPoemAlternates("/the-way/fear-him", "hi"),
-};
+  description: "फिर भी अपने सतर्क रहो / सुनिश्चित करो कि तुम आत्म-जागरूक हो / क्योंकि हमारा भगवान हमेशा देख रहा है / और वह हमेशा विजेता है / तैयार रहो, अमीर लोग",
+  poemPath: "/the-way/fear-him",
+  locale: "hi",
+});
 
 # उसे डराओ
 

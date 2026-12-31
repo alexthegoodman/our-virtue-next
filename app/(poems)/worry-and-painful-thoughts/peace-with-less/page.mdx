@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Peace with Less",
-  description: "Poverty is the bane of life The body may be weak And it may be overcome by disease The mind consumed by evil Haunted by horror Full of worry Indeed,...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "en"),
-};
+  description: "Poverty is the bane of life / The body may be weak / And it may be overcome by disease / The mind consumed by evil / Haunted by horror / Full of worry",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "en",
+});
 
 # Peace with Less
 

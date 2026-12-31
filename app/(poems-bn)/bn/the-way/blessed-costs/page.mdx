@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Blessed Costs",
-  description: "যদি তুমি সত্যিই গরীবদের জন্য যত্নশীল হও, তবে তুমি তাদের জন্য কাজ করবে যদি তুমি সত্যিই গরীবদের জন্য যত্নশীল হও, তবে তুমি তাদের কষ্টগুলো গ্রহণ করবে যদি...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "bn"),
-};
+  description: "যদি তুমি সত্যিই গরীবদের জন্য যত্নশীল হও, তবে তুমি তাদের জন্য কাজ করবে / যদি তুমি সত্যিই গরীবদের জন্য যত্নশীল হও, তবে তুমি তাদের কষ্টগুলো গ্রহণ করবে",
+  poemPath: "/the-way/blessed-costs",
+  locale: "bn",
+});
 
 # Blessed Costs
 

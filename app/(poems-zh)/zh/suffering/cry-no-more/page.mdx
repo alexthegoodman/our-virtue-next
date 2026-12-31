@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "不再哭泣",
-  description: "黑暗总会如期而至 我们都在时光中悲伤，因为地球不是家 我们的过去即使在今天也在纠缠我们 艰难的时光远超出希望的界限 这地球只是崩溃的岩石吗？ 我们所经历的一切难道没有意义吗？ 不，神掌控一切！ 所有的沙子和所有的雪！ 我可能在某个努力中失败 神为我准备了另一个机会 我可能失去我的庇护...",
-  alternates: getPoemAlternates("/suffering/cry-no-more", "zh"),
-};
+  description: "黑暗总会如期而至 / 我们都在时光中悲伤，因为地球不是家 / 我们的过去即使在今天也在纠缠我们 / 艰难的时光远超出希望的界限 / 这地球只是崩溃的岩石吗？ / 我们所经历的一切难道没有意义吗？ / 不，神掌控一切！ / 所有的沙子和所有的雪！ / 我可能在某个努力中失败 / 神为我准备了另一个机会",
+  poemPath: "/suffering/cry-no-more",
+  locale: "zh",
+});
 
 # 不再哭泣
 

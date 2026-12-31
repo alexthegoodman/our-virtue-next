@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "एक-दूसरे से प्रेम करो",
-  description: "यीशु ने परमेश्वर का वचन कहा और उन्होंने परमेश्वर से आदेश दिए फिर भी केवल कुछ आदेश दिए गए अपने परमेश्वर से प्रेम करना सबसे बड़ा आदेश है जो बिना ज्ञान के...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "hi"),
-};
+  description: "यीशु ने परमेश्वर का वचन कहा / और उन्होंने परमेश्वर से आदेश दिए / फिर भी केवल कुछ आदेश दिए गए / अपने परमेश्वर से प्रेम करना सबसे बड़ा आदेश है",
+  poemPath: "/salvation/love-one-another",
+  locale: "hi",
+});
 
 # एक-दूसरे से प्रेम करो
 

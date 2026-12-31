@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Endure Affliction",
-  description: "خدا کے بچے فرشتوں کی طرح ہیں دل اور دماغ میں بڑے، محبت سے بھرے حملے اور جال انہیں نہیں بھٹکاتے وہ مہربان ہوتے ہیں، بدلے میں برکتیں چاہتے ہیں طویل جملے...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "ur"),
-};
+  description: "خدا کے بچے فرشتوں کی طرح ہیں / دل اور دماغ میں بڑے، محبت سے بھرے / حملے اور جال انہیں نہیں بھٹکاتے / وہ مہربان ہوتے ہیں، بدلے میں برکتیں چاہتے ہیں",
+  poemPath: "/suffering/endure-affliction",
+  locale: "ur",
+});
 
 # Endure Affliction
 

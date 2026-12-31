@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Faites Attention aux Temps",
-  description: "Les rituels rapprochent un peuple Comme des habitudes, ils construisent la solidarité Exaltés faussement comme un moyen de salut Ils portent des...",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "fr"),
-};
+  description: "Les rituels rapprochent un peuple / Comme des habitudes, ils construisent la solidarité / Exaltés faussement comme un moyen de salut",
+  poemPath: "/the-way/mind-the-times",
+  locale: "fr",
+});
 
 # Faites Attention aux Temps
 

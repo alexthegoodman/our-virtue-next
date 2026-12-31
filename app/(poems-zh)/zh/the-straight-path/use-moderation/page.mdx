@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "使用适度",
-  description: "极端是愚者的陷阱 适得其反且不合理 然而对无助的眼睛却如此吸引 最好不要过度或不足 既要留心又要适度 寻求最合适的事物 我们的父亲喜悦于关心彼此的人 所以不要追求任何危险的事物 极端无疑是危险的",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "zh"),
-};
+  description: "极端是愚者的陷阱 / 适得其反且不合理 / 然而对无助的眼睛却如此吸引 / 最好不要过度或不足 / 既要留心又要适度 / 寻求最合适的事物 / 我们的父亲喜悦于关心彼此的人 / 所以不要追求任何危险的事物 / 极端无疑是危险的",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "zh",
+});
 
 # 使用适度
 

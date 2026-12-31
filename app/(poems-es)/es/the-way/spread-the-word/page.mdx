@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Difunde la Palabra",
-  description: "Nunca dejes atrás a los perdidos Porque la oscuridad está esperando para apoderarse de ellos Tu Padre ama a los pajaritos Él incluso da vida a las...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "es"),
-};
+  description: "Nunca dejes atrás a los perdidos / Porque la oscuridad está esperando para apoderarse de ellos / Tu Padre ama a los pajaritos",
+  poemPath: "/the-way/spread-the-word",
+  locale: "es",
+});
 
 # Difunde la Palabra
 

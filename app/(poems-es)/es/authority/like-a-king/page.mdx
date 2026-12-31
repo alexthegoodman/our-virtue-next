@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Como un Rey",
-  description: "En el Reino de Dios, los Reyes no son gobernantes Se colocan debajo de su pueblo En el Reino de Dios, los Reyes son como siervos Buscan el beneficio de...",
-  alternates: getPoemAlternates("/authority/like-a-king", "es"),
-};
+  description: "En el Reino de Dios, los Reyes no son gobernantes / Se colocan debajo de su pueblo / En el Reino de Dios, los Reyes son como siervos",
+  poemPath: "/authority/like-a-king",
+  locale: "es",
+});
 
 # Como un Rey
 

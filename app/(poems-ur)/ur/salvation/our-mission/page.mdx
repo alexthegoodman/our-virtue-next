@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ہمارا مشن",
-  description: "> تمام لوگوں کو ان کی غربت سے نجات دلائیں، > اپنے خدا کی دنیا بھر میں عظمت بیان کریں",
-  alternates: getPoemAlternates("/salvation/our-mission", "ur"),
-};
+  description: "تمام لوگوں کو ان کی غربت سے نجات دلائیں، / اپنے خدا کی دنیا بھر میں عظمت بیان کریں",
+  poemPath: "/salvation/our-mission",
+  locale: "ur",
+});
 
 # ہمارا مشن
 

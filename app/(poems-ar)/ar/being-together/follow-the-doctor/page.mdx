@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اتبع الطبيب",
-  description: "الناس لديهم شعر وأجساد متسخة لديهم أمراض وأوجاع حتى بعض ما هو مخفي داخل قلوبهم وضع عليهم مما حدث سابقًا الآخرون سيتجنبون ويصبحون خجولين أولئك الذين...",
-  alternates: getPoemAlternates("/being-together/follow-the-doctor", "ar"),
-};
+  description: "الناس لديهم شعر وأجساد متسخة / لديهم أمراض وأوجاع / حتى بعض ما هو مخفي داخل قلوبهم / وضع عليهم مما حدث سابقًا / الآخرون سيتجنبون ويصبحون خجولين",
+  poemPath: "/being-together/follow-the-doctor",
+  locale: "ar",
+});
 
 # اتبع الطبيب
 

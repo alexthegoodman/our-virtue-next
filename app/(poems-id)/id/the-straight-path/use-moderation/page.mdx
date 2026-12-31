@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Gunakan Moderasi",
-  description: "Ekstrem adalah perangkap bagi yang tidak bijaksana Tidak produktif dan tidak masuk akal Namun begitu menarik bagi mata yang tidak terbantu Lebih baik...",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "id"),
-};
+  description: "Ekstrem adalah perangkap bagi yang tidak bijaksana / Tidak produktif dan tidak masuk akal / Namun begitu menarik bagi mata yang tidak terbantu",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "id",
+});
 
 # Gunakan Moderasi
 

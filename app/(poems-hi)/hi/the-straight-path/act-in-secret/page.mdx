@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "गुप्त कार्य करें",
-  description: "हम अपने विश्वास का प्रदर्शन नहीं करते हम अपने धर्म को नहीं पहनते वास्तव में, हम अच्छे काम इसलिये नहीं करते कि लोग देखें हालांकि हम अपने प्रकाश को...",
-  alternates: getPoemAlternates("/the-straight-path/act-in-secret", "hi"),
-};
+  description: "हम अपने विश्वास का प्रदर्शन नहीं करते / हम अपने धर्म को नहीं पहनते / वास्तव में, हम अच्छे काम इसलिये नहीं करते कि लोग देखें",
+  poemPath: "/the-straight-path/act-in-secret",
+  locale: "hi",
+});
 
 # गुप्त कार्य करें
 

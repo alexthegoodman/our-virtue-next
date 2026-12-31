@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Call to Him",
-  description: "> Prayer of Virtue: > جب میں لڑوں، تو مجھے لڑنے سے روکے > جب میں بے صبر ہوں، تو مجھے صبر عطا کرے > جب میں مغرور ہوں، تو مجھے عاجزی سکھائے > جب میں بے...",
-  alternates: getPoemAlternates("/salvation/call-to-him", "ur"),
-};
+  description: "Prayer of Virtue: / جب میں لڑوں، تو مجھے لڑنے سے روکے / جب میں بے صبر ہوں، تو مجھے صبر عطا کرے / جب میں مغرور ہوں، تو مجھے عاجزی سکھائے",
+  poemPath: "/salvation/call-to-him",
+  locale: "ur",
+});
 
 # Call to Him
 

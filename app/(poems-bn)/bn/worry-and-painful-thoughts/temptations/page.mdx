@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Temptations",
-  description: "শয়তান পাপের চালক সে এর মঙ্গল কামনা করে এবং এর বিকাশ nurtures আমাদের মধ্যে অনেক প্রলোভন আমাদের ভিতরে শুধুই আরও প্রলোভন তাহলে সতর্ক থাকো এবং ঈশ্বরের...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/temptations", "bn"),
-};
+  description: "শয়তান পাপের চালক / সে এর মঙ্গল কামনা করে / এবং এর বিকাশ nurtures / আমাদের মধ্যে অনেক প্রলোভন / আমাদের ভিতরে শুধুই আরও প্রলোভন",
+  poemPath: "/worry-and-painful-thoughts/temptations",
+  locale: "bn",
+});
 
 # Temptations
 

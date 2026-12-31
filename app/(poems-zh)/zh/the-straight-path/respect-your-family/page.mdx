@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "尊重你的家庭",
-  description: "我们的父亲照顾他的孩子 爱他的人，他将抬举 他全知全能，注视着一切 所以要以自制而生，充满爱 当两个本应是兄弟的人 因灵魂相连而结合 却因罪而分裂，而非公义 在冒犯的举动中，有暴力 在借口的驱使下，一人用手指挥 打击与重击，而非信号或标志 常常被恐惧、愤怒、嫉妒所迷惑，误导和误教...",
-  alternates: getPoemAlternates("/the-straight-path/respect-your-family", "zh"),
-};
+  description: "我们的父亲照顾他的孩子 / 爱他的人，他将抬举 / 他全知全能，注视着一切 / 所以要以自制而生，充满爱 / 当两个本应是兄弟的人 / 因灵魂相连而结合 / 却因罪而分裂，而非公义 / 在冒犯的举动中，有暴力 / 在借口的驱使下，一人用手指挥 / 打击与重击，而非信号或标志",
+  poemPath: "/the-straight-path/respect-your-family",
+  locale: "zh",
+});
 
 # 尊重你的家庭
 

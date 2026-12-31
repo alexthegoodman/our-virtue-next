@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "我们的使命",
-  description: "> 解救所有人的贫困， > 在全世界荣耀我们的神",
-  alternates: getPoemAlternates("/salvation/our-mission", "zh"),
-};
+  description: "解救所有人的贫困， / 在全世界荣耀我们的神 — Our Virtue",
+  poemPath: "/salvation/our-mission",
+  locale: "zh",
+});
 
 # 我们的使命
 

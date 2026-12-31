@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Speak Wisely",
-  description: "Be mindful of your speech Words may lead people to peaceful destinations And they have power to destroy decades of work Remember what the wisest...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "en"),
-};
+  description: "Be mindful of your speech / Words may lead people to peaceful destinations / And they have power to destroy decades of work",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "en",
+});
 
 # Speak Wisely
 

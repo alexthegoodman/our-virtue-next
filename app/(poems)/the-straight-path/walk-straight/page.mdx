@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Walk Straight",
-  description: "Hypocrites expect from others correct behavior But they do not practice it themselves They condemn others for evil deeds But run when they are...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "en"),
-};
+  description: "Hypocrites expect from others correct behavior / But they do not practice it themselves / They condemn others for evil deeds",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "en",
+});
 
 # Walk Straight
 

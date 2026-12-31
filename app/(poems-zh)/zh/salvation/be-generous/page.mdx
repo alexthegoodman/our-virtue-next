@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "慷慨",
-  description: "生活到底是什么， 如果你没有什么可以回忆的？ 为什么孩子没有地方可以依靠， 哭喊着：“父亲，救我！上帝，拯救我！” 言语无法描述痛苦 即使图像也无法描绘恐怖 因为痛苦是私人的体验 让有食物的人去吃吧 以免他们感到疲惫 不要让他们懒惰或过于安逸， 给予他们对艰难的同情 工作中有痛苦 有挣扎和代价...",
-  alternates: getPoemAlternates("/salvation/be-generous", "zh"),
-};
+  description: "生活到底是什么， / 如果你没有什么可以回忆的？ / 为什么孩子没有地方可以依靠， / 哭喊着：“父亲，救我！上帝，拯救我！” / 言语无法描述痛苦 / 即使图像也无法描绘恐怖 / 因为痛苦是私人的体验 / 让有食物的人去吃吧 / 以免他们感到疲惫 / 不要让他们懒惰或过于安逸， / 给予他们对艰难的同情",
+  poemPath: "/salvation/be-generous",
+  locale: "zh",
+});
 
 # 慷慨
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "مكافأة بعضنا البعض",
-  description: "الله، أبونا قد أرسل الإنجيل لقد دعا الذين في صراع إلى السلام وليس في ملاحقة معارضيك ما يرغب أن تضع آمالك عليه بل، ضع أفكارك على الحياة القادمة وتوقع...",
-  alternates: getPoemAlternates("/being-together/reward-each-other", "ar"),
-};
+  description: "الله، أبونا قد أرسل الإنجيل / لقد دعا الذين في صراع إلى السلام / وليس في ملاحقة معارضيك / ما يرغب أن تضع آمالك عليه / بل، ضع أفكارك على الحياة القادمة",
+  poemPath: "/being-together/reward-each-other",
+  locale: "ar",
+});
 
 # مكافأة بعضنا البعض
 

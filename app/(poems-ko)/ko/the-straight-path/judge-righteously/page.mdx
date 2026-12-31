@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "공정하게 판단하라",
-  description: "판단은 사람에게 어울리지 않다 오직 우리의 창조주만이 완전한 지식을 가지고 계신다 아무도 같은 방식으로 분별하거나 이해할 수 없다 우리 아버지는 모두에게 같은 선택을 주신다 겸손한 자와 교만한 자 모두에게 그들이 판단할지 말지를 실로, 우리의 창조주는 판단하는 자를 판단하신다",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "ko"),
-};
+  description: "판단은 사람에게 어울리지 않다 / 오직 우리의 창조주만이 완전한 지식을 가지고 계신다 / 아무도 같은 방식으로 분별하거나 이해할 수 없다 / 우리 아버지는 모두에게 같은 선택을 주신다 / 겸손한 자와 교만한 자 모두에게 / 그들이 판단할지 말지를",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "ko",
+});
 
 # 공정하게 판단하라
 

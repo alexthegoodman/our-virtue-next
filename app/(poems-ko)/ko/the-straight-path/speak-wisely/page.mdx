@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "지혜롭게 말하라",
-  description: "말에 유의하라 말은 사람들을 평화로운 목적지로 인도할 수 있다 그리고 수십 년의 노력을 파괴할 힘이 있다 가장 지혜로운 말하는 이들이 하는 일을 기억하라 그들은 입을 다물고 신중하게 생각한다 그들은 신중함을 보이고 덜 말한다 예수 그리스도의 인도를 따르라 빛의 말씀에...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "ko"),
-};
+  description: "말에 유의하라 / 말은 사람들을 평화로운 목적지로 인도할 수 있다 / 그리고 수십 년의 노력을 파괴할 힘이 있다 / 가장 지혜로운 말하는 이들이 하는 일을 기억하라 / 그들은 입을 다물고 신중하게 생각한다 / 그들은 신중함을 보이고 덜 말한다 / 예수 그리스도의 인도를 따르라",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "ko",
+});
 
 # 지혜롭게 말하라
 

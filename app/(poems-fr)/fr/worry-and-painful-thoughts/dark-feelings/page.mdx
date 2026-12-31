@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sentiments Sombres",
-  description: "La colère a piégé d'innombrables personnes En effet, les en colère se sentent souvent justifiés Pourtant, on devrait s'éloigner de leur colère Car elle...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "fr"),
-};
+  description: "La colère a piégé d'innombrables personnes / En effet, les en colère se sentent souvent justifiés / Pourtant, on devrait s'éloigner de leur colère",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "fr",
+});
 
 # Sentiments Sombres
 

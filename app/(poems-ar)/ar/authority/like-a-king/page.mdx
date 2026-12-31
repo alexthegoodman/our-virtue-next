@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "مثل الملك",
-  description: "في مملكة الله، الملوك ليسوا حكامًا يضعون أنفسهم تحت شعوبهم في مملكة الله، الملوك مثل الخدم يبحثون عن منفعة شعوبهم حقًا، سيواجه الملوك العديد من الصعوبات",
-  alternates: getPoemAlternates("/authority/like-a-king", "ar"),
-};
+  description: "في مملكة الله، الملوك ليسوا حكامًا / يضعون أنفسهم تحت شعوبهم / في مملكة الله، الملوك مثل الخدم / يبحثون عن منفعة شعوبهم",
+  poemPath: "/authority/like-a-king",
+  locale: "ar",
+});
 
 # مثل الملك
 

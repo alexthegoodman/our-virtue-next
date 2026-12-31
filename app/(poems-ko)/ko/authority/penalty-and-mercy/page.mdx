@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "벌과 자비",
-  description: "벌이 어떻게 즐거울 수 있을까? 하나님의 사람이 그것을 기쁘게 여길 수 있을까? 틀림없이 그는 그것을 드물고 불행한 것으로 여길 것이다 하나님의 자녀들은 모든 법보다 자비를 소중히 여긴다 그들은 자비를 사용하여 사람들을 돌본다 그리고 그것을 하나님께 드리는 제물로 바친다",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "ko"),
-};
+  description: "벌이 어떻게 즐거울 수 있을까? / 하나님의 사람이 그것을 기쁘게 여길 수 있을까? / 틀림없이 그는 그것을 드물고 불행한 것으로 여길 것이다 / 하나님의 자녀들은 모든 법보다 자비를 소중히 여긴다 / 그들은 자비를 사용하여 사람들을 돌본다",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "ko",
+});
 
 # 벌과 자비
 

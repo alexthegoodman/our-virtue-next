@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "كنيسة واحدة",
-  description: "كما يجتمع المؤمنون معًا معًا نسبح ونعبد إلهنا بالمحبة نتشارك التعليم ونساعد بعضنا على النمو في الكلمة ونخصص وقتًا لإعادة العطاء للفقراء ومع ذلك، قد...",
-  alternates: getPoemAlternates("/the-people/one-church", "ar"),
-};
+  description: "كما يجتمع المؤمنون معًا / معًا نسبح ونعبد إلهنا بالمحبة / نتشارك التعليم ونساعد بعضنا على النمو في الكلمة / ونخصص وقتًا لإعادة العطاء للفقراء",
+  poemPath: "/the-people/one-church",
+  locale: "ar",
+});
 
 # كنيسة واحدة
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "가치 있는 무게",
-  description: "인생은 덧없는 방해로 가득 차 있습니다 지구 자체가 지킬 수 없는 약속을 합니다 표면은 내면의 많은 것을 드러내지 않습니다 사소한 것들이 많은 것을 요구합니다 영혼을 먹여주는 것을 기억하세요 진정 그것은 하나님의 말씀입니다 확실히 그것은 사랑과 다음 생입니다 그러니...",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "ko"),
-};
+  description: "인생은 덧없는 방해로 가득 차 있습니다 / 지구 자체가 지킬 수 없는 약속을 합니다 / 표면은 내면의 많은 것을 드러내지 않습니다 / 사소한 것들이 많은 것을 요구합니다 / 영혼을 먹여주는 것을 기억하세요 / 진정 그것은 하나님의 말씀입니다 / 확실히 그것은 사랑과 다음 생입니다",
+  poemPath: "/his-design/value-the-weight",
+  locale: "ko",
+});
 
 # 가치 있는 무게
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "العمل في سلام",
-  description: "الحياة مليئة بالعمل فبمساهمتك ستكسب جزاءً مستحقاً وبذلك تعيل نفسك وأطفالك فاطلب الحكمة في كل عملك لا تهمل مساهمتك لا تنخدع بالطرق الملتوية اعمل بحذر،...",
-  alternates: getPoemAlternates("/the-straight-path/work-in-peace", "ar"),
-};
+  description: "الحياة مليئة بالعمل / فبمساهمتك / ستكسب جزاءً مستحقاً / وبذلك تعيل نفسك وأطفالك / فاطلب الحكمة في كل عملك / لا تهمل مساهمتك / لا تنخدع بالطرق الملتوية",
+  poemPath: "/the-straight-path/work-in-peace",
+  locale: "ar",
+});
 
 # العمل في سلام
 

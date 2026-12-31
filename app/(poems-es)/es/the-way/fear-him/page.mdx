@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Temed a Él",
-  description: "Sin embargo, mantente alerta Asegúrate de ser consciente Porque Nuestro Dios siempre está observando Y Él siempre es el vencedor Prepárate, los ricos Y...",
-  alternates: getPoemAlternates("/the-way/fear-him", "es"),
-};
+  description: "Sin embargo, mantente alerta / Asegúrate de ser consciente / Porque Nuestro Dios siempre está observando / Y Él siempre es el vencedor / Prepárate, los ricos",
+  poemPath: "/the-way/fear-him",
+  locale: "es",
+});
 
 # Temed a Él
 

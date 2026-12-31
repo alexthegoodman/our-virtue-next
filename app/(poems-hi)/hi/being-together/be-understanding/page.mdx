@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "समझदारी रखें",
-  description: "आपके भाई और बहन आपके समान कमजोर हैं वे समय-समय पर भटक जाते हैं समझदारी दूसरों को नहीं छोड़ती वे दूसरों को यह नहीं बताते कि कैसा महसूस करना चाहिए...",
-  alternates: getPoemAlternates("/being-together/be-understanding", "hi"),
-};
+  description: "आपके भाई और बहन आपके समान कमजोर हैं / वे समय-समय पर भटक जाते हैं / समझदारी दूसरों को नहीं छोड़ती / वे दूसरों को यह नहीं बताते कि कैसा महसूस करना चाहिए",
+  poemPath: "/being-together/be-understanding",
+  locale: "hi",
+});
 
 # समझदारी रखें
 

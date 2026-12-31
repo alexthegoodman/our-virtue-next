@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Penalty and Mercy",
-  description: "How can a penalty be enjoyable? Could a man of God find them pleasing? Surely, he would consider them rare and unhappy God’s Children value mercy above...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "en"),
-};
+  description: "How can a penalty be enjoyable? / Could a man of God find them pleasing? / Surely, he would consider them rare and unhappy",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "en",
+});
 
 # Penalty and Mercy
 

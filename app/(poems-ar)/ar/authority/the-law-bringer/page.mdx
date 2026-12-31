@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "جالب الشريعة",
-  description: "تضع السلطات القوانين والأنظمة توجه الناس للتمسك بها يوافق رعاياهم على حكمهم لأنهم يفتقرون إلى الوسائل لتمكين أي قانون لكن عيّن السلطة فقط للأمناء فإنهم...",
-  alternates: getPoemAlternates("/authority/the-law-bringer", "ar"),
-};
+  description: "تضع السلطات القوانين والأنظمة / توجه الناس للتمسك بها / يوافق رعاياهم على حكمهم / لأنهم يفتقرون إلى الوسائل لتمكين أي قانون / لكن عيّن السلطة فقط للأمناء",
+  poemPath: "/authority/the-law-bringer",
+  locale: "ar",
+});
 
 # جالب الشريعة
 

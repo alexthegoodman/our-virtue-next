@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Coûts Bénis",
-  description: "Si tu te souciais vraiment des pauvres, tu travaillerais pour leur bien Si tu te souciais vraiment des pauvres, tu prendrais leurs difficultés Si tu te...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "fr"),
-};
+  description: "Si tu te souciais vraiment des pauvres, tu travaillerais pour leur bien / Si tu te souciais vraiment des pauvres, tu prendrais leurs difficultés",
+  poemPath: "/the-way/blessed-costs",
+  locale: "fr",
+});
 
 # Coûts Bénis
 

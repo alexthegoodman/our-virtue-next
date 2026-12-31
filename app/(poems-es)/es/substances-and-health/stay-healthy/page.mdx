@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Mantente Saludable",
-  description: "Nuestro Creador es el más grande científico Él tiene conocimiento de las cosas más pequeñas Así que sé consciente de lo que te rodea También sé...",
-  alternates: getPoemAlternates("/substances-and-health/stay-healthy", "es"),
-};
+  description: "Nuestro Creador es el más grande científico / Él tiene conocimiento de las cosas más pequeñas / Así que sé consciente de lo que te rodea",
+  poemPath: "/substances-and-health/stay-healthy",
+  locale: "es",
+});
 
 # Mantente Saludable
 

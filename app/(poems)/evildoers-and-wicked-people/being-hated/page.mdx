@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Being Hated",
-  description: "Carrying the burdens of God is hard Even without those who seek your harm Serving God closely brings on hate You will find yourself with enemies They...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "en"),
-};
+  description: "Carrying the burdens of God is hard / Even without those who seek your harm / Serving God closely brings on hate / You will find yourself with enemies",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "en",
+});
 
 # Being Hated
 

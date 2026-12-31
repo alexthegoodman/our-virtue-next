@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Camina Recto",
-  description: "Los hipócritas esperan de otros un comportamiento correcto Pero ellos mismos no lo practican Condenan a otros por malas acciones Pero huyen cuando son...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "es"),
-};
+  description: "Los hipócritas esperan de otros un comportamiento correcto / Pero ellos mismos no lo practican / Condenan a otros por malas acciones",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "es",
+});
 
 # Camina Recto
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "أحبوا بعضكم البعض",
-  description: "تحدث يسوع بكلمة الله وأعطى أوامر من الله ومع ذلك، لم تُعطَ سوى أوامر قليلة أن تحب إلهك هو أعظم وصية يمكن لمن لا حكمة له أن يعيش بها إلهنا يرفع الحب فوق...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "ar"),
-};
+  description: "تحدث يسوع بكلمة الله / وأعطى أوامر من الله / ومع ذلك، لم تُعطَ سوى أوامر قليلة / أن تحب إلهك هو أعظم وصية / يمكن لمن لا حكمة له أن يعيش بها",
+  poemPath: "/salvation/love-one-another",
+  locale: "ar",
+});
 
 # أحبوا بعضكم البعض
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Blessed Costs",
-  description: "اگر آپ واقعی غریبوں کی پرواہ کرتے، تو آپ ان کی خاطر کام کرتے اگر آپ واقعی غریبوں کی پرواہ کرتے، تو آپ ان کی مشکلات کو برداشت کرتے اگر آپ واقعی غریبوں...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "ur"),
-};
+  description: "اگر آپ واقعی غریبوں کی پرواہ کرتے، تو آپ ان کی خاطر کام کرتے / اگر آپ واقعی غریبوں کی پرواہ کرتے، تو آپ ان کی مشکلات کو برداشت کرتے",
+  poemPath: "/the-way/blessed-costs",
+  locale: "ur",
+});
 
 # Blessed Costs
 

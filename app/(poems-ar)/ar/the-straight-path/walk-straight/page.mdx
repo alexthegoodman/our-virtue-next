@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "امشِ باستقامة",
-  description: "يَتَوَقَّع المُنافِقون من الآخرين سلوكًا صحيحًا لكنهم لا يمارسونه بأنفسهم يُدينون الآخرين على الأفعال الشريرة لكنهم يَهرُبون عندما يُدانون بالمثل...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "ar"),
-};
+  description: "يَتَوَقَّع المُنافِقون من الآخرين سلوكًا صحيحًا / لكنهم لا يمارسونه بأنفسهم / يُدينون الآخرين على الأفعال الشريرة / لكنهم يَهرُبون عندما يُدانون بالمثل",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "ar",
+});
 
 # امشِ باستقامة
 

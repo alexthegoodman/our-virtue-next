@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Cree en Dios",
-  description: "Nuestro Dios es más grande que todas las cosas, Él exalta a los humildes y a los pequeños, Él levanta al pobre desde lo bajo, y trae a los perdidos a...",
-  alternates: getPoemAlternates("/salvation/believe-in-god", "es"),
-};
+  description: "Nuestro Dios es más grande que todas las cosas, / Él exalta a los humildes y a los pequeños, / Él levanta al pobre desde lo bajo,",
+  poemPath: "/salvation/believe-in-god",
+  locale: "es",
+});
 
 # Cree en Dios
 

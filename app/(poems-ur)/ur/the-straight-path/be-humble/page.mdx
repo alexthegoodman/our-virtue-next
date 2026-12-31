@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "عاجزی اختیار کرو",
-  description: "یاد کرو جب ہمارے نجات دہندہ نے خود کو عاجز کیا اور اپنی محبت اور معافی کا دل دکھایا اپنے شاگردوں کے پاؤں ہاتھ سے دھو کر کون تمام دولت سے منہ موڑ سکتا ہے،",
-  alternates: getPoemAlternates("/the-straight-path/be-humble", "ur"),
-};
+  description: "یاد کرو جب ہمارے نجات دہندہ نے خود کو عاجز کیا / اور اپنی محبت اور معافی کا دل دکھایا / اپنے شاگردوں کے پاؤں ہاتھ سے دھو کر",
+  poemPath: "/the-straight-path/be-humble",
+  locale: "ur",
+});
 
 # عاجزی اختیار کرو
 

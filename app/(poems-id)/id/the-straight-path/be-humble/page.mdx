@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Rendahkan Diri",
-  description: "Ingatlah ketika Juruselamat kita merendahkan diri Dan menunjukkan kasih serta hati pengampunan-Nya Dengan mencuci kaki murid-murid-Nya dengan tangan...",
-  alternates: getPoemAlternates("/the-straight-path/be-humble", "id"),
-};
+  description: "Ingatlah ketika Juruselamat kita merendahkan diri / Dan menunjukkan kasih serta hati pengampunan-Nya / Dengan mencuci kaki murid-murid-Nya dengan tangan",
+  poemPath: "/the-straight-path/be-humble",
+  locale: "id",
+});
 
 # Rendahkan Diri
 

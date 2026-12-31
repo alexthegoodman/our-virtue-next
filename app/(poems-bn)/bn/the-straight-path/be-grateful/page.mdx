@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "কৃতজ্ঞ থাকুন",
-  description: "এক সময় ছিল যখন একটি নির্দিষ্ট মহিলা যীশুর কাছে এলেন তিনি তাঁর উপর সুগন্ধি তেল ঢেলে একটি সুন্দর কাজ করলেন প্রশংসা এবং কৃতজ্ঞতা এগুলি হৃদয় থেকে আসে...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "bn"),
-};
+  description: "এক সময় ছিল যখন / একটি নির্দিষ্ট মহিলা যীশুর কাছে এলেন / তিনি তাঁর উপর সুগন্ধি তেল ঢেলে / একটি সুন্দর কাজ করলেন / প্রশংসা এবং কৃতজ্ঞতা / এগুলি হৃদয় থেকে আসে",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "bn",
+});
 
 # কৃতজ্ঞ থাকুন
 

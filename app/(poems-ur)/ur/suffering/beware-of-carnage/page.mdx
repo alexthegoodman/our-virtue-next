@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Beware of Carnage",
-  description: "اے باپ، مدد کر بے یار و مددگار کی مدد کر ان کی جو آفت میں ہیں طوفان گھروں کو برباد کر دیتے ہیں آگ کے شعلے راکھ چھوڑ دیتے ہیں بے شک، دائمی درد بھاری ہیں",
-  alternates: getPoemAlternates("/suffering/beware-of-carnage", "ur"),
-};
+  description: "اے باپ، مدد کر بے یار و مددگار کی / مدد کر ان کی جو آفت میں ہیں / طوفان گھروں کو برباد کر دیتے ہیں / آگ کے شعلے راکھ چھوڑ دیتے ہیں",
+  poemPath: "/suffering/beware-of-carnage",
+  locale: "ur",
+});
 
 # Beware of Carnage
 

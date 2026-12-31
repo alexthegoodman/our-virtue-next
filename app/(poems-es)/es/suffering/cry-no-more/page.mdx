@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "No Llores Más",
-  description: "La oscuridad siempre llega a su tiempo Todos lloramos a su tiempo, pues la Tierra no es hogar Nuestro pasado nos atormenta incluso hoy Las dificultades...",
-  alternates: getPoemAlternates("/suffering/cry-no-more", "es"),
-};
+  description: "La oscuridad siempre llega a su tiempo / Todos lloramos a su tiempo, pues la Tierra no es hogar / Nuestro pasado nos atormenta incluso hoy",
+  poemPath: "/suffering/cry-no-more",
+  locale: "es",
+});
 
 # No Llores Más
 

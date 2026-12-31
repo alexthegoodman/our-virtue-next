@@ -33,16 +33,32 @@ function walkMdx(dir: string): string[] {
 function stripExistingMetadata(content: string): string {
   return content
     .replace(
-      /^import\s+\{\s*getPoemAlternates\s*\}\s+from\s+"@\/lib\/seo";\r?\n\r?\nexport\s+const\s+metadata\s*=\s*\{[\s\S]*?\};\r?\n\r?\n/m,
+      /^import\s+\{\s*(?:getPoemAlternates|getPoemMetadata)\s*\}\s+from\s+"@\/lib\/seo";\r?\n\r?\nexport\s+const\s+metadata\s*=\s*(?:getPoemMetadata\(\{[\s\S]*?\}\)|\{[\s\S]*?\});\r?\n\r?\n/m,
       ""
     )
     .trimStart();
 }
 
-function extractTitleAndDescription(mdxBody: string, fallbackTitle: string) {
+function cleanLine(raw: string): string {
+  return raw
+    .replace(/^(?:>\s*)+/, "")
+    .replace(/^[-*+]\s+/, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractTitleAndDescription(
+  mdxBody: string,
+  fallbackTitle: string,
+  locale: string
+) {
   const lines = mdxBody.split(/\r?\n/);
   let title = fallbackTitle;
   const snippetLines: string[] = [];
+  let inSupportingVerses = false;
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
@@ -53,8 +69,14 @@ function extractTitleAndDescription(mdxBody: string, fallbackTitle: string) {
       }
       continue;
     }
+    if (/^#{2,6}\s+/.test(line)) {
+      if (/supporting\s+verses/i.test(line)) {
+        inSupportingVerses = true;
+      }
+      continue;
+    }
+    if (inSupportingVerses) continue;
     if (
-      line.startsWith("#") ||
       line.startsWith("<") ||
       line.startsWith("---") ||
       line.startsWith("import ") ||
@@ -62,22 +84,47 @@ function extractTitleAndDescription(mdxBody: string, fallbackTitle: string) {
     ) {
       continue;
     }
-    const clean = line
-      .replace(/<[^>]+>/g, "")
-      .replace(/[*_`[\]]/g, "")
-      .trim();
+
+    const clean = cleanLine(line);
     if (clean) {
       snippetLines.push(clean);
     }
-    if (snippetLines.join(" ").length >= 150) break;
   }
 
-  let description = snippetLines.join(" ").trim();
-  if (description.length > 155) {
-    description = description.slice(0, 152).replace(/\s+\S*$/, "") + "...";
+  const MAX_LEN = 158;
+  const MIN_LEN = 75;
+  const SEPARATOR = " / ";
+
+  const selected: string[] = [];
+  for (const line of snippetLines) {
+    const candidate =
+      selected.length === 0 ? line : `${selected.join(SEPARATOR)}${SEPARATOR}${line}`;
+    if (candidate.length <= MAX_LEN) {
+      selected.push(line);
+    } else {
+      if (selected.length === 0) {
+        // Fallback only if the very first line alone exceeds MAX_LEN
+        const boundary = line.slice(0, MAX_LEN).lastIndexOf(" ");
+        selected.push(
+          boundary > 40 ? line.slice(0, boundary).replace(/[,;:\s]+$/, "") : line.slice(0, MAX_LEN)
+        );
+      }
+      break;
+    }
   }
+
+  let description = selected.join(SEPARATOR).trim();
+
   if (!description) {
-    description = `${title} — a poem from Our Virtue: An Introduction to God.`;
+    description =
+      locale === "en"
+        ? `${title} — a poem from Our Virtue: An Introduction to God.`
+        : `${title} — Our Virtue`;
+  } else if (description.length < MIN_LEN) {
+    const suffix = locale === "en" ? " — a poem from Our Virtue." : " — Our Virtue";
+    if (description.length + suffix.length <= MAX_LEN) {
+      description = `${description}${suffix}`;
+    }
   }
 
   return { title, description };
@@ -100,17 +147,19 @@ for (const { locale, dir } of LOCALE_DIRS) {
 
     const { title, description } = extractTitleAndDescription(
       body,
-      fallbackTitle
+      fallbackTitle,
+      locale
     );
 
     const header = [
-      `import { getPoemAlternates } from "@/lib/seo";`,
+      `import { getPoemMetadata } from "@/lib/seo";`,
       ``,
-      `export const metadata = {`,
+      `export const metadata = getPoemMetadata({`,
       `  title: ${JSON.stringify(title)},`,
       `  description: ${JSON.stringify(description)},`,
-      `  alternates: getPoemAlternates(${JSON.stringify(poemPath)}, ${JSON.stringify(locale)}),`,
-      `};`,
+      `  poemPath: ${JSON.stringify(poemPath)},`,
+      `  locale: ${JSON.stringify(locale)},`,
+      `});`,
       ``,
       ``,
     ].join("\n");

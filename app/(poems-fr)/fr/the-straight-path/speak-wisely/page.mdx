@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Parle Sagement",
-  description: "Soyez attentif à votre discours Les mots peuvent mener les gens vers des destinations paisibles Et ils ont le pouvoir de détruire des décennies de travail",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "fr"),
-};
+  description: "Soyez attentif à votre discours / Les mots peuvent mener les gens vers des destinations paisibles / Et ils ont le pouvoir de détruire des décennies de travail",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "fr",
+});
 
 # Parle Sagement
 

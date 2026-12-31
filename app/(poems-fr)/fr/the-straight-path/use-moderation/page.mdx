@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Use Moderation",
-  description: "Les extrêmes sont des pièges pour les imprudents Contre-productifs et déraisonnables Pourtant si attrayants pour l'œil non averti Il vaut mieux ne rien...",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "fr"),
-};
+  description: "Les extrêmes sont des pièges pour les imprudents / Contre-productifs et déraisonnables / Pourtant si attrayants pour l'œil non averti",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "fr",
+});
 
 # Use Moderation
 

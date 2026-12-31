@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Be Understanding",
-  description: "Your brothers and sisters are weak like you They go astray from time to time The understanding do not shun others They would not tell others how to feel",
-  alternates: getPoemAlternates("/being-together/be-understanding", "en"),
-};
+  description: "Your brothers and sisters are weak like you / They go astray from time to time / The understanding do not shun others / They would not tell others how to feel",
+  poemPath: "/being-together/be-understanding",
+  locale: "en",
+});
 
 # Be Understanding
 

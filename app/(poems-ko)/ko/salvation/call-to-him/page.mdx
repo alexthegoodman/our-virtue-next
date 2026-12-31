@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "그를 부르라",
-  description: "> 미덕의 기도: > 내가 싸울 때, 싸우지 않도록 도와주소서 > 내가 인내심이 없을 때, 인내하도록 도와주소서 > 내가 자만할 때, 겸손하도록 도와주소서 > 내가 거칠 때, 자기 통제를 하도록 도와주소서 > 내가 원한을 품을 때, 그것을 놓아주도록 도와주소서 > 내가...",
-  alternates: getPoemAlternates("/salvation/call-to-him", "ko"),
-};
+  description: "미덕의 기도: / 내가 싸울 때, 싸우지 않도록 도와주소서 / 내가 인내심이 없을 때, 인내하도록 도와주소서 / 내가 자만할 때, 겸손하도록 도와주소서 / 내가 거칠 때, 자기 통제를 하도록 도와주소서 / 내가 원한을 품을 때, 그것을 놓아주도록 도와주소서",
+  poemPath: "/salvation/call-to-him",
+  locale: "ko",
+});
 
 # 그를 부르라
 

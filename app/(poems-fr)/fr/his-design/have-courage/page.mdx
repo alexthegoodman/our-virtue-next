@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ayez Courage",
-  description: "Par Ses mots guidants, Notre Créateur a façonné la Terre Et par Ses Commandements Suprêmes Il détermine ce qu'Il souhaite Pourquoi craindre de perdre...",
-  alternates: getPoemAlternates("/his-design/have-courage", "fr"),
-};
+  description: "Par Ses mots guidants, / Notre Créateur a façonné la Terre / Et par Ses Commandements Suprêmes / Il détermine ce qu'Il souhaite",
+  poemPath: "/his-design/have-courage",
+  locale: "fr",
+});
 
 # Ayez Courage
 

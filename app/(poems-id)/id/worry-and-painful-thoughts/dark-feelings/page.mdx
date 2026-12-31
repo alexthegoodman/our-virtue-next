@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Perasaan Gelap",
-  description: "Kemarahan telah menjebak banyak orang Sungguh, mereka yang marah sering merasa dibenarkan Namun seseorang harus jauh dari kemarahan mereka Karena itu...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "id"),
-};
+  description: "Kemarahan telah menjebak banyak orang / Sungguh, mereka yang marah sering merasa dibenarkan / Namun seseorang harus jauh dari kemarahan mereka",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "id",
+});
 
 # Perasaan Gelap
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Elige Libremente",
-  description: "Nuestro Padre creó a cada persona Cada uno un individuo Nos dio mentes y corazones propios Para hacer la elección entre el bien y el mal De hecho, Él...",
-  alternates: getPoemAlternates("/his-design/choose-freely", "es"),
-};
+  description: "Nuestro Padre creó a cada persona / Cada uno un individuo / Nos dio mentes y corazones propios / Para hacer la elección entre el bien y el mal",
+  poemPath: "/his-design/choose-freely",
+  locale: "es",
+});
 
 # Elige Libremente
 

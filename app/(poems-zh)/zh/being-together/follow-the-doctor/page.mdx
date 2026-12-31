@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "跟随医生",
-  description: "人们有肮脏的头发和身体 他们有疾病和痛苦 甚至有些隐藏在心中 是过去发生的事情所带来的 其他人会转身而去，变得害羞 与他们相似的人也变得疏远 因为大地及其方式已将他们征服 然而，有一位已战胜世界 我们的主和老师，神所拣选的那一位 是耶稣，被称为医生和医治者 他用开放的手掌触摸病人 用未洗的手吃食物...",
-  alternates: getPoemAlternates("/being-together/follow-the-doctor", "zh"),
-};
+  description: "人们有肮脏的头发和身体 / 他们有疾病和痛苦 / 甚至有些隐藏在心中 / 是过去发生的事情所带来的 / 其他人会转身而去，变得害羞 / 与他们相似的人也变得疏远 / 因为大地及其方式已将他们征服 / 然而，有一位已战胜世界 / 我们的主和老师，神所拣选的那一位 / 是耶稣，被称为医生和医治者",
+  poemPath: "/being-together/follow-the-doctor",
+  locale: "zh",
+});
 
 # 跟随医生
 

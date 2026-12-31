@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Make Peace",
-  description: "> Don't fight within or against yourself > Don't fight with your neighbors > Don't fight with your opponents > Don't fight with your family > Don't...",
-  alternates: getPoemAlternates("/being-together/make-peace", "en"),
-};
+  description: "Don't fight within or against yourself / Don't fight with your neighbors / Don't fight with your opponents / Don't fight with your family",
+  poemPath: "/being-together/make-peace",
+  locale: "en",
+});
 
 # Make Peace
 

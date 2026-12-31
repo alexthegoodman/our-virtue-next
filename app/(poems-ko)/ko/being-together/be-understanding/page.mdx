@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "이해하라",
-  description: "너의 형제자매들은 너처럼 연약하다 그들은 때때로 길을 잃는다 이해하는 자는 다른 이를 멀리하지 않는다 그들은 다른 이에게 어떻게 느껴야 하는지 말하지 않는다 이해하는 자는 자신의 행동으로 판단하지 않는다 그들은 다른 이가 자신처럼 행동하기를 기대하지 않는다 하나님의...",
-  alternates: getPoemAlternates("/being-together/be-understanding", "ko"),
-};
+  description: "너의 형제자매들은 너처럼 연약하다 / 그들은 때때로 길을 잃는다 / 이해하는 자는 다른 이를 멀리하지 않는다 / 그들은 다른 이에게 어떻게 느껴야 하는지 말하지 않는다 / 이해하는 자는 자신의 행동으로 판단하지 않는다 / 그들은 다른 이가 자신처럼 행동하기를 기대하지 않는다",
+  poemPath: "/being-together/be-understanding",
+  locale: "ko",
+});
 
 # 이해하라
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اچھا کرو",
-  description: "تصور کرو کہ لوگوں نے کامیابی کے لیے کیا کیا ہے سوچو کہ وہ دولت حاصل کرنے کے لیے کتنی دور تک گئے ہیں لوگوں نے دنیوی خزانے کے لیے خود کو تکلیف دی ہے...",
-  alternates: getPoemAlternates("/the-way/do-good", "ur"),
-};
+  description: "تصور کرو کہ لوگوں نے کامیابی کے لیے کیا کیا ہے / سوچو کہ وہ دولت حاصل کرنے کے لیے کتنی دور تک گئے ہیں / لوگوں نے دنیوی خزانے کے لیے خود کو تکلیف دی ہے",
+  poemPath: "/the-way/do-good",
+  locale: "ur",
+});
 
 # اچھا کرو
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Act Honorably",
-  description: "ہمارا خدا ان لوگوں میں خوشی محسوس کرتا ہے جو حکمت کی تلاش میں ہیں وہ ان کی مدد کرتا ہے جو عزت دار بننے کی خواہش رکھتے ہیں کیونکہ ہمارا خدا راستبازوں کے...",
-  alternates: getPoemAlternates("/the-straight-path/act-honorably", "ur"),
-};
+  description: "ہمارا خدا ان لوگوں میں خوشی محسوس کرتا ہے جو حکمت کی تلاش میں ہیں / وہ ان کی مدد کرتا ہے جو عزت دار بننے کی خواہش رکھتے ہیں",
+  poemPath: "/the-straight-path/act-honorably",
+  locale: "ur",
+});
 
 # Act Honorably
 

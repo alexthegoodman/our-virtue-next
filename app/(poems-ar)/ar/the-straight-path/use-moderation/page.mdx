@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "استخدم الاعتدال",
-  description: "التطرف فخ للجهلاء غير منتج وغير معقول ومع ذلك، فهو جذاب للعين غير المساعدة من الأفضل ألا تُفرط أو تُقصر في شيء كن واعيًا ومعتدلاً وابحث عن ما هو الأنسب",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "ar"),
-};
+  description: "التطرف فخ للجهلاء / غير منتج وغير معقول / ومع ذلك، فهو جذاب للعين غير المساعدة / من الأفضل ألا تُفرط أو تُقصر في شيء / كن واعيًا ومعتدلاً",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "ar",
+});
 
 # استخدم الاعتدال
 

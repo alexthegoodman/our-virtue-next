@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Notre Mission",
-  description: "> Soulager tous les peuples de leur pauvreté, > Glorifier notre Dieu à travers le monde",
-  alternates: getPoemAlternates("/salvation/our-mission", "fr"),
-};
+  description: "Soulager tous les peuples de leur pauvreté, / Glorifier notre Dieu à travers le monde",
+  poemPath: "/salvation/our-mission",
+  locale: "fr",
+});
 
 # Notre Mission
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Practice The Word",
-  description: "The Word is for the believers His People put His Word into practice They stress not in adhering to His teaching For they are not proud but forgive and...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "en"),
-};
+  description: "The Word is for the believers / His People put His Word into practice / They stress not in adhering to His teaching",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "en",
+});
 
 # Practice The Word
 

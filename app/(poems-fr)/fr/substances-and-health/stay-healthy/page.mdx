@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Restez en bonne santé",
-  description: "Notre Créateur est le plus grand scientifique Il a connaissance des plus petites choses Alors soyez attentif à ce qui vous entoure Soyez également...",
-  alternates: getPoemAlternates("/substances-and-health/stay-healthy", "fr"),
-};
+  description: "Notre Créateur est le plus grand scientifique / Il a connaissance des plus petites choses / Alors soyez attentif à ce qui vous entoure",
+  poemPath: "/substances-and-health/stay-healthy",
+  locale: "fr",
+});
 
 # Restez en bonne santé
 

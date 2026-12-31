@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Tener Perdón",
-  description: "Nuestro Creador ve lo que no somos conscientes Él perdona y nos muestra misericordia cada día Sin embargo, no perdona a las personas rencorosas Así que...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "es"),
-};
+  description: "Nuestro Creador ve lo que no somos conscientes / Él perdona y nos muestra misericordia cada día / Sin embargo, no perdona a las personas rencorosas",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "es",
+});
 
 # Tener Perdón
 

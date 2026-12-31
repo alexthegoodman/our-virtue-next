@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "दुख सहो",
-  description: "ईश्वर के बच्चे स्वर्गदूतों की तरह होते हैं दिल और मन में बड़े, प्रेम से भरे हमले और जाल उन्हें विचलित नहीं करते वे दयालु होते हैं, बदले में आशीर्वाद की...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "hi"),
-};
+  description: "ईश्वर के बच्चे स्वर्गदूतों की तरह होते हैं / दिल और मन में बड़े, प्रेम से भरे / हमले और जाल उन्हें विचलित नहीं करते",
+  poemPath: "/suffering/endure-affliction",
+  locale: "hi",
+});
 
 # दुख सहो
 

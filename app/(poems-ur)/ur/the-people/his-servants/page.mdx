@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "His Servants",
-  description: "نبیوں نے ہم پر علم کی برکتیں نچھاور کی ہیں انہوں نے خدا کے مقصد کے لیے اپنی زندگیاں قربان کی ہیں وہ صرف ہمارے رب، ایک حقیقی خدا کے سامنے جوابدہ ہیں...",
-  alternates: getPoemAlternates("/the-people/his-servants", "ur"),
-};
+  description: "نبیوں نے ہم پر علم کی برکتیں نچھاور کی ہیں / انہوں نے خدا کے مقصد کے لیے اپنی زندگیاں قربان کی ہیں / وہ صرف ہمارے رب، ایک حقیقی خدا کے سامنے جوابدہ ہیں",
+  poemPath: "/the-people/his-servants",
+  locale: "ur",
+});
 
 # His Servants
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Être Haï",
-  description: "Porter les fardeaux de Dieu est difficile Même sans ceux qui cherchent votre mal Servir Dieu de près engendre la haine Vous vous retrouverez avec des...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "fr"),
-};
+  description: "Porter les fardeaux de Dieu est difficile / Même sans ceux qui cherchent votre mal / Servir Dieu de près engendre la haine",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "fr",
+});
 
 # Être Haï
 

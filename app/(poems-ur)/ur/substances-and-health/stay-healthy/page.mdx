@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Stay Healthy",
-  description: "ہمارا خالق سب سے بڑا سائنسدان ہے اسے چھوٹی سے چھوٹی چیزوں کا علم ہے پس اپنے ارد گرد کی چیزوں کا خیال رکھو اپنے جسم کا بھی خیال رکھو یقیناً، اپنی صحت کا...",
-  alternates: getPoemAlternates("/substances-and-health/stay-healthy", "ur"),
-};
+  description: "ہمارا خالق سب سے بڑا سائنسدان ہے / اسے چھوٹی سے چھوٹی چیزوں کا علم ہے / پس اپنے ارد گرد کی چیزوں کا خیال رکھو / اپنے جسم کا بھی خیال رکھو",
+  poemPath: "/substances-and-health/stay-healthy",
+  locale: "ur",
+});
 
 # Stay Healthy
 

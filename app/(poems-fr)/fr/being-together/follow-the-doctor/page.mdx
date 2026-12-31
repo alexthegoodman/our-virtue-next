@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Suivez le Médecin",
-  description: "Les gens ont des cheveux et des corps sales Ils ont des maladies et des maux Même certains cachés au fond de leurs cœurs Imposés par ce qui s'est passé...",
-  alternates: getPoemAlternates("/being-together/follow-the-doctor", "fr"),
-};
+  description: "Les gens ont des cheveux et des corps sales / Ils ont des maladies et des maux / Même certains cachés au fond de leurs cœurs",
+  poemPath: "/being-together/follow-the-doctor",
+  locale: "fr",
+});
 
 # Suivez le Médecin
 

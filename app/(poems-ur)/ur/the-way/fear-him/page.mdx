@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Fear Him",
-  description: "پھر بھی اپنے guard پر رہو یقین کرو کہ تم خود آگاہ ہو کیونکہ ہمارا خدا ہمیشہ دیکھ رہا ہے اور وہ ہمیشہ فاتح ہے تیار رہو، دولت مند لوگ اور بدعنوان بھی ایک...",
-  alternates: getPoemAlternates("/the-way/fear-him", "ur"),
-};
+  description: "پھر بھی اپنے guard پر رہو / یقین کرو کہ تم خود آگاہ ہو / کیونکہ ہمارا خدا ہمیشہ دیکھ رہا ہے / اور وہ ہمیشہ فاتح ہے / تیار رہو، دولت مند لوگ / اور بدعنوان بھی",
+  poemPath: "/the-way/fear-him",
+  locale: "ur",
+});
 
 # Fear Him
 

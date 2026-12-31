@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Escapa del Fuego",
-  description: "El fuego hervirá tu ser interior Sus cuidadores te culparán Qué hogar tan lamentable es ¿Podrías aprender a pesar de esto? ¿Podrías tener reverencia...",
-  alternates: getPoemAlternates("/suffering/escape-the-fire", "es"),
-};
+  description: "El fuego hervirá tu ser interior / Sus cuidadores te culparán / Qué hogar tan lamentable es / ¿Podrías aprender a pesar de esto?",
+  poemPath: "/suffering/escape-the-fire",
+  locale: "es",
+});
 
 # Escapa del Fuego
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Répandre la Parole",
-  description: "Ne laisse jamais les perdus derrière Car l'obscurité attend pour les engloutir Ton Père aime les petits oiseaux Il donne même la vie aux fourmis et aux...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "fr"),
-};
+  description: "Ne laisse jamais les perdus derrière / Car l'obscurité attend pour les engloutir / Ton Père aime les petits oiseaux",
+  poemPath: "/the-way/spread-the-word",
+  locale: "fr",
+});
 
 # Répandre la Parole
 

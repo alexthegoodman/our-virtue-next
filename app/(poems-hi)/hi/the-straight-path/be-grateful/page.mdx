@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "आभारी बनो",
-  description: "एक समय था जब एक विशेष महिला यीशु के पास आई उसने उसके लिए एक सुंदर काम किया उसके सिर पर सुगंधित तेल डाला सराहना और आभार ये दिल से आते हैं उदासीनता समझ...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "hi"),
-};
+  description: "एक समय था जब / एक विशेष महिला यीशु के पास आई / उसने उसके लिए एक सुंदर काम किया / उसके सिर पर सुगंधित तेल डाला / सराहना और आभार / ये दिल से आते हैं",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "hi",
+});
 
 # आभारी बनो
 

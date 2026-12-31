@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "용기를 가져라",
-  description: "그의 인도하는 말씀으로, 우리 창조주는 지구를 형성하셨고 그의 최고의 명령으로 그가 원하는 것을 정하십니다 길을 잃는 것을 두려워하지 마세요? 당신의 아버지가 함께하신다는 것을 아는 것 아무도 두려워하지 마세요 자신조차도 많은 것을 할 수 있는 사람은 드물고 오직 그것이...",
-  alternates: getPoemAlternates("/his-design/have-courage", "ko"),
-};
+  description: "그의 인도하는 말씀으로, / 우리 창조주는 지구를 형성하셨고 / 그의 최고의 명령으로 / 그가 원하는 것을 정하십니다 / 길을 잃는 것을 두려워하지 마세요? / 당신의 아버지가 함께하신다는 것을 아는 것 / 아무도 두려워하지 마세요 / 자신조차도",
+  poemPath: "/his-design/have-courage",
+  locale: "ko",
+});
 
 # 용기를 가져라
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Peaceful Thoughts",
-  description: "Painful thoughts are often in conflict Painful thoughts are a waste and a burden They cycle all day long They haunt you for a long time Why change the...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peaceful-thoughts", "en"),
-};
+  description: "Painful thoughts are often in conflict / Painful thoughts are a waste and a burden / They cycle all day long / They haunt you for a long time",
+  poemPath: "/worry-and-painful-thoughts/peaceful-thoughts",
+  locale: "en",
+});
 
 # Peaceful Thoughts
 

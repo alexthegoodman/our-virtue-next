@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "احكم بالعدل",
-  description: "الحكم لا يليق بالناس فقط خالقنا لديه المعرفة الكاملة لا أحد يستطيع أن يميز أو يفهم مثل ذلك أبونا يمنح نفس الخيار للجميع كلا من المتواضع والمتكبر أن...",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "ar"),
-};
+  description: "الحكم لا يليق بالناس / فقط خالقنا لديه المعرفة الكاملة / لا أحد يستطيع أن يميز أو يفهم مثل ذلك / أبونا يمنح نفس الخيار للجميع / كلا من المتواضع والمتكبر",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "ar",
+});
 
 # احكم بالعدل
 

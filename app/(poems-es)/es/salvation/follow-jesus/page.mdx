@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sigue a Jesús",
-  description: "De hecho, Nuestro Dios tuvo un Hijo que vivió en la Tierra Él fue desinteresado y lleno de amor y paz Sin embargo, vivió una vida de pobreza y dificultad",
-  alternates: getPoemAlternates("/salvation/follow-jesus", "es"),
-};
+  description: "De hecho, Nuestro Dios tuvo un Hijo que vivió en la Tierra / Él fue desinteresado y lleno de amor y paz / Sin embargo, vivió una vida de pobreza y dificultad",
+  poemPath: "/salvation/follow-jesus",
+  locale: "es",
+});
 
 # Sigue a Jesús
 

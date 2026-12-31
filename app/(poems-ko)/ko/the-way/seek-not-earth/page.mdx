@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Seek Not Earth",
-  description: "사람들은 땅에서 생명을 찾습니다 그들의 발 아래 무생명의 땅 향기는 잠시만 지속되지만 당신의 사랑은 결코 시들지 않아야 합니다 불꽃은 몇 시간만 지속되지만 하나님의 사랑은 결코 사라지지 않을 것입니다 우리 아버지는 항상 지켜보십니다 그의 시야를 벗어난 생각은 없습니다...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "ko"),
-};
+  description: "사람들은 땅에서 생명을 찾습니다 / 그들의 발 아래 무생명의 땅 / 향기는 잠시만 지속되지만 / 당신의 사랑은 결코 시들지 않아야 합니다 / 불꽃은 몇 시간만 지속되지만 / 하나님의 사랑은 결코 사라지지 않을 것입니다 / 우리 아버지는 항상 지켜보십니다",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "ko",
+});
 
 # Seek Not Earth
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "एक राजा की तरह",
-  description: "ईश्वर के राज्य में, राजा शासक नहीं होते वे अपने लोगों के नीचे स्वयं को रखते हैं ईश्वर के राज्य में, राजा सेवकों की तरह होते हैं वे अपने लोगों के लाभ की...",
-  alternates: getPoemAlternates("/authority/like-a-king", "hi"),
-};
+  description: "ईश्वर के राज्य में, राजा शासक नहीं होते / वे अपने लोगों के नीचे स्वयं को रखते हैं / ईश्वर के राज्य में, राजा सेवकों की तरह होते हैं",
+  poemPath: "/authority/like-a-king",
+  locale: "hi",
+});
 
 # एक राजा की तरह
 

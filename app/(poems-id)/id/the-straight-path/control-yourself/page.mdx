@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Kendalikan Dirimu",
-  description: "Tuhan mengizinkan kita kesulitan di Bumi Masalah kemarahan menghambat orang-orang yang tidak bersalah Hasrat seksual menarik orang ke dalam kegelapan...",
-  alternates: getPoemAlternates("/the-straight-path/control-yourself", "id"),
-};
+  description: "Tuhan mengizinkan kita kesulitan di Bumi / Masalah kemarahan menghambat orang-orang yang tidak bersalah / Hasrat seksual menarik orang ke dalam kegelapan",
+  poemPath: "/the-straight-path/control-yourself",
+  locale: "id",
+});
 
 # Kendalikan Dirimu
 

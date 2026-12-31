@@ -92,8 +92,6 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
         <div>
           <Link href="/poverty-data/">Poverty Data</Link>
           <Link href="/free-book/">Free Book</Link>
-          <Link href="/privacy-policy/">Privacy Policy</Link>
-          <Link href="/terms-conditions/">Terms & Conditions</Link>
         </div>
       </div>
     </div>

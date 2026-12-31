@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Control Yourself",
-  description: "God allows for us difficulty on Earth Anger problems inhibit innocent people Sexual desires pull people into darkness Poverty tests people every single day",
-  alternates: getPoemAlternates("/the-straight-path/control-yourself", "en"),
-};
+  description: "God allows for us difficulty on Earth / Anger problems inhibit innocent people / Sexual desires pull people into darkness",
+  poemPath: "/the-straight-path/control-yourself",
+  locale: "en",
+});
 
 # Control Yourself
 

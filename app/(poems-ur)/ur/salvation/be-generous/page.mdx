@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "فراخدلی سے کام لیں",
-  description: "زندگی کیا ہے، اگر آپ کے پاس یاد رکھنے کے لیے کچھ نہ ہو؟ کیوں ایک بچے کے پاس کوئی جگہ نہیں ہونی چاہیے، جو پکار رہا ہو، \"باپ، مدد! خدا، مجھے بچا!\" الفاظ...",
-  alternates: getPoemAlternates("/salvation/be-generous", "ur"),
-};
+  description: "زندگی کیا ہے، / اگر آپ کے پاس یاد رکھنے کے لیے کچھ نہ ہو؟ / کیوں ایک بچے کے پاس کوئی جگہ نہیں ہونی چاہیے، / جو پکار رہا ہو، \"باپ، مدد! خدا، مجھے بچا!\"",
+  poemPath: "/salvation/be-generous",
+  locale: "ur",
+});
 
 # فراخدلی سے کام لیں
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Act Honorably",
-  description: "Our God delights in those who seek wisdom He supports those who desire to be honorable For Our God is on the side of the righteous Set an example for...",
-  alternates: getPoemAlternates("/the-straight-path/act-honorably", "en"),
-};
+  description: "Our God delights in those who seek wisdom / He supports those who desire to be honorable / For Our God is on the side of the righteous",
+  poemPath: "/the-straight-path/act-honorably",
+  locale: "en",
+});
 
 # Act Honorably
 

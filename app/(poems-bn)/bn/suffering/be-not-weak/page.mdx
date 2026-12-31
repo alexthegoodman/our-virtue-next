@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Be Not Weak",
-  description: "আমাদের পিতা গরীবদের পক্ষপাতী তিনি অসহায়দের সাহায্য করেন তাঁর ছাড়া, অত্যাচারীরা উন্মাদ হয়ে উঠবে অশ্রুতাদের কোন কণ্ঠস্বর থাকবে না যখন ভূমিকম্প বড় এবং...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "bn"),
-};
+  description: "আমাদের পিতা গরীবদের পক্ষপাতী / তিনি অসহায়দের সাহায্য করেন / তাঁর ছাড়া, অত্যাচারীরা উন্মাদ হয়ে উঠবে / অশ্রুতাদের কোন কণ্ঠস্বর থাকবে না / যখন ভূমিকম্প বড়",
+  poemPath: "/suffering/be-not-weak",
+  locale: "bn",
+});
 
 # Be Not Weak
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "لا تحب السم",
-  description: "كم هو سهل تكريم شخص ممتاز لكن المرآة مليئة بالرفض هل قد تحتقر نفسك من أجل حياتك؟ ومع ذلك، يحبك خالقك أكثر من جسدك الجسد يجد نفسه في الفساد القوة تُعطى،...",
-  alternates: getPoemAlternates("/substances-and-health/dont-love-poison", "ar"),
-};
+  description: "كم هو سهل تكريم شخص ممتاز / لكن المرآة مليئة بالرفض / هل قد تحتقر نفسك من أجل حياتك؟ / ومع ذلك، يحبك خالقك أكثر من جسدك / الجسد يجد نفسه في الفساد",
+  poemPath: "/substances-and-health/dont-love-poison",
+  locale: "ar",
+});
 
 # لا تحب السم
 

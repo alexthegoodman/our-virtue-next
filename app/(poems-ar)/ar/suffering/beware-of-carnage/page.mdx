@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "احذر من المجزرة",
-  description: "يا أبتِ، ساعد المنكوب ساعد الذين أخذتهم الكوارث تدمر الأعاصير المنازل ويترك الحريق الرماد وراءه حقًا، الآلام المزمنة ثقيلة تمامًا كما الرعب وصدماته مثل...",
-  alternates: getPoemAlternates("/suffering/beware-of-carnage", "ar"),
-};
+  description: "يا أبتِ، ساعد المنكوب / ساعد الذين أخذتهم الكوارث / تدمر الأعاصير المنازل / ويترك الحريق الرماد وراءه / حقًا، الآلام المزمنة ثقيلة / تمامًا كما الرعب وصدماته",
+  poemPath: "/suffering/beware-of-carnage",
+  locale: "ar",
+});
 
 # احذر من المجزرة
 

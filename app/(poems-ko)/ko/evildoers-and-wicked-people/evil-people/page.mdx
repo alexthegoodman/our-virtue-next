@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "악한 사람들",
-  description: "악한 사람들은 이해하기 어렵다 그들은 예측할 수 없이 행동한다 그들은 끔찍한 잔혹 행위를 저지른다 그들 중 많은 이들은 악마로 가득 차 있다 완전히 미쳐 있으며, 그들 자신의 고통 아래 있다 그러나 가장 극악한 자들 속에서도 빛이 있다 실제로, 하나님은 의로운 자들만을...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "ko"),
-};
+  description: "악한 사람들은 이해하기 어렵다 / 그들은 예측할 수 없이 행동한다 / 그들은 끔찍한 잔혹 행위를 저지른다 / 그들 중 많은 이들은 악마로 가득 차 있다 / 완전히 미쳐 있으며, 그들 자신의 고통 아래 있다 / 그러나 가장 극악한 자들 속에서도 / 빛이 있다",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "ko",
+});
 
 # 악한 사람들
 

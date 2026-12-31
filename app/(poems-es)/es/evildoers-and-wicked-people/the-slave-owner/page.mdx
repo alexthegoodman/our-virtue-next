@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "El Dueño de Esclavos",
-  description: "Los demonios son mentirosos sádicos Su padre es el inventor del pecado Los torturadores comparten ambas manos con Satanás Los poseedores de personas...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/the-slave-owner", "es"),
-};
+  description: "Los demonios son mentirosos sádicos / Su padre es el inventor del pecado / Los torturadores comparten ambas manos con Satanás",
+  poemPath: "/evildoers-and-wicked-people/the-slave-owner",
+  locale: "es",
+});
 
 # El Dueño de Esclavos
 

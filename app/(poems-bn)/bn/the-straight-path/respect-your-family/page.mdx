@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "আপনার পরিবারকে সম্মান করুন",
-  description: "আমাদের পিতা তাঁর সন্তানদের দেখাশোনা করেন যারা তাঁকে ভালোবাসে, তিনি তাদের উঁচু করেন তিনি দেখেন, সম্পূর্ণ জ্ঞানে সুতরাং আত্মনিয়ন্ত্রণে জন্ম নিন, প্রেমে...",
-  alternates: getPoemAlternates("/the-straight-path/respect-your-family", "bn"),
-};
+  description: "আমাদের পিতা তাঁর সন্তানদের দেখাশোনা করেন / যারা তাঁকে ভালোবাসে, তিনি তাদের উঁচু করেন / তিনি দেখেন, সম্পূর্ণ জ্ঞানে",
+  poemPath: "/the-straight-path/respect-your-family",
+  locale: "bn",
+});
 
 # আপনার পরিবারকে সম্মান করুন
 

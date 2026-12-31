@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Do Good",
-  description: "Imagine what people have done to succeed Think of the lengths they traverse to attain wealth People have strained themselves for Earthly treasures...",
-  alternates: getPoemAlternates("/the-way/do-good", "en"),
-};
+  description: "Imagine what people have done to succeed / Think of the lengths they traverse to attain wealth / People have strained themselves for Earthly treasures",
+  poemPath: "/the-way/do-good",
+  locale: "en",
+});
 
 # Do Good
 

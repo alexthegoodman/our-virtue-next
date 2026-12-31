@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Penalidad y Misericordia",
-  description: "¿Cómo puede ser placentera una penalidad? ¿Podría un hombre de Dios hallarlas agradables? Seguramente, las consideraría raras y infelices Los Hijos de...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "es"),
-};
+  description: "¿Cómo puede ser placentera una penalidad? / ¿Podría un hombre de Dios hallarlas agradables? / Seguramente, las consideraría raras y infelices",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "es",
+});
 
 # Penalidad y Misericordia
 

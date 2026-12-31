@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Percaya kepada Tuhan",
-  description: "Tuhan kita lebih besar dari segala sesuatu, Ia mengangkat yang rendah hati dan yang kecil, Ia mengangkat yang miskin dari tempat yang rendah, dan...",
-  alternates: getPoemAlternates("/salvation/believe-in-god", "id"),
-};
+  description: "Tuhan kita lebih besar dari segala sesuatu, / Ia mengangkat yang rendah hati dan yang kecil, / Ia mengangkat yang miskin dari tempat yang rendah,",
+  poemPath: "/salvation/believe-in-god",
+  locale: "id",
+});
 
 # Percaya kepada Tuhan
 

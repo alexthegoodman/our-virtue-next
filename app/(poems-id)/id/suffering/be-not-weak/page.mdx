@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jangan Lemah",
-  description: "Bapa kita adalah pembela orang miskin Ia membantu yang tak berdaya Tanpa-Nya, para tiran akan mengamuk Yang tak terdengar tak akan memiliki suara...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "id"),
-};
+  description: "Bapa kita adalah pembela orang miskin / Ia membantu yang tak berdaya / Tanpa-Nya, para tiran akan mengamuk / Yang tak terdengar tak akan memiliki suara",
+  poemPath: "/suffering/be-not-weak",
+  locale: "id",
+});
 
 # Jangan Lemah
 

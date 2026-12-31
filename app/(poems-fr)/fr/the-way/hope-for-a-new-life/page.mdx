@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Espoir pour une Nouvelle Vie",
-  description: "La vie est pleine de souffrances et personne n'est épargné La Terre soutient à peine son peuple Car l'homme n'a pas besoin de grain, mais de l'Amour de...",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "fr"),
-};
+  description: "La vie est pleine de souffrances et personne n'est épargné / La Terre soutient à peine son peuple",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "fr",
+});
 
 # Espoir pour une Nouvelle Vie
 

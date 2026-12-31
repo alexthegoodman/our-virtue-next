@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "용서하라",
-  description: "우리 창조주는 우리가 알지 못하는 것을 보신다 그는 매일 우리를 용서하고 자비를 베푸신다 그러나 그는 용서하지 않는 사람들을 용서하지 않으신다 그래서 예수님은 우리에게 힘을 다해 용서하라고 가르치셨다 자신에게 주의 깊게 귀 기울여라 원망은 많은 이들의 포로가 되어왔다...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "ko"),
-};
+  description: "우리 창조주는 우리가 알지 못하는 것을 보신다 / 그는 매일 우리를 용서하고 자비를 베푸신다 / 그러나 그는 용서하지 않는 사람들을 용서하지 않으신다 / 그래서 예수님은 우리에게 힘을 다해 용서하라고 가르치셨다 / 자신에게 주의 깊게 귀 기울여라",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "ko",
+});
 
 # 용서하라
 

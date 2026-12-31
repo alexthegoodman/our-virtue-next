@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "আগুন থেকে মুক্তি",
-  description: "আগুন তোমার অন্তর আত্মাকে ফুটিয়ে তুলবে এর রক্ষকরা তোমাকে দোষারোপ করবে এটি কত দুঃখজনক বাড়ি তুমি কি এর পরেও শিখতে পারবে? তুমি কি তোমার স্রষ্টার প্রতি...",
-  alternates: getPoemAlternates("/suffering/escape-the-fire", "bn"),
-};
+  description: "আগুন তোমার অন্তর আত্মাকে ফুটিয়ে তুলবে / এর রক্ষকরা তোমাকে দোষারোপ করবে / এটি কত দুঃখজনক বাড়ি / তুমি কি এর পরেও শিখতে পারবে?",
+  poemPath: "/suffering/escape-the-fire",
+  locale: "bn",
+});
 
 # আগুন থেকে মুক্তি
 

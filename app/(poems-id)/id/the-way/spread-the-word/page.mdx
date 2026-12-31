@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sebarkan Firman",
-  description: "Jangan pernah tinggalkan yang hilang Karena kegelapan menunggu untuk menguasai mereka Bapamu mengasihi burung-burung kecil Ia bahkan memberi kehidupan...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "id"),
-};
+  description: "Jangan pernah tinggalkan yang hilang / Karena kegelapan menunggu untuk menguasai mereka / Bapamu mengasihi burung-burung kecil",
+  poemPath: "/the-way/spread-the-word",
+  locale: "id",
+});
 
 # Sebarkan Firman
 

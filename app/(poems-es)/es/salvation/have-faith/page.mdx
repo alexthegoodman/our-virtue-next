@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ten Fe",
-  description: "¿Quién puede describir la fe con palabras? ¿Puede algún idioma describirla? La fe no puede ser atrapada en una botella La fe no puede ser vista a...",
-  alternates: getPoemAlternates("/salvation/have-faith", "es"),
-};
+  description: "¿Quién puede describir la fe con palabras? / ¿Puede algún idioma describirla? / La fe no puede ser atrapada en una botella",
+  poemPath: "/salvation/have-faith",
+  locale: "es",
+});
 
 # Ten Fe
 

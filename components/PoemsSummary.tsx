@@ -1,21 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { poemList } from "@/content/poems";
 import { categorySummaries } from "@/content/categorySummaries";
-import { useRouter } from "next/navigation";
 import styles from "./PoemsSummary.module.css";
 
 export default function PoemsSummary() {
-  const router = useRouter();
-
-  const handleCategoryClick = (key: string) => {
-    const firstPoem = poemList.find((category) => category.key === key)
-      ?.items[0];
-    if (firstPoem) {
-      router.push(firstPoem.path);
-    }
-  };
-
   const totalPoems = categorySummaries.reduce(
     (sum, cat) => sum + cat.poemCount,
     0
@@ -40,46 +30,49 @@ export default function PoemsSummary() {
       <section className={styles.categories}>
         <h2>Explore by Category</h2>
         <div className={styles.categoryGrid}>
-          {categorySummaries.map((category) => (
-            <div
-              key={category.key}
-              className={styles.categoryCard}
-              onClick={() => handleCategoryClick(category.key)}
-              role="button"
-              tabIndex={0}
-            >
-              <div className={styles.categoryHeader}>
-                <h3>{category.title}</h3>
-                <span className={styles.poemCount}>
-                  {category.poemCount} poems
-                </span>
-              </div>
-
-              <p className={styles.description}>{category.description}</p>
-
-              <div className={styles.themes}>
-                <h4>Key Themes:</h4>
-                <div className={styles.themeList}>
-                  {category.themes.map((theme, index) => (
-                    <span key={index} className={styles.theme}>
-                      {theme}
-                    </span>
-                  ))}
+          {categorySummaries.map((category) => {
+            const firstPoem = poemList.find((c) => c.key === category.key)
+              ?.items[0];
+            const href = firstPoem?.path || "/summary";
+            return (
+              <Link
+                key={category.key}
+                href={href}
+                className={styles.categoryCard}
+              >
+                <div className={styles.categoryHeader}>
+                  <h3>{category.title}</h3>
+                  <span className={styles.poemCount}>
+                    {category.poemCount} poems
+                  </span>
                 </div>
-              </div>
 
-              <div className={styles.uniqueAspects}>
-                <h4>What&apos;s Unique:</h4>
-                <ul>
-                  {category.uniqueAspects.map((aspect, index) => (
-                    <li key={index}>{aspect}</li>
-                  ))}
-                </ul>
-              </div>
+                <p className={styles.description}>{category.description}</p>
 
-              <div className={styles.explore}>Click to explore →</div>
-            </div>
-          ))}
+                <div className={styles.themes}>
+                  <h4>Key Themes:</h4>
+                  <div className={styles.themeList}>
+                    {category.themes.map((theme, index) => (
+                      <span key={index} className={styles.theme}>
+                        {theme}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.uniqueAspects}>
+                  <h4>What&apos;s Unique:</h4>
+                  <ul>
+                    {category.uniqueAspects.map((aspect, index) => (
+                      <li key={index}>{aspect}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={styles.explore}>Click to explore →</div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

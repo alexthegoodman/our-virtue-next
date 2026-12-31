@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Act Honorably",
-  description: "আমাদের ঈশ্বর জ্ঞান অনুসন্ধানকারীদের প্রতি আনন্দিত হন তিনি সম্মানিত হতে চাওয়া ব্যক্তিদের সমর্থন করেন কারণ আমাদের ঈশ্বর ধার্মিকদের পক্ষে রয়েছেন অন্যদের...",
-  alternates: getPoemAlternates("/the-straight-path/act-honorably", "bn"),
-};
+  description: "আমাদের ঈশ্বর জ্ঞান অনুসন্ধানকারীদের প্রতি আনন্দিত হন / তিনি সম্মানিত হতে চাওয়া ব্যক্তিদের সমর্থন করেন / কারণ আমাদের ঈশ্বর ধার্মিকদের পক্ষে রয়েছেন",
+  poemPath: "/the-straight-path/act-honorably",
+  locale: "bn",
+});
 
 # Act Honorably
 

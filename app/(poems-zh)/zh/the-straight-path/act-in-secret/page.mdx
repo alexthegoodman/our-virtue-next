@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "秘密行事",
-  description: "我们不炫耀我们的信仰 我们不佩戴我们的信念 确实，我们不做善事以求被人看见 虽然我们让光辉照耀他人 因为我们的父爱看见好榜样 并且祂奖赏那些不自我荣耀的人 - \"Be careful not to practice your righteousness in front of others to be...",
-  alternates: getPoemAlternates("/the-straight-path/act-in-secret", "zh"),
-};
+  description: "我们不炫耀我们的信仰 / 我们不佩戴我们的信念 / 确实，我们不做善事以求被人看见 / 虽然我们让光辉照耀他人 / 因为我们的父爱看见好榜样 / 并且祂奖赏那些不自我荣耀的人",
+  poemPath: "/the-straight-path/act-in-secret",
+  locale: "zh",
+});
 
 # 秘密行事
 

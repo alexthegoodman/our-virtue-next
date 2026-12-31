@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Klaim Rumah Tuhan",
-  description: "Pemilik rumah Menanggung kesalahan dan bebannya Tapi seorang pemilik rumah harus dapat diandalkan Para pemimpin merasa jijik oleh pengabaian Mereka...",
-  alternates: getPoemAlternates("/authority/claim-gods-house", "id"),
-};
+  description: "Pemilik rumah / Menanggung kesalahan dan bebannya / Tapi seorang pemilik rumah harus dapat diandalkan / Para pemimpin merasa jijik oleh pengabaian",
+  poemPath: "/authority/claim-gods-house",
+  locale: "id",
+});
 
 # Klaim Rumah Tuhan
 

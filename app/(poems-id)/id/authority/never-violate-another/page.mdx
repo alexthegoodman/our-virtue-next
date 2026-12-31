@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jangan Langgar Orang Lain",
-  description: "Orang-orang itu intim Sebagian besar dari mereka cenderung secara seksual Kesedihan dan duka, trauma dan kerusakan Ini adalah (seringkali) buah dari...",
-  alternates: getPoemAlternates("/authority/never-violate-another", "id"),
-};
+  description: "Orang-orang itu intim / Sebagian besar dari mereka cenderung secara seksual / Kesedihan dan duka, trauma dan kerusakan",
+  poemPath: "/authority/never-violate-another",
+  locale: "id",
+});
 
 # Jangan Langgar Orang Lain
 

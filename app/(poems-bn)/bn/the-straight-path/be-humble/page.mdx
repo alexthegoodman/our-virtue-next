@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "বিনয়ী হও",
-  description: "মনে পড়ে যখন আমাদের উদ্ধারকর্তা নিজেকে বিনয়ী করেছিলেন এবং তাঁর প্রেম ও ক্ষমার হৃদয় দেখিয়েছিলেন হাত দিয়ে তাঁর শিষ্যদের পা ধোয়ার মাধ্যমে কে সমস্ত...",
-  alternates: getPoemAlternates("/the-straight-path/be-humble", "bn"),
-};
+  description: "মনে পড়ে যখন আমাদের উদ্ধারকর্তা নিজেকে বিনয়ী করেছিলেন / এবং তাঁর প্রেম ও ক্ষমার হৃদয় দেখিয়েছিলেন / হাত দিয়ে তাঁর শিষ্যদের পা ধোয়ার মাধ্যমে",
+  poemPath: "/the-straight-path/be-humble",
+  locale: "bn",
+});
 
 # বিনয়ী হও
 

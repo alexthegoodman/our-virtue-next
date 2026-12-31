@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Praktik Firman",
-  description: "Firman adalah untuk para percaya Umat-Nya mengamalkan Firman-Nya Mereka tidak tertekan dalam mematuhi ajaran-Nya Karena mereka tidak sombong tetapi...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "id"),
-};
+  description: "Firman adalah untuk para percaya / Umat-Nya mengamalkan Firman-Nya / Mereka tidak tertekan dalam mematuhi ajaran-Nya",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "id",
+});
 
 # Praktik Firman
 

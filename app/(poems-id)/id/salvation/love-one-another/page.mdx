@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Cintailah Satu Sama Lain",
-  description: "Yesus mengucapkan Firman Tuhan Dan Dia memberikan perintah dari Tuhan Namun hanya sedikit perintah yang diberikan Mencintai Tuhanmu adalah perintah...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "id"),
-};
+  description: "Yesus mengucapkan Firman Tuhan / Dan Dia memberikan perintah dari Tuhan / Namun hanya sedikit perintah yang diberikan",
+  poemPath: "/salvation/love-one-another",
+  locale: "id",
+});
 
 # Cintailah Satu Sama Lain
 

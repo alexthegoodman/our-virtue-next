@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "انصاف سے فیصلہ کرو",
-  description: "فیصلہ لوگوں کے لیے موزوں نہیں صرف ہمارا خالق مکمل علم رکھتا ہے کوئی بھی اس طرح سے سمجھ نہیں سکتا ہمارا باپ سب کو ایک ہی انتخاب دیتا ہے نہ تو عاجز اور...",
-  alternates: getPoemAlternates("/the-straight-path/judge-righteously", "ur"),
-};
+  description: "فیصلہ لوگوں کے لیے موزوں نہیں / صرف ہمارا خالق مکمل علم رکھتا ہے / کوئی بھی اس طرح سے سمجھ نہیں سکتا / ہمارا باپ سب کو ایک ہی انتخاب دیتا ہے",
+  poemPath: "/the-straight-path/judge-righteously",
+  locale: "ur",
+});
 
 # انصاف سے فیصلہ کرو
 

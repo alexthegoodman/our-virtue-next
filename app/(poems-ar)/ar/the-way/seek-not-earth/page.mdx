@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "لا تطلب الأرض",
-  description: "الناس يسعون وراء الحياة من الأرض الأرض بلا حياة تحت أقدامهم العطر يدوم لفترة قصيرة فقط لكن حبك يجب أن لا يزول أبداً النار تستمر لبضع ساعات فقط لكن حب...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "ar"),
-};
+  description: "الناس يسعون وراء الحياة من الأرض / الأرض بلا حياة تحت أقدامهم / العطر يدوم لفترة قصيرة فقط / لكن حبك يجب أن لا يزول أبداً / النار تستمر لبضع ساعات فقط",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "ar",
+});
 
 # لا تطلب الأرض
 

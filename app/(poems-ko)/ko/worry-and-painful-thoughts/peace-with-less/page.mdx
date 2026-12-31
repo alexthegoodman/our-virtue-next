@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "적은 것과의 평화",
-  description: "가난은 삶의 재앙이다 몸은 약할 수 있다 질병에 의해 정복당할 수 있다 악에 사로잡힌 마음 공포에 시달리며 걱정으로 가득 차 있다 실로, 가난은 모든 부분을 찌른다 노숙자는 자신을 위해 무엇을 가질까? 잃어버린 영혼은 자신을 위해 무엇을 가질까? 그러나 삶에는 여전히...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "ko"),
-};
+  description: "가난은 삶의 재앙이다 / 몸은 약할 수 있다 / 질병에 의해 정복당할 수 있다 / 악에 사로잡힌 마음 / 공포에 시달리며 / 걱정으로 가득 차 있다 / 실로, 가난은 모든 부분을 찌른다 / 노숙자는 자신을 위해 무엇을 가질까? / 잃어버린 영혼은 자신을 위해 무엇을 가질까?",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "ko",
+});
 
 # 적은 것과의 평화
 

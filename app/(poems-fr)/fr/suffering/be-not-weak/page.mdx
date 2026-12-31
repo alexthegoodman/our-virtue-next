@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ne Soyez Pas Faible",
-  description: "Notre Père est l'avocat des pauvres Il aide les sans défense Sans Lui, les tyrans feraient rage Les sans voix n'auraient aucun écho Quand le...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "fr"),
-};
+  description: "Notre Père est l'avocat des pauvres / Il aide les sans défense / Sans Lui, les tyrans feraient rage / Les sans voix n'auraient aucun écho",
+  poemPath: "/suffering/be-not-weak",
+  locale: "fr",
+});
 
 # Ne Soyez Pas Faible
 

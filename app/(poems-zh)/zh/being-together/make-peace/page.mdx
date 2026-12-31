@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "和平",
-  description: "> 不要在内心或与自己作斗争 > 不要与邻居争斗 > 不要与对手争斗 > 不要与家人争斗 > 不要与朋友争斗 > 不要用武器争斗 > 不要用言语争斗 > 甚至不要用眼神或微笑争斗 耶稣教导我们以爱回报仇恨 确实，他祝福了和平的使者 因为他们是上帝的儿女 无私之人找到和平之道 他们站在真理的一边...",
-  alternates: getPoemAlternates("/being-together/make-peace", "zh"),
-};
+  description: "不要在内心或与自己作斗争 / 不要与邻居争斗 / 不要与对手争斗 / 不要与家人争斗 / 不要与朋友争斗 / 不要用武器争斗 / 不要用言语争斗 / 甚至不要用眼神或微笑争斗 / 耶稣教导我们以爱回报仇恨 / 确实，他祝福了和平的使者 / 因为他们是上帝的儿女 / 无私之人找到和平之道 / 他们站在真理的一边",
+  poemPath: "/being-together/make-peace",
+  locale: "zh",
+});
 
 # 和平
 

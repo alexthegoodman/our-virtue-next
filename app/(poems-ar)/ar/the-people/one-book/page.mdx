@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "كتاب واحد",
-  description: "من بين أعظم الكتب على مر العصور ستجد مزامير داود معلقة بجانبه أمثال سليمان تنادي كل من يسعى إلى الله والحكمة ومع ذلك، فإن الإنجيل هو الخالد أما البقية...",
-  alternates: getPoemAlternates("/the-people/one-book", "ar"),
-};
+  description: "من بين أعظم الكتب على مر العصور / ستجد مزامير داود / معلقة بجانبه أمثال سليمان / تنادي كل من يسعى إلى الله والحكمة / ومع ذلك، فإن الإنجيل هو الخالد",
+  poemPath: "/the-people/one-book",
+  locale: "ar",
+});
 
 # كتاب واحد
 

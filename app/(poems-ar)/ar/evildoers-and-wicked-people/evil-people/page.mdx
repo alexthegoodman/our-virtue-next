@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "الناس الأشرار",
-  description: "الناس الأشرار من الصعب فهمهم يتصرفون بشكل غير متوقع يرتكبون فظائع مروعة الكثير منهم مليء بالشياطين مجنون تمامًا، تحت عذاباتهم الخاصة ومع ذلك، حتى في...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "ar"),
-};
+  description: "الناس الأشرار من الصعب فهمهم / يتصرفون بشكل غير متوقع / يرتكبون فظائع مروعة / الكثير منهم مليء بالشياطين / مجنون تمامًا، تحت عذاباتهم الخاصة",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "ar",
+});
 
 # الناس الأشرار
 

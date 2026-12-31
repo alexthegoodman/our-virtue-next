@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Contrôle-toi",
-  description: "Dieu permet des difficultés sur Terre Les problèmes de colère inhibent les innocents Les désirs sexuels entraînent les gens dans l'obscurité La...",
-  alternates: getPoemAlternates("/the-straight-path/control-yourself", "fr"),
-};
+  description: "Dieu permet des difficultés sur Terre / Les problèmes de colère inhibent les innocents / Les désirs sexuels entraînent les gens dans l'obscurité",
+  poemPath: "/the-straight-path/control-yourself",
+  locale: "fr",
+});
 
 # Contrôle-toi
 

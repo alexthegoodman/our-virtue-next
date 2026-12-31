@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "विश्वास रखो",
-  description: "कौन शब्दों में विश्वास का वर्णन कर सकता है? क्या कोई भाषा इसे व्यक्त कर सकती है? विश्वास को एक बोतल में नहीं कैद किया जा सकता विश्वास को नग्न आंखों से...",
-  alternates: getPoemAlternates("/salvation/have-faith", "hi"),
-};
+  description: "कौन शब्दों में विश्वास का वर्णन कर सकता है? / क्या कोई भाषा इसे व्यक्त कर सकती है? / विश्वास को एक बोतल में नहीं कैद किया जा सकता",
+  poemPath: "/salvation/have-faith",
+  locale: "hi",
+});
 
 # विश्वास रखो
 

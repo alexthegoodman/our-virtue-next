@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Valorisez le Poids",
-  description: "La vie est pleine de distractions éphémères La Terre elle-même fait des promesses qu'elle ne peut tenir La surface révèle peu de ce qui est à l'intérieur",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "fr"),
-};
+  description: "La vie est pleine de distractions éphémères / La Terre elle-même fait des promesses qu'elle ne peut tenir / La surface révèle peu de ce qui est à l'intérieur",
+  poemPath: "/his-design/value-the-weight",
+  locale: "fr",
+});
 
 # Valorisez le Poids
 

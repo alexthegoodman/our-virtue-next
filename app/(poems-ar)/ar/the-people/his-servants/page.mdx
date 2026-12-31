@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "خدامه",
-  description: "لقد بارك الأنبياء علينا بالمعرفة لقد أعطوا حياتهم من أجل قضية الله هم مدينون فقط لربنا، الإله الواحد الحق لقد علمونا الحكمة والأحداث القادمة ومن بينهم...",
-  alternates: getPoemAlternates("/the-people/his-servants", "ar"),
-};
+  description: "لقد بارك الأنبياء علينا بالمعرفة / لقد أعطوا حياتهم من أجل قضية الله / هم مدينون فقط لربنا، الإله الواحد الحق / لقد علمونا الحكمة والأحداث القادمة",
+  poemPath: "/the-people/his-servants",
+  locale: "ar",
+});
 
 # خدامه
 

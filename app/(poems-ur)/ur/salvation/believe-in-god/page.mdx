@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "خدا پر ایمان رکھو",
-  description: "ہمارا خدا تمام چیزوں سے بڑا ہے، وہ عاجزوں اور چھوٹوں کو بلند کرتا ہے، وہ غریبوں کو نیچے سے اٹھاتا ہے، اور گمشدہ لوگوں کو روشنی میں لاتا ہے اس کی مرضی...",
-  alternates: getPoemAlternates("/salvation/believe-in-god", "ur"),
-};
+  description: "ہمارا خدا تمام چیزوں سے بڑا ہے، / وہ عاجزوں اور چھوٹوں کو بلند کرتا ہے، / وہ غریبوں کو نیچے سے اٹھاتا ہے، / اور گمشدہ لوگوں کو روشنی میں لاتا ہے",
+  poemPath: "/salvation/believe-in-god",
+  locale: "ur",
+});
 
 # خدا پر ایمان رکھو
 

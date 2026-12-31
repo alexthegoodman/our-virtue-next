@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Practice The Word",
-  description: "لفظ مومنوں کے لیے ہے اس کی قوم اس کے لفظ کو عمل میں لاتی ہے وہ اس کی تعلیم پر قائم رہنے میں پریشان نہیں ہوتے کیونکہ وہ مغرور نہیں ہیں بلکہ معاف کرتے...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "ur"),
-};
+  description: "لفظ مومنوں کے لیے ہے / اس کی قوم اس کے لفظ کو عمل میں لاتی ہے / وہ اس کی تعلیم پر قائم رہنے میں پریشان نہیں ہوتے",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "ur",
+});
 
 # Practice The Word
 

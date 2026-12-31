@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Hamba-Nya",
-  description: "Nabi-nabi telah memberkati pengetahuan kepada kita Mereka telah mengorbankan hidup mereka untuk tujuan Allah Mereka hanya terikat kepada Tuhan Kita,...",
-  alternates: getPoemAlternates("/the-people/his-servants", "id"),
-};
+  description: "Nabi-nabi telah memberkati pengetahuan kepada kita / Mereka telah mengorbankan hidup mereka untuk tujuan Allah",
+  poemPath: "/the-people/his-servants",
+  locale: "id",
+});
 
 # Hamba-Nya
 

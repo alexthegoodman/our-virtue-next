@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Biaya yang Diberkati",
-  description: "Jika kamu benar-benar peduli pada orang miskin, kamu akan bekerja demi mereka Jika kamu benar-benar peduli pada orang miskin, kamu akan memikul...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "id"),
-};
+  description: "Jika kamu benar-benar peduli pada orang miskin, kamu akan bekerja demi mereka",
+  poemPath: "/the-way/blessed-costs",
+  locale: "id",
+});
 
 # Biaya yang Diberkati
 

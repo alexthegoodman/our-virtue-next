@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "تاریک جذبات",
-  description: "غصے نے بے شمار لوگوں کو جکڑ لیا ہے بے شک، غصے میں مبتلا لوگ اکثر خود کو حق بجانب سمجھتے ہیں لیکن انسان کو اپنے غصے سے دور رہنا چاہیے کیونکہ یہ کبھی کسی...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "ur"),
-};
+  description: "غصے نے بے شمار لوگوں کو جکڑ لیا ہے / بے شک، غصے میں مبتلا لوگ اکثر خود کو حق بجانب سمجھتے ہیں / لیکن انسان کو اپنے غصے سے دور رہنا چاہیے",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "ur",
+});
 
 # تاریک جذبات
 

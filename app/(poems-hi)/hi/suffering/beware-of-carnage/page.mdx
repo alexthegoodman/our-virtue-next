@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Beware of Carnage",
-  description: "हे पिता, फंसे हुए की मदद करो उनकी मदद करो जो विपत्ति में हैं चक्रवात घरों को बर्बाद कर देते हैं आग की लपटें राख छोड़ जाती हैं वास्तव में, पुरानी...",
-  alternates: getPoemAlternates("/suffering/beware-of-carnage", "hi"),
-};
+  description: "हे पिता, फंसे हुए की मदद करो / उनकी मदद करो जो विपत्ति में हैं / चक्रवात घरों को बर्बाद कर देते हैं / आग की लपटें राख छोड़ जाती हैं",
+  poemPath: "/suffering/beware-of-carnage",
+  locale: "hi",
+});
 
 # Beware of Carnage
 

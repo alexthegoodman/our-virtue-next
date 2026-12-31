@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "कम में शांति",
-  description: "गरीबी जीवन का अभिशाप है शरीर कमजोर हो सकता है और यह बीमारी से पराजित हो सकता है मन बुराई से ग्रस्त भय से Haunted चिंता से भरा हुआ वास्तव में, गरीबी हर...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "hi"),
-};
+  description: "गरीबी जीवन का अभिशाप है / शरीर कमजोर हो सकता है / और यह बीमारी से पराजित हो सकता है / मन बुराई से ग्रस्त / भय से Haunted / चिंता से भरा हुआ",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "hi",
+});
 
 # कम में शांति
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "धन्य लागत",
-  description: "यदि आप वास्तव में गरीबों की परवाह करते, तो आप उनके लिए काम करते यदि आप वास्तव में गरीबों की परवाह करते, तो आप उनके कष्टों को सहते यदि आप वास्तव में...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "hi"),
-};
+  description: "यदि आप वास्तव में गरीबों की परवाह करते, तो आप उनके लिए काम करते / यदि आप वास्तव में गरीबों की परवाह करते, तो आप उनके कष्टों को सहते",
+  poemPath: "/the-way/blessed-costs",
+  locale: "hi",
+});
 
 # धन्य लागत
 

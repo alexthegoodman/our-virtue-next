@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Have Courage",
-  description: "By His guiding words, Our Creator shaped the Earth And by His Supreme Commands He determines what He wishes Why fear losing along the way? Knowing your...",
-  alternates: getPoemAlternates("/his-design/have-courage", "en"),
-};
+  description: "By His guiding words, / Our Creator shaped the Earth / And by His Supreme Commands / He determines what He wishes / Why fear losing along the way?",
+  poemPath: "/his-design/have-courage",
+  locale: "en",
+});
 
 # Have Courage
 

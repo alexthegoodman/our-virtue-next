@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "زمین کی تلاش نہ کرو",
-  description: "لوگ زمین سے زندگی کی تلاش کرتے ہیں ان کے قدموں کے نیچے بے جان زمین خوشبو صرف ایک مختصر وقت کے لیے ہے لیکن تمہاری محبت کبھی نہیں مٹے گی آگ صرف چند...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "ur"),
-};
+  description: "لوگ زمین سے زندگی کی تلاش کرتے ہیں / ان کے قدموں کے نیچے بے جان زمین / خوشبو صرف ایک مختصر وقت کے لیے ہے / لیکن تمہاری محبت کبھی نہیں مٹے گی",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "ur",
+});
 
 # زمین کی تلاش نہ کرو
 

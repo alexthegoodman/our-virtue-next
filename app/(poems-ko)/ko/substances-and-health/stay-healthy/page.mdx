@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Stay Healthy",
-  description: "우리 창조주는 가장 위대한 과학자 그는 가장 작은 것들에 대한 지식을 가지고 있다 그러니 당신 주위의 것들에 주의하라 또한 당신 자신의 몸에도 주의하라 실제로, 당신의 전체 건강을 지켜보라 안전하고 영양가 있는 것을 먹으라 자신을 돌보지 않는다면 얼마나 마음 아플까...",
-  alternates: getPoemAlternates("/substances-and-health/stay-healthy", "ko"),
-};
+  description: "우리 창조주는 가장 위대한 과학자 / 그는 가장 작은 것들에 대한 지식을 가지고 있다 / 그러니 당신 주위의 것들에 주의하라 / 또한 당신 자신의 몸에도 주의하라 / 실제로, 당신의 전체 건강을 지켜보라 / 안전하고 영양가 있는 것을 먹으라",
+  poemPath: "/substances-and-health/stay-healthy",
+  locale: "ko",
+});
 
 # Stay Healthy
 

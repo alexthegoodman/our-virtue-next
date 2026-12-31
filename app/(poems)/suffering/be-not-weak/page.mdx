@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Be Not Weak",
-  description: "Our Father is the poor's advocate He helps the helpless Without Him, tyrants would rage on The unheard would have no voice When the quake is great And...",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "en"),
-};
+  description: "Our Father is the poor's advocate / He helps the helpless / Without Him, tyrants would rage on / The unheard would have no voice / When the quake is great",
+  poemPath: "/suffering/be-not-weak",
+  locale: "en",
+});
 
 # Be Not Weak
 

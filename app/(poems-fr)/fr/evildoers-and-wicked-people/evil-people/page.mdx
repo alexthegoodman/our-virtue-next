@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Les gens malfaisants",
-  description: "Les gens malfaisants sont difficiles à comprendre Ils agissent de manière imprévisible Ils commettent d'horribles atrocités Beaucoup d'entre eux sont...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "fr"),
-};
+  description: "Les gens malfaisants sont difficiles à comprendre / Ils agissent de manière imprévisible / Ils commettent d'horribles atrocités",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "fr",
+});
 
 # Les gens malfaisants
 

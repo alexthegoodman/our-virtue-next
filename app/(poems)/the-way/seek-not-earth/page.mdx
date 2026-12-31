@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Seek Not Earth",
-  description: "People seek after life from the Earth The lifeless Earth beneath their feet The perfume is for only a short time But your love should never decay The...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "en"),
-};
+  description: "People seek after life from the Earth / The lifeless Earth beneath their feet / The perfume is for only a short time / But your love should never decay",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "en",
+});
 
 # Seek Not Earth
 

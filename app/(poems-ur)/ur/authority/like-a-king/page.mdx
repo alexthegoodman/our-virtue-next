@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "جیسے ایک بادشاہ",
-  description: "خدا کی بادشاہی میں، بادشاہ حکمران نہیں ہوتے وہ اپنے لوگوں کے نیچے خود کو رکھتے ہیں خدا کی بادشاہی میں، بادشاہ خادموں کی مانند ہیں وہ اپنے لوگوں کے...",
-  alternates: getPoemAlternates("/authority/like-a-king", "ur"),
-};
+  description: "خدا کی بادشاہی میں، بادشاہ حکمران نہیں ہوتے / وہ اپنے لوگوں کے نیچے خود کو رکھتے ہیں / خدا کی بادشاہی میں، بادشاہ خادموں کی مانند ہیں",
+  poemPath: "/authority/like-a-king",
+  locale: "ur",
+});
 
 # جیسے ایک بادشاہ
 

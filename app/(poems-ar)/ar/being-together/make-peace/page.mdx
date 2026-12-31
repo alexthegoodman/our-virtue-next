@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اجعل السلام",
-  description: "> لا تقاتل داخل نفسك أو ضدها > لا تقاتل جيرانك > لا تقاتل خصومك > لا تقاتل عائلتك > لا تقاتل أصدقائك > لا تقاتل بالسلاح > لا تقاتل بالكلمات > لا تقاتل...",
-  alternates: getPoemAlternates("/being-together/make-peace", "ar"),
-};
+  description: "لا تقاتل داخل نفسك أو ضدها / لا تقاتل جيرانك / لا تقاتل خصومك / لا تقاتل عائلتك / لا تقاتل أصدقائك / لا تقاتل بالسلاح / لا تقاتل بالكلمات",
+  poemPath: "/being-together/make-peace",
+  locale: "ar",
+});
 
 # اجعل السلام
 

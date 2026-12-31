@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Have Faith",
-  description: "Who can describe faith with words? Can any language describe it? Faith cannot be trapped in a bottle Faith cannot be seen with the naked eye Only by...",
-  alternates: getPoemAlternates("/salvation/have-faith", "en"),
-};
+  description: "Who can describe faith with words? / Can any language describe it? / Faith cannot be trapped in a bottle / Faith cannot be seen with the naked eye",
+  poemPath: "/salvation/have-faith",
+  locale: "en",
+});
 
 # Have Faith
 

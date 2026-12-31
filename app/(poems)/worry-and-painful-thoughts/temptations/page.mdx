@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Temptations",
-  description: "Satan is the driver of sin He seeks after its welfare And he nurtures its development Among us are many temptations Within us are only more temptations",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/temptations", "en"),
-};
+  description: "Satan is the driver of sin / He seeks after its welfare / And he nurtures its development / Among us are many temptations",
+  poemPath: "/worry-and-painful-thoughts/temptations",
+  locale: "en",
+});
 
 # Temptations
 

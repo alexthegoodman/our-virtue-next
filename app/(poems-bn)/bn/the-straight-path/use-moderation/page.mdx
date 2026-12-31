@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Use Moderation",
-  description: "অতিরিক্ততা অজ্ঞদের জন্য ফাঁদ বিপরীত ফলদায়ক এবং অযৌক্তিক তবুও অদৃষ্টহীন চোখের জন্য এত আকর্ষণীয় কিছুই অতিরিক্ত বা কম করা ভালো নয় সচেতন এবং মধ্যমপন্থী...",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "bn"),
-};
+  description: "অতিরিক্ততা অজ্ঞদের জন্য ফাঁদ / বিপরীত ফলদায়ক এবং অযৌক্তিক / তবুও অদৃষ্টহীন চোখের জন্য এত আকর্ষণীয় / কিছুই অতিরিক্ত বা কম করা ভালো নয়",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "bn",
+});
 
 # Use Moderation
 

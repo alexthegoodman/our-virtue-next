@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ادعُ بيت الله",
-  description: "مالك البيت يتحمل اللوم وأحماله لكن يجب أن يكون صاحب البيت موثوقًا القادة يشعرون بالاشمئزاز من الإهمال يعتنون بشعبهم بعمق ويضمنون حمايتهم دعهم يملأون...",
-  alternates: getPoemAlternates("/authority/claim-gods-house", "ar"),
-};
+  description: "مالك البيت / يتحمل اللوم وأحماله / لكن يجب أن يكون صاحب البيت موثوقًا / القادة يشعرون بالاشمئزاز من الإهمال / يعتنون بشعبهم بعمق / ويضمنون حمايتهم",
+  poemPath: "/authority/claim-gods-house",
+  locale: "ar",
+});
 
 # ادعُ بيت الله
 

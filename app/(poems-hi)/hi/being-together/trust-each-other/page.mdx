@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "एक-दूसरे पर विश्वास करें",
-  description: "विश्वास अपने बीज चारों ओर फैलाता है आप हर कोने में वृद्धि पाएंगे विश्वास बार-बार बढ़ेगा हर वर्ष पिछले पर आधारित धोखा और छिपाव कई को फंसाते हैं वृद्धि...",
-  alternates: getPoemAlternates("/being-together/trust-each-other", "hi"),
-};
+  description: "विश्वास अपने बीज चारों ओर फैलाता है / आप हर कोने में वृद्धि पाएंगे / विश्वास बार-बार बढ़ेगा / हर वर्ष पिछले पर आधारित / धोखा और छिपाव कई को फंसाते हैं",
+  poemPath: "/being-together/trust-each-other",
+  locale: "hi",
+});
 
 # एक-दूसरे पर विश्वास करें
 

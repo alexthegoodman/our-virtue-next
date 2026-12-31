@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Aimez-vous les uns les autres",
-  description: "Jésus a prononcé la Parole de Dieu Et il a donné des commandements de Dieu Pourtant, seuls quelques commandements ont été donnés Aimer votre Dieu est...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "fr"),
-};
+  description: "Jésus a prononcé la Parole de Dieu / Et il a donné des commandements de Dieu / Pourtant, seuls quelques commandements ont été donnés",
+  poemPath: "/salvation/love-one-another",
+  locale: "fr",
+});
 
 # Aimez-vous les uns les autres
 

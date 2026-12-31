@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Hadiah Saling Memberi",
-  description: "Tuhan, Bapa Kita telah mengutus Injil Ia telah memanggil mereka yang dalam konflik kepada perdamaian Dan bukanlah penuntutan terhadap lawanmu Yang Ia...",
-  alternates: getPoemAlternates("/being-together/reward-each-other", "id"),
-};
+  description: "Tuhan, Bapa Kita telah mengutus Injil / Ia telah memanggil mereka yang dalam konflik kepada perdamaian / Dan bukanlah penuntutan terhadap lawanmu",
+  poemPath: "/being-together/reward-each-other",
+  locale: "id",
+});
 
 # Hadiah Saling Memberi
 

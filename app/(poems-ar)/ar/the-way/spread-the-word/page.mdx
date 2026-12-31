@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "انشر الكلمة",
-  description: "لا تترك الضائعين خلفك فإن الظلام ينتظر ليغمرهم أبوك يحب الطيور الصغيرة حتى إنه يمنح الحياة للنمل والنحل تأمل كم يحب أولئك الضائعين حقًا، إنه سيعطي كل...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "ar"),
-};
+  description: "لا تترك الضائعين خلفك / فإن الظلام ينتظر ليغمرهم / أبوك يحب الطيور الصغيرة / حتى إنه يمنح الحياة للنمل والنحل / تأمل كم يحب أولئك الضائعين",
+  poemPath: "/the-way/spread-the-word",
+  locale: "ar",
+});
 
 # انشر الكلمة
 

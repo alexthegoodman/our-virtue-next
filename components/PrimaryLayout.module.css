@@ -320,7 +320,7 @@ article.fullContent {
   flex-direction: column;
 }
 
-.alert h1 {
+.alert h2 {
   font-size: 1.8rem;
   font-weight: 500;
   font-style: italic;

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "أمل في حياة جديدة",
-  description: "الحياة مليئة بالمعاناة ولا يُعفى أحد الأرض بالكاد تعيل شعبها فالرجل لا يحتاج إلى الحبوب، بل إلى حب الله ومع ذلك، يبقى الأمل لمن هم في اليأس فحب الله...",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "ar"),
-};
+  description: "الحياة مليئة بالمعاناة ولا يُعفى أحد / الأرض بالكاد تعيل شعبها / فالرجل لا يحتاج إلى الحبوب، بل إلى حب الله / ومع ذلك، يبقى الأمل لمن هم في اليأس",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "ar",
+});
 
 # أمل في حياة جديدة
 

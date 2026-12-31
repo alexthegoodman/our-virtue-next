@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Never Violate Another",
-  description: "মানুষেরা ঘনিষ্ঠ তাদের অধিকাংশই যৌনভাবে আকৃষ্ট দুঃখ ও বেদনা, ট্রমা ও ক্ষতি এগুলো (প্রায়শই) যৌন পাপের ফল (জীবন পরিবর্তনকারী ঘটনা) ভালোবাসা ও ঘনিষ্ঠতা,...",
-  alternates: getPoemAlternates("/authority/never-violate-another", "bn"),
-};
+  description: "মানুষেরা ঘনিষ্ঠ / তাদের অধিকাংশই যৌনভাবে আকৃষ্ট / দুঃখ ও বেদনা, ট্রমা ও ক্ষতি / এগুলো (প্রায়শই) যৌন পাপের ফল (জীবন পরিবর্তনকারী ঘটনা)",
+  poemPath: "/authority/never-violate-another",
+  locale: "bn",
+});
 
 # Never Violate Another
 

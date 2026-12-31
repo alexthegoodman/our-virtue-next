@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "معافی رکھو",
-  description: "ہمارا خالق وہ سب دیکھتا ہے جو ہم نہیں دیکھتے وہ ہر روز ہمیں معاف کرتا ہے اور رحم کرتا ہے پھر بھی وہ بے رحم لوگوں کو معاف نہیں کرتا پس عیسیٰ نے ہمیں...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "ur"),
-};
+  description: "ہمارا خالق وہ سب دیکھتا ہے جو ہم نہیں دیکھتے / وہ ہر روز ہمیں معاف کرتا ہے اور رحم کرتا ہے / پھر بھی وہ بے رحم لوگوں کو معاف نہیں کرتا",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "ur",
+});
 
 # معافی رکھو
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "कानून लाने वाला",
-  description: "अधिकारियों ने कानून और नियम बनाए वे लोगों को उन्हें बनाए रखने के लिए निर्देशित करते हैं उनके विषय उनके शासन को स्वीकार करते हैं क्योंकि उनके पास कोई...",
-  alternates: getPoemAlternates("/authority/the-law-bringer", "hi"),
-};
+  description: "अधिकारियों ने कानून और नियम बनाए / वे लोगों को उन्हें बनाए रखने के लिए निर्देशित करते हैं / उनके विषय उनके शासन को स्वीकार करते हैं",
+  poemPath: "/authority/the-law-bringer",
+  locale: "hi",
+});
 
 # कानून लाने वाला
 

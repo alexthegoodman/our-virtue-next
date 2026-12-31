@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Hormati Keluargamu",
-  description: "Bapa kita menjaga Anak-anak-Nya Mereka yang mengasihi-Nya, Dia angkat Dia mengawasi, sempurna dalam pengetahuan Jadilah lahir dari pengendalian diri,...",
-  alternates: getPoemAlternates("/the-straight-path/respect-your-family", "id"),
-};
+  description: "Bapa kita menjaga Anak-anak-Nya / Mereka yang mengasihi-Nya, Dia angkat / Dia mengawasi, sempurna dalam pengetahuan",
+  poemPath: "/the-straight-path/respect-your-family",
+  locale: "id",
+});
 
 # Hormati Keluargamu
 

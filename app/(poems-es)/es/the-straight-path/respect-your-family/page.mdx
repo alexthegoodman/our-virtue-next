@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Respeta a tu Familia",
-  description: "Nuestro Padre cuida de Sus Hijos A aquellos que lo aman, Él levanta Él observa, completo en conocimiento Así que nace del autocontrol, esté lleno de amor",
-  alternates: getPoemAlternates("/the-straight-path/respect-your-family", "es"),
-};
+  description: "Nuestro Padre cuida de Sus Hijos / A aquellos que lo aman, Él levanta / Él observa, completo en conocimiento",
+  poemPath: "/the-straight-path/respect-your-family",
+  locale: "es",
+});
 
 # Respeta a tu Familia
 

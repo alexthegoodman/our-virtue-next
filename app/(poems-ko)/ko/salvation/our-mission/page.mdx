@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "우리의 사명",
-  description: "> 모든 사람의 가난을 덜어주고, > 전 세계에 우리의 하나님을 영화롭게 하소서",
-  alternates: getPoemAlternates("/salvation/our-mission", "ko"),
-};
+  description: "모든 사람의 가난을 덜어주고, / 전 세계에 우리의 하나님을 영화롭게 하소서 — Our Virtue",
+  poemPath: "/salvation/our-mission",
+  locale: "ko",
+});
 
 # 우리의 사명
 

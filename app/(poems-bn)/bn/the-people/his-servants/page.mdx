@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "তাঁর দাসগণ",
-  description: "নবীরা আমাদের উপর আশীর্বাদিত জ্ঞান দিয়েছেন তারা ঈশ্বরের উদ্দেশ্যে তাদের জীবন উৎসর্গ করেছেন তারা শুধুমাত্র আমাদের প্রভুর, একমাত্র সত্য ঈশ্বরের কাছে দায়বদ্ধ",
-  alternates: getPoemAlternates("/the-people/his-servants", "bn"),
-};
+  description: "নবীরা আমাদের উপর আশীর্বাদিত জ্ঞান দিয়েছেন / তারা ঈশ্বরের উদ্দেশ্যে তাদের জীবন উৎসর্গ করেছেন",
+  poemPath: "/the-people/his-servants",
+  locale: "bn",
+});
 
 # তাঁর দাসগণ
 

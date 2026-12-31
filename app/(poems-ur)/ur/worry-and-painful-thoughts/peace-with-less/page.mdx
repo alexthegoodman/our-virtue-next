@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "کم میں سکون",
-  description: "غربت زندگی کا عذاب ہے جسم کمزور ہو سکتا ہے اور بیماری سے مغلوب ہو سکتا ہے ذہن برائی سے بھرا ہوا خوف سے متاثر پریشانی سے بھرا ہوا بے شک، غربت ہر حصہ کو...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "ur"),
-};
+  description: "غربت زندگی کا عذاب ہے / جسم کمزور ہو سکتا ہے / اور بیماری سے مغلوب ہو سکتا ہے / ذہن برائی سے بھرا ہوا / خوف سے متاثر / پریشانی سے بھرا ہوا",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "ur",
+});
 
 # کم میں سکون
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "不要爱毒药",
-  description: "尊敬一个优秀的人是多么容易 但镜子里满是反对 你是否因自己的生活而自怜？ 然而你的创造者更爱你的灵魂而非身体 身体发现自己在衰败 力量渐渐消逝，时间流逝 一种不同于果实的食物，一种有毒的浆果 你耐心地吃着，缓缓地，它也在吞噬 自我既卑微又高贵 沉迷于诱人的滋味 不断回去饮用和购买 现在获得，后来失去",
-  alternates: getPoemAlternates("/substances-and-health/dont-love-poison", "zh"),
-};
+  description: "尊敬一个优秀的人是多么容易 / 但镜子里满是反对 / 你是否因自己的生活而自怜？ / 然而你的创造者更爱你的灵魂而非身体 / 身体发现自己在衰败 / 力量渐渐消逝，时间流逝 / 一种不同于果实的食物，一种有毒的浆果 / 你耐心地吃着，缓缓地，它也在吞噬 / 自我既卑微又高贵 / 沉迷于诱人的滋味",
+  poemPath: "/substances-and-health/dont-love-poison",
+  locale: "zh",
+});
 
 # 不要爱毒药
 

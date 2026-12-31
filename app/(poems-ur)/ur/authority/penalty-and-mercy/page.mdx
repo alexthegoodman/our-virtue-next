@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Penalty and Mercy",
-  description: "سزا کو کس طرح خوشگوار بنایا جا سکتا ہے؟ کیا خدا کا بندہ انہیں پسند کر سکتا ہے؟ یقیناً، وہ انہیں نایاب اور ناخوشگوار سمجھے گا خدا کے بچے رحم کو تمام...",
-  alternates: getPoemAlternates("/authority/penalty-and-mercy", "ur"),
-};
+  description: "سزا کو کس طرح خوشگوار بنایا جا سکتا ہے؟ / کیا خدا کا بندہ انہیں پسند کر سکتا ہے؟ / یقیناً، وہ انہیں نایاب اور ناخوشگوار سمجھے گا",
+  poemPath: "/authority/penalty-and-mercy",
+  locale: "ur",
+});
 
 # Penalty and Mercy
 

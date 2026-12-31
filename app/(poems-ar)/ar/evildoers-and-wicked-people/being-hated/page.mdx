@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "الكراهية",
-  description: "حمل أعباء الله صعب حتى بدون الذين يسعون لإيذائك خدمة الله عن قرب تجلب الكراهية ستجد نفسك مع أعداء سيسخرون منك ويقللون من شأنك سيجعلونك غير شرعي وينصبون...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/being-hated", "ar"),
-};
+  description: "حمل أعباء الله صعب / حتى بدون الذين يسعون لإيذائك / خدمة الله عن قرب تجلب الكراهية / ستجد نفسك مع أعداء / سيسخرون منك ويقللون من شأنك",
+  poemPath: "/evildoers-and-wicked-people/being-hated",
+  locale: "ar",
+});
 
 # الكراهية
 

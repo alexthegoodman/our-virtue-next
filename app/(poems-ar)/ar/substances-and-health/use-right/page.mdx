@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "استخدم الحق",
-  description: "أبانا لا يرضى عن السكر لا يحب الانفجارات أو العدوان ولا يحب النوم طوال الوقت يجب على المرء أن يمشي ويتحدث بحذر متجنبًا المخدرات الثقيلة والإفراط في...",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "ar"),
-};
+  description: "أبانا لا يرضى عن السكر / لا يحب الانفجارات أو العدوان / ولا يحب النوم طوال الوقت / يجب على المرء أن يمشي ويتحدث بحذر",
+  poemPath: "/substances-and-health/use-right",
+  locale: "ar",
+});
 
 # استخدم الحق
 

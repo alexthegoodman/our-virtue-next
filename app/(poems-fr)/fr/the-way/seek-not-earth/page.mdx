@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ne Cherchez Pas la Terre",
-  description: "Les gens cherchent la vie sur la Terre La Terre sans vie sous leurs pieds Le parfum n'est que pour un court instant Mais ton amour ne devrait jamais se...",
-  alternates: getPoemAlternates("/the-way/seek-not-earth", "fr"),
-};
+  description: "Les gens cherchent la vie sur la Terre / La Terre sans vie sous leurs pieds / Le parfum n'est que pour un court instant",
+  poemPath: "/the-way/seek-not-earth",
+  locale: "fr",
+});
 
 # Ne Cherchez Pas la Terre
 

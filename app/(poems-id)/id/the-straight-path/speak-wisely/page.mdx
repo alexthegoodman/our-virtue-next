@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Bicara dengan Bijak",
-  description: "Hati-hatilah dengan ucapanmu Kata-kata dapat membawa orang ke tujuan damai Dan mereka memiliki kekuatan untuk menghancurkan dekade kerja Ingatlah apa...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "id"),
-};
+  description: "Hati-hatilah dengan ucapanmu / Kata-kata dapat membawa orang ke tujuan damai / Dan mereka memiliki kekuatan untuk menghancurkan dekade kerja",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "id",
+});
 
 # Bicara dengan Bijak
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Agis avec Honneur",
-  description: "Notre Dieu se réjouit de ceux qui cherchent la sagesse Il soutient ceux qui désirent être honorables Car notre Dieu est du côté des justes Donne un...",
-  alternates: getPoemAlternates("/the-straight-path/act-honorably", "fr"),
-};
+  description: "Notre Dieu se réjouit de ceux qui cherchent la sagesse / Il soutient ceux qui désirent être honorables / Car notre Dieu est du côté des justes",
+  poemPath: "/the-straight-path/act-honorably",
+  locale: "fr",
+});
 
 # Agis avec Honneur
 

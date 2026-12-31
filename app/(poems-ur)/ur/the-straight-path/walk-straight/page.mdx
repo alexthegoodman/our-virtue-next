@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "سیدھے چلیں",
-  description: "منافق دوسروں سے صحیح رویے کی توقع رکھتے ہیں لیکن وہ خود اس پر عمل نہیں کرتے وہ دوسروں کو برے اعمال پر لعنت بھیجتے ہیں لیکن جب انہیں بھی لعنت ملتی ہے تو...",
-  alternates: getPoemAlternates("/the-straight-path/walk-straight", "ur"),
-};
+  description: "منافق دوسروں سے صحیح رویے کی توقع رکھتے ہیں / لیکن وہ خود اس پر عمل نہیں کرتے / وہ دوسروں کو برے اعمال پر لعنت بھیجتے ہیں",
+  poemPath: "/the-straight-path/walk-straight",
+  locale: "ur",
+});
 
 # سیدھے چلیں
 

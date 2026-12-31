@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "دعوة إليه",
-  description: "> صلاة الفضيلة: > عندما أقاتل، ساعدني على ألا أقاتل > عندما أكون غير صبور، ساعدني على أن أكون صبورًا > عندما أكون متكبرًا، ساعدني على أن أكون متواضعًا",
-  alternates: getPoemAlternates("/salvation/call-to-him", "ar"),
-};
+  description: "صلاة الفضيلة: / عندما أقاتل، ساعدني على ألا أقاتل / عندما أكون غير صبور، ساعدني على أن أكون صبورًا / عندما أكون متكبرًا، ساعدني على أن أكون متواضعًا",
+  poemPath: "/salvation/call-to-him",
+  locale: "ar",
+});
 
 # دعوة إليه
 

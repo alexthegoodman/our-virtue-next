@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "यीशु का अनुसरण करें",
-  description: "वास्तव में, हमारे भगवान का एक पुत्र था जो पृथ्वी पर जीवित था वह निस्वार्थ और प्रेम और शांति से भरा हुआ था फिर भी उसने गरीबी और कठिनाई का जीवन जीया हाँ,...",
-  alternates: getPoemAlternates("/salvation/follow-jesus", "hi"),
-};
+  description: "वास्तव में, हमारे भगवान का एक पुत्र था जो पृथ्वी पर जीवित था / वह निस्वार्थ और प्रेम और शांति से भरा हुआ था / फिर भी उसने गरीबी और कठिनाई का जीवन जीया",
+  poemPath: "/salvation/follow-jesus",
+  locale: "hi",
+});
 
 # यीशु का अनुसरण करें
 

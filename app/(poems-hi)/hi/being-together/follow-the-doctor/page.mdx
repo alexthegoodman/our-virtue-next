@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "डॉक्टर का अनुसरण करें",
-  description: "लोगों के बाल और शरीर गंदे हैं उनमें रोग और बीमारियाँ हैं यहाँ तक कि कुछ उनके दिलों में छिपे हुए हैं जो पहले हुई घटनाओं द्वारा उन पर डाले गए हैं अन्य...",
-  alternates: getPoemAlternates("/being-together/follow-the-doctor", "hi"),
-};
+  description: "लोगों के बाल और शरीर गंदे हैं / उनमें रोग और बीमारियाँ हैं / यहाँ तक कि कुछ उनके दिलों में छिपे हुए हैं / जो पहले हुई घटनाओं द्वारा उन पर डाले गए हैं",
+  poemPath: "/being-together/follow-the-doctor",
+  locale: "hi",
+});
 
 # डॉक्टर का अनुसरण करें
 

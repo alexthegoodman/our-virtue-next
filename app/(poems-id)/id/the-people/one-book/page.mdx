@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Satu Buku",
-  description: "Di antara buku-buku terbesar sepanjang masa Engkau akan menemukan Mazmur Daud Berdampingan dengannya adalah Amsal Salomo Memanggil semua yang mencari...",
-  alternates: getPoemAlternates("/the-people/one-book", "id"),
-};
+  description: "Di antara buku-buku terbesar sepanjang masa / Engkau akan menemukan Mazmur Daud / Berdampingan dengannya adalah Amsal Salomo",
+  poemPath: "/the-people/one-book",
+  locale: "id",
+});
 
 # Satu Buku
 

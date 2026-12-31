@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Soyez Humble",
-  description: "Souviens-toi quand notre Sauveur s'est humilié Et a montré son amour et son cœur de pardon En lavant les pieds de ses disciples à la main Qui peut se...",
-  alternates: getPoemAlternates("/the-straight-path/be-humble", "fr"),
-};
+  description: "Souviens-toi quand notre Sauveur s'est humilié / Et a montré son amour et son cœur de pardon / En lavant les pieds de ses disciples à la main",
+  poemPath: "/the-straight-path/be-humble",
+  locale: "fr",
+});
 
 # Soyez Humble
 

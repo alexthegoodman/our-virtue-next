@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Miliki Pengampunan",
-  description: "Pencipta kita melihat apa yang tidak kita sadari Ia mengampuni dan menunjukkan belas kasihan setiap hari Namun Ia tidak mengampuni orang-orang yang...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "id"),
-};
+  description: "Pencipta kita melihat apa yang tidak kita sadari / Ia mengampuni dan menunjukkan belas kasihan setiap hari",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "id",
+});
 
 # Miliki Pengampunan
 

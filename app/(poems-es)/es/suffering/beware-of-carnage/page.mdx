@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Cuidado con la Carnicería",
-  description: "Oh, Padre, ayuda al varado Ayuda a los que han sido tomados por la calamidad Los huracanes destruyen hogares El incendio forestal deja cenizas atrás De...",
-  alternates: getPoemAlternates("/suffering/beware-of-carnage", "es"),
-};
+  description: "Oh, Padre, ayuda al varado / Ayuda a los que han sido tomados por la calamidad / Los huracanes destruyen hogares / El incendio forestal deja cenizas atrás",
+  poemPath: "/suffering/beware-of-carnage",
+  locale: "es",
+});
 
 # Cuidado con la Carnicería
 

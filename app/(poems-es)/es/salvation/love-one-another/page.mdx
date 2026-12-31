@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Amaos unos a otros",
-  description: "Jesús habló la Palabra de Dios Y dio mandamientos de Dios Sin embargo, solo se dieron unos pocos mandamientos Amar a tu Dios es el mayor mandamiento...",
-  alternates: getPoemAlternates("/salvation/love-one-another", "es"),
-};
+  description: "Jesús habló la Palabra de Dios / Y dio mandamientos de Dios / Sin embargo, solo se dieron unos pocos mandamientos / Amar a tu Dios es el mayor mandamiento",
+  poemPath: "/salvation/love-one-another",
+  locale: "es",
+});
 
 # Amaos unos a otros
 

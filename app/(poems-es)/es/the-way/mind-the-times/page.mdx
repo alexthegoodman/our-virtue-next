@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Cuida los Tiempos",
-  description: "Los rituales acercan a un pueblo Como hábitos construyen solidaridad Exaltados falsamente como medio de salvación Cargan pesos y también los alivian...",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "es"),
-};
+  description: "Los rituales acercan a un pueblo / Como hábitos construyen solidaridad / Exaltados falsamente como medio de salvación / Cargan pesos y también los alivian",
+  poemPath: "/the-way/mind-the-times",
+  locale: "es",
+});
 
 # Cuida los Tiempos
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "आग से भागो",
-  description: "आग तुम्हारे भीतर के आत्मा को उबाल देगी इसके देखभाल करने वाले तुम्हें दोष देंगे यह कितना दुखद घर है क्या तुम इसके बावजूद सीख पाओगे? क्या तुम अपने...",
-  alternates: getPoemAlternates("/suffering/escape-the-fire", "hi"),
-};
+  description: "आग तुम्हारे भीतर के आत्मा को उबाल देगी / इसके देखभाल करने वाले तुम्हें दोष देंगे / यह कितना दुखद घर है / क्या तुम इसके बावजूद सीख पाओगे?",
+  poemPath: "/suffering/escape-the-fire",
+  locale: "hi",
+});
 
 # आग से भागो
 

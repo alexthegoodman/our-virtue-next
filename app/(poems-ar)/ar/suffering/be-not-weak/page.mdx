@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "لا تكن ضعيفًا",
-  description: "أبونا هو مدافع الفقراء يساعد العاجزين بدونه، ستستمر الطغاة في الغضب ولن يكون للمسموعين صوت عندما يكون الزلزال عظيمًا والدمار أكثر تتحطم الأقوياء إلى قطع",
-  alternates: getPoemAlternates("/suffering/be-not-weak", "ar"),
-};
+  description: "أبونا هو مدافع الفقراء / يساعد العاجزين / بدونه، ستستمر الطغاة في الغضب / ولن يكون للمسموعين صوت / عندما يكون الزلزال عظيمًا / والدمار أكثر",
+  poemPath: "/suffering/be-not-weak",
+  locale: "ar",
+});
 
 # لا تكن ضعيفًا
 

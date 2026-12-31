@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Endurer l'Affliction",
-  description: "Les Enfants de Dieu agissent comme les Anges Plus grands de cœur et d'esprit, pleins d'amour Les attaques et les pièges ne les distraient pas Ils sont...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "fr"),
-};
+  description: "Les Enfants de Dieu agissent comme les Anges / Plus grands de cœur et d'esprit, pleins d'amour / Les attaques et les pièges ne les distraient pas",
+  poemPath: "/suffering/endure-affliction",
+  locale: "fr",
+});
 
 # Endurer l'Affliction
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Use Right",
-  description: "ہمارا باپ شراب نوشی سے خوش نہیں ہوتا وہ غصے یا بے قابو ہونے کو پسند نہیں کرتا نہ ہی وہ ہمیشہ سونے کی محبت کرتا ہے انسان کو احتیاط سے چلنا اور بولنا چاہیے",
-  alternates: getPoemAlternates("/substances-and-health/use-right", "ur"),
-};
+  description: "ہمارا باپ شراب نوشی سے خوش نہیں ہوتا / وہ غصے یا بے قابو ہونے کو پسند نہیں کرتا / نہ ہی وہ ہمیشہ سونے کی محبت کرتا ہے",
+  poemPath: "/substances-and-health/use-right",
+  locale: "ur",
+});
 
 # Use Right
 

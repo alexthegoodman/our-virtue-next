@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "تكاليف مباركة",
-  description: "إذا كنت تهتم حقًا بالفقراء، لعملت من أجلهم إذا كنت تهتم حقًا بالفقراء، لتحملت صعوباتهم إذا كنت تهتم حقًا بالفقراء، لكونت أصدقاء معهم أبونا يبارك من...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "ar"),
-};
+  description: "إذا كنت تهتم حقًا بالفقراء، لعملت من أجلهم / إذا كنت تهتم حقًا بالفقراء، لتحملت صعوباتهم / إذا كنت تهتم حقًا بالفقراء، لكونت أصدقاء معهم",
+  poemPath: "/the-way/blessed-costs",
+  locale: "ar",
+});
 
 # تكاليف مباركة
 

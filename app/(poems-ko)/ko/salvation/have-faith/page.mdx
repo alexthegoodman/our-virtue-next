@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "믿음을 가져라",
-  description: "누가 믿음을 말로 표현할 수 있을까? 어떤 언어가 그것을 설명할 수 있을까? 믿음은 병에 갇힐 수 없다 믿음은 육안으로 볼 수 없다 오직 그것이 닿고 남기는 것에 의해 당신은 그 존재를 발견할 수 있을지도 모른다 믿음이 한 사람에게 있을 때 누가 그들을 막을 수 있을까?",
-  alternates: getPoemAlternates("/salvation/have-faith", "ko"),
-};
+  description: "누가 믿음을 말로 표현할 수 있을까? / 어떤 언어가 그것을 설명할 수 있을까? / 믿음은 병에 갇힐 수 없다 / 믿음은 육안으로 볼 수 없다 / 오직 그것이 닿고 남기는 것에 의해 / 당신은 그 존재를 발견할 수 있을지도 모른다 / 믿음이 한 사람에게 있을 때",
+  poemPath: "/salvation/have-faith",
+  locale: "ko",
+});
 
 # 믿음을 가져라
 

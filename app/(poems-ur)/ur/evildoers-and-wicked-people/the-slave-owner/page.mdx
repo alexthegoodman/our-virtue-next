@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "The Slave Owner",
-  description: "شیطانی جھوٹے ہیں ان کا باپ گناہ کا موجد ہے عذاب دینے والے شیطان کے ساتھ دونوں ہاتھ ملاتے ہیں لوگوں کے مالک اس کے ساتھ بستر بانٹتے ہیں جو کوئی لوگوں کی...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/the-slave-owner", "ur"),
-};
+  description: "شیطانی جھوٹے ہیں / ان کا باپ گناہ کا موجد ہے / عذاب دینے والے شیطان کے ساتھ دونوں ہاتھ ملاتے ہیں / لوگوں کے مالک اس کے ساتھ بستر بانٹتے ہیں",
+  poemPath: "/evildoers-and-wicked-people/the-slave-owner",
+  locale: "ur",
+});
 
 # The Slave Owner
 

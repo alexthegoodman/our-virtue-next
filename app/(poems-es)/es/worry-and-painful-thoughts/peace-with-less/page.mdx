@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Paz con Menos",
-  description: "La pobreza es la maldición de la vida El cuerpo puede ser débil Y puede ser vencido por la enfermedad La mente consumida por el mal Atormentada por el...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/peace-with-less", "es"),
-};
+  description: "La pobreza es la maldición de la vida / El cuerpo puede ser débil / Y puede ser vencido por la enfermedad / La mente consumida por el mal",
+  poemPath: "/worry-and-painful-thoughts/peace-with-less",
+  locale: "es",
+});
 
 # Paz con Menos
 

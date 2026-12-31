@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "His Servants",
-  description: "Prophets have blessed knowledge upon us They have given their lives for God’s cause They are beholden only to Our Lord, the One True God They taught us...",
-  alternates: getPoemAlternates("/the-people/his-servants", "en"),
-};
+  description: "Prophets have blessed knowledge upon us / They have given their lives for God’s cause / They are beholden only to Our Lord, the One True God",
+  poemPath: "/the-people/his-servants",
+  locale: "en",
+});
 
 # His Servants
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Melarikan Diri dari Api",
-  description: "Api akan mendidihkan jiwamu yang terdalam Para penjaganya akan menyalahkanmu Betapa menyedihkannya rumah ini Mungkinkah kau belajar meski demikian?...",
-  alternates: getPoemAlternates("/suffering/escape-the-fire", "id"),
-};
+  description: "Api akan mendidihkan jiwamu yang terdalam / Para penjaganya akan menyalahkanmu / Betapa menyedihkannya rumah ini / Mungkinkah kau belajar meski demikian?",
+  poemPath: "/suffering/escape-the-fire",
+  locale: "id",
+});
 
 # Melarikan Diri dari Api
 

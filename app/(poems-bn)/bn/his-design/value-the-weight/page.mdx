@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Value the Weight",
-  description: "জীবন ভাসমান বিভ্রান্তিতে পূর্ণ পৃথিবী নিজেই প্রতিশ্রুতি দেয় যা সে রাখতে পারে না পৃষ্ঠতল যা আছে তার খুব কমই প্রকাশ করে যখন ক্ষুদ্র বিষয়গুলো অনেক কিছু...",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "bn"),
-};
+  description: "জীবন ভাসমান বিভ্রান্তিতে পূর্ণ / পৃথিবী নিজেই প্রতিশ্রুতি দেয় যা সে রাখতে পারে না / পৃষ্ঠতল যা আছে তার খুব কমই প্রকাশ করে",
+  poemPath: "/his-design/value-the-weight",
+  locale: "bn",
+});
 
 # Value the Weight
 

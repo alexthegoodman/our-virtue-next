@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "لا تبكِ بعد الآن",
-  description: "الظلام يأتي دائمًا في الوقت المناسب نحن جميعًا نحزن في الوقت، فالأرض ليست وطنًا ماضينا يطاردنا حتى اليوم المحن تدوم بعيدًا عن أملها هل الأرض مجرد صخور...",
-  alternates: getPoemAlternates("/suffering/cry-no-more", "ar"),
-};
+  description: "الظلام يأتي دائمًا في الوقت المناسب / نحن جميعًا نحزن في الوقت، فالأرض ليست وطنًا / ماضينا يطاردنا حتى اليوم / المحن تدوم بعيدًا عن أملها",
+  poemPath: "/suffering/cry-no-more",
+  locale: "ar",
+});
 
 # لا تبكِ بعد الآن
 

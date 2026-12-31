@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "سمجھ بوجھ رکھیں",
-  description: "آپ کے بھائی اور بہنیں آپ کی طرح کمزور ہیں وہ کبھی کبھار بھٹک جاتے ہیں سمجھ بوجھ دوسروں سے منہ نہیں موڑتا وہ دوسروں کو محسوس کرنے کا طریقہ نہیں بتاتے...",
-  alternates: getPoemAlternates("/being-together/be-understanding", "ur"),
-};
+  description: "آپ کے بھائی اور بہنیں آپ کی طرح کمزور ہیں / وہ کبھی کبھار بھٹک جاتے ہیں / سمجھ بوجھ دوسروں سے منہ نہیں موڑتا / وہ دوسروں کو محسوس کرنے کا طریقہ نہیں بتاتے",
+  poemPath: "/being-together/be-understanding",
+  locale: "ur",
+});
 
 # سمجھ بوجھ رکھیں
 

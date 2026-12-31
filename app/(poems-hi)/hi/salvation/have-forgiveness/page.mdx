@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "क्षमा करें",
-  description: "हमारा सृष्टिकर्ता वह देखता है जो हम नहीं देख पाते वह हर दिन हमें क्षमा करता है और दया दिखाता है फिर भी वह क्षमा नहीं करता उन लोगों को जो क्षमा नहीं करते",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "hi"),
-};
+  description: "हमारा सृष्टिकर्ता वह देखता है जो हम नहीं देख पाते / वह हर दिन हमें क्षमा करता है और दया दिखाता है / फिर भी वह क्षमा नहीं करता उन लोगों को जो क्षमा नहीं करते",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "hi",
+});
 
 # क्षमा करें
 

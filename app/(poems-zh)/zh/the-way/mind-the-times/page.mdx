@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "注意时光",
-  description: "仪式使人们更加团结 作为习惯，它们建立了团结 被虚假地抬高为救赎的手段 它们承载负担，也能减轻负担 当为上帝定期做某事时 只有用心去做才有意义 真诚对待上帝的人使他欢喜 但勉强服从的人应当祈祷 悔改者在祈祷前洗净 但水并不能拯救 谦卑者遮住他们的头 但衣物并不能拯救 你的创造者并不需要这些仪式...",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "zh"),
-};
+  description: "仪式使人们更加团结 / 作为习惯，它们建立了团结 / 被虚假地抬高为救赎的手段 / 它们承载负担，也能减轻负担 / 当为上帝定期做某事时 / 只有用心去做才有意义 / 真诚对待上帝的人使他欢喜 / 但勉强服从的人应当祈祷 / 悔改者在祈祷前洗净 / 但水并不能拯救 / 谦卑者遮住他们的头 / 但衣物并不能拯救",
+  poemPath: "/the-way/mind-the-times",
+  locale: "zh",
+});
 
 # 注意时光
 

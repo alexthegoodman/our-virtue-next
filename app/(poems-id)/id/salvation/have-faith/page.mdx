@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Miliki Iman",
-  description: "Siapa yang bisa menggambarkan iman dengan kata-kata? Bisakah bahasa manapun menggambarkannya? Iman tidak bisa terjebak dalam botol Iman tidak bisa...",
-  alternates: getPoemAlternates("/salvation/have-faith", "id"),
-};
+  description: "Siapa yang bisa menggambarkan iman dengan kata-kata? / Bisakah bahasa manapun menggambarkannya? / Iman tidak bisa terjebak dalam botol",
+  poemPath: "/salvation/have-faith",
+  locale: "id",
+});
 
 # Miliki Iman
 

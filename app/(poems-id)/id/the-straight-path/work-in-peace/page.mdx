@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Bekerja dalam Damai",
-  description: "Hidup penuh dengan kerja Karena melalui kontribusimu Engkau akan mendapatkan imbalan yang layak Dengan demikian memberi makan dirimu dan anak-anakmu...",
-  alternates: getPoemAlternates("/the-straight-path/work-in-peace", "id"),
-};
+  description: "Hidup penuh dengan kerja / Karena melalui kontribusimu / Engkau akan mendapatkan imbalan yang layak / Dengan demikian memberi makan dirimu dan anak-anakmu",
+  poemPath: "/the-straight-path/work-in-peace",
+  locale: "id",
+});
 
 # Bekerja dalam Damai
 

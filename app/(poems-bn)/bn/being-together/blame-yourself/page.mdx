@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Blame Yourself",
-  description: "নিষ্কামরা নিজেদের জীবন খোঁজেন না তারা নিজেদের অ্যাকাউন্ট পূর্ণ করার জন্য কাজ করেন না জ্ঞানীরা তাদের পথে ভুল দেখতে পান কিন্তু মূর্খরা বিশ্বাস করে তারা...",
-  alternates: getPoemAlternates("/being-together/blame-yourself", "bn"),
-};
+  description: "নিষ্কামরা নিজেদের জীবন খোঁজেন না / তারা নিজেদের অ্যাকাউন্ট পূর্ণ করার জন্য কাজ করেন না / জ্ঞানীরা তাদের পথে ভুল দেখতে পান",
+  poemPath: "/being-together/blame-yourself",
+  locale: "bn",
+});
 
 # Blame Yourself
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Jadilah Pengertian",
-  description: "Saudara-saudaramu lemah seperti dirimu Mereka tersesat dari waktu ke waktu Yang pengertian tidak menghindari orang lain Mereka tidak akan memberitahu...",
-  alternates: getPoemAlternates("/being-together/be-understanding", "id"),
-};
+  description: "Saudara-saudaramu lemah seperti dirimu / Mereka tersesat dari waktu ke waktu / Yang pengertian tidak menghindari orang lain",
+  poemPath: "/being-together/be-understanding",
+  locale: "id",
+});
 
 # Jadilah Pengertian
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "সাহস রাখুন",
-  description: "তার নির্দেশনামূলক শব্দ দ্বারা, আমাদের স্রষ্টা পৃথিবীকে গঠন করেছেন এবং তার সর্বোচ্চ আদেশ দ্বারা তিনি যা চান তা নির্ধারণ করেন কেন পথে হারানোর ভয়? জানতে...",
-  alternates: getPoemAlternates("/his-design/have-courage", "bn"),
-};
+  description: "তার নির্দেশনামূলক শব্দ দ্বারা, / আমাদের স্রষ্টা পৃথিবীকে গঠন করেছেন / এবং তার সর্বোচ্চ আদেশ দ্বারা / তিনি যা চান তা নির্ধারণ করেন / কেন পথে হারানোর ভয়?",
+  poemPath: "/his-design/have-courage",
+  locale: "bn",
+});
 
 # সাহস রাখুন
 

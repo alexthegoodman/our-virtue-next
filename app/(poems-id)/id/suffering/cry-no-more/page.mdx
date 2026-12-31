@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Tangisan Tak Lagi",
-  description: "Kegelapan selalu datang tepat waktu Kita semua berduka seiring waktu, karena Bumi bukanlah rumah Masa lalu kita menghantui kita bahkan hari ini...",
-  alternates: getPoemAlternates("/suffering/cry-no-more", "id"),
-};
+  description: "Kegelapan selalu datang tepat waktu / Kita semua berduka seiring waktu, karena Bumi bukanlah rumah / Masa lalu kita menghantui kita bahkan hari ini",
+  poemPath: "/suffering/cry-no-more",
+  locale: "id",
+});
 
 # Tangisan Tak Lagi
 

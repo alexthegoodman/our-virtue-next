@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sé Comprensivo",
-  description: "Tus hermanos y hermanas son débiles como tú Se desvían de vez en cuando Los comprensivos no rechazan a los demás No dirían a otros cómo sentir Los...",
-  alternates: getPoemAlternates("/being-together/be-understanding", "es"),
-};
+  description: "Tus hermanos y hermanas son débiles como tú / Se desvían de vez en cuando / Los comprensivos no rechazan a los demás / No dirían a otros cómo sentir",
+  poemPath: "/being-together/be-understanding",
+  locale: "es",
+});
 
 # Sé Comprensivo
 

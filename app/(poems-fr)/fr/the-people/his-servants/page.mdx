@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ses Serviteurs",
-  description: "Les prophètes ont béni la connaissance sur nous Ils ont donné leur vie pour la cause de Dieu Ils ne sont redevables qu'à Notre Seigneur, le Vrai Dieu...",
-  alternates: getPoemAlternates("/the-people/his-servants", "fr"),
-};
+  description: "Les prophètes ont béni la connaissance sur nous / Ils ont donné leur vie pour la cause de Dieu / Ils ne sont redevables qu'à Notre Seigneur, le Vrai Dieu",
+  poemPath: "/the-people/his-servants",
+  locale: "fr",
+});
 
 # Ses Serviteurs
 

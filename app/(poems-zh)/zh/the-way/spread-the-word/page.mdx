@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "传播福音",
-  description: "永远不要抛下迷失的人 因为黑暗在等待吞噬他们 你的父亲爱小鸟 甚至给予蚂蚁和蜜蜂生命 想想他对那些迷失者的爱有多深 他确实愿意放弃所有的财物 来填满他们的心灵以信仰 我们的父亲祝福那些拯救他人的人 那个寻找而不停止的人 心中拥有上帝的爱 我们的心因那些迷失和孤独的人而痛苦 他们的灵魂比完美更有价值...",
-  alternates: getPoemAlternates("/the-way/spread-the-word", "zh"),
-};
+  description: "永远不要抛下迷失的人 / 因为黑暗在等待吞噬他们 / 你的父亲爱小鸟 / 甚至给予蚂蚁和蜜蜂生命 / 想想他对那些迷失者的爱有多深 / 他确实愿意放弃所有的财物 / 来填满他们的心灵以信仰 / 我们的父亲祝福那些拯救他人的人 / 那个寻找而不停止的人 / 心中拥有上帝的爱 / 我们的心因那些迷失和孤独的人而痛苦",
+  poemPath: "/the-way/spread-the-word",
+  locale: "zh",
+});
 
 # 传播福音
 

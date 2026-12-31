@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اغفر",
-  description: "خالقنا يرى ما لا نراه يغفر لنا ويظهر لنا الرحمة كل يوم ومع ذلك، لا يغفر للناس غير الغافرين لذا علمنا يسوع أن نغفر بقوة انتبه لنفسك جيدًا فقد كانت...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "ar"),
-};
+  description: "خالقنا يرى ما لا نراه / يغفر لنا ويظهر لنا الرحمة كل يوم / ومع ذلك، لا يغفر للناس غير الغافرين / لذا علمنا يسوع أن نغفر بقوة / انتبه لنفسك جيدًا",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "ar",
+});
 
 # اغفر
 

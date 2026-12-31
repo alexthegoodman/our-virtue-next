@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Haz el Bien",
-  description: "Imagina lo que la gente ha hecho para tener éxito Piensa en las distancias que recorren para alcanzar la riqueza Las personas se han esforzado por...",
-  alternates: getPoemAlternates("/the-way/do-good", "es"),
-};
+  description: "Imagina lo que la gente ha hecho para tener éxito / Piensa en las distancias que recorren para alcanzar la riqueza",
+  poemPath: "/the-way/do-good",
+  locale: "es",
+});
 
 # Haz el Bien
 

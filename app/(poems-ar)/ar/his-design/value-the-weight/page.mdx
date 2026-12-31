@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "قيمة الوزن",
-  description: "الحياة مليئة بالمشتتات العابرة الأرض نفسها تعد بوعود لا تستطيع الوفاء بها السطح يكشف القليل مما هو داخل بينما تطلب الأشياء التافهة الكثير تذكر ما يغذي...",
-  alternates: getPoemAlternates("/his-design/value-the-weight", "ar"),
-};
+  description: "الحياة مليئة بالمشتتات العابرة / الأرض نفسها تعد بوعود لا تستطيع الوفاء بها / السطح يكشف القليل مما هو داخل / بينما تطلب الأشياء التافهة الكثير",
+  poemPath: "/his-design/value-the-weight",
+  locale: "ar",
+});
 
 # قيمة الوزن
 

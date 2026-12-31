@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Craignez-Le",
-  description: "Pourtant, restez sur vos gardes Assurez-vous d'être conscient de vous-même Car Notre Dieu observe toujours Et Il est toujours le vainqueur Soyez prêts,...",
-  alternates: getPoemAlternates("/the-way/fear-him", "fr"),
-};
+  description: "Pourtant, restez sur vos gardes / Assurez-vous d'être conscient de vous-même / Car Notre Dieu observe toujours / Et Il est toujours le vainqueur",
+  poemPath: "/the-way/fear-him",
+  locale: "fr",
+});
 
 # Craignez-Le
 

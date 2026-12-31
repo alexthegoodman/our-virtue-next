@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "새로운 삶에 대한 희망",
-  description: "삶은 고통으로 가득 차 있고 누구도 예외가 없다 지구는 겨우 사람들을 지탱하고 있다 인간은 곡식이 아닌, 하나님의 사랑이 필요하다 그러나 절망 속에서도 희망은 남아 있다 하나님의 사랑은 끝없는 에너지를 불어넣는다 무수한 생명을 지탱할 수 있는 힘을 지닌 그러니 천상의...",
-  alternates: getPoemAlternates("/the-way/hope-for-a-new-life", "ko"),
-};
+  description: "삶은 고통으로 가득 차 있고 누구도 예외가 없다 / 지구는 겨우 사람들을 지탱하고 있다 / 인간은 곡식이 아닌, 하나님의 사랑이 필요하다 / 그러나 절망 속에서도 희망은 남아 있다 / 하나님의 사랑은 끝없는 에너지를 불어넣는다 / 무수한 생명을 지탱할 수 있는 힘을 지닌",
+  poemPath: "/the-way/hope-for-a-new-life",
+  locale: "ko",
+});
 
 # 새로운 삶에 대한 희망
 

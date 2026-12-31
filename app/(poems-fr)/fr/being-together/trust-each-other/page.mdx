@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Faites-vous Confiance",
-  description: "La confiance répand sa semence tout autour Vous aurez de la croissance à chaque coin La confiance se multipliera encore et encore Chaque année...",
-  alternates: getPoemAlternates("/being-together/trust-each-other", "fr"),
-};
+  description: "La confiance répand sa semence tout autour / Vous aurez de la croissance à chaque coin / La confiance se multipliera encore et encore",
+  poemPath: "/being-together/trust-each-other",
+  locale: "fr",
+});
 
 # Faites-vous Confiance
 

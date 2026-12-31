@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Miliki Keberanian",
-  description: "Dengan kata-kata-Nya yang membimbing, Pencipta kita membentuk Bumi Dan dengan Perintah-Nya yang Agung Ia menentukan apa yang Ia inginkan Mengapa takut...",
-  alternates: getPoemAlternates("/his-design/have-courage", "id"),
-};
+  description: "Dengan kata-kata-Nya yang membimbing, / Pencipta kita membentuk Bumi / Dan dengan Perintah-Nya yang Agung / Ia menentukan apa yang Ia inginkan",
+  poemPath: "/his-design/have-courage",
+  locale: "id",
+});
 
 # Miliki Keberanian
 

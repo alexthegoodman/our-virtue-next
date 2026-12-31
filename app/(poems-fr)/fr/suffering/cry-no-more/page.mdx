@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pleure Plus",
-  description: "L'obscurité vient toujours à temps Nous pleurons tous en temps, car la Terre n'est pas un foyer Notre passé nous hante même aujourd'hui Les épreuves...",
-  alternates: getPoemAlternates("/suffering/cry-no-more", "fr"),
-};
+  description: "L'obscurité vient toujours à temps / Nous pleurons tous en temps, car la Terre n'est pas un foyer / Notre passé nous hante même aujourd'hui",
+  poemPath: "/suffering/cry-no-more",
+  locale: "fr",
+});
 
 # Pleure Plus
 

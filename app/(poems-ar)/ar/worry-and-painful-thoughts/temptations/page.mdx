@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "الإغراءات",
-  description: "الشيطان هو سائق الخطيئة يبحث عن رفاهيتها ويرعى تطورها بيننا العديد من الإغراءات داخلنا المزيد من الإغراءات فكن واعيًا وصلِّ إلى الله اسأله أن ينجّيك من...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/temptations", "ar"),
-};
+  description: "الشيطان هو سائق الخطيئة / يبحث عن رفاهيتها / ويرعى تطورها / بيننا العديد من الإغراءات / داخلنا المزيد من الإغراءات / فكن واعيًا وصلِّ إلى الله",
+  poemPath: "/worry-and-painful-thoughts/temptations",
+  locale: "ar",
+});
 
 # الإغراءات
 

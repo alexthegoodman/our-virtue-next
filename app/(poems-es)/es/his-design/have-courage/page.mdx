@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ten Valor",
-  description: "Por Sus palabras guiadoras, Nuestro Creador formó la Tierra Y por Sus Mandatos Supremos Él determina lo que desea ¿Por qué temer perder en el camino?...",
-  alternates: getPoemAlternates("/his-design/have-courage", "es"),
-};
+  description: "Por Sus palabras guiadoras, / Nuestro Creador formó la Tierra / Y por Sus Mandatos Supremos / Él determina lo que desea / ¿Por qué temer perder en el camino?",
+  poemPath: "/his-design/have-courage",
+  locale: "es",
+});
 
 # Ten Valor
 

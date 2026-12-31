@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Reward Each Other",
-  description: "God, Our Father has sent the Gospel He has called those in conflict to peace And it is not the prosecution of your opposers That He desires you place...",
-  alternates: getPoemAlternates("/being-together/reward-each-other", "en"),
-};
+  description: "God, Our Father has sent the Gospel / He has called those in conflict to peace / And it is not the prosecution of your opposers",
+  poemPath: "/being-together/reward-each-other",
+  locale: "en",
+});
 
 # Reward Each Other
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ক্ষমা করুন",
-  description: "আমাদের স্রষ্টা যা আমরা জানি না তা দেখে তিনি প্রতিদিন আমাদের ক্ষমা করেন এবং দয়া দেখান তবে তিনি অক্ষম মানুষদের ক্ষমা করেন না তাহলে যীশু আমাদের শক্তি...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "bn"),
-};
+  description: "আমাদের স্রষ্টা যা আমরা জানি না তা দেখে / তিনি প্রতিদিন আমাদের ক্ষমা করেন এবং দয়া দেখান / তবে তিনি অক্ষম মানুষদের ক্ষমা করেন না",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "bn",
+});
 
 # ক্ষমা করুন
 

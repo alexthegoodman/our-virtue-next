@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Like a King",
-  description: "In God’s Kingdom, the Kings are not rulers They place themselves beneath their people In God’s Kingdom, the Kings are like servants They seek after the...",
-  alternates: getPoemAlternates("/authority/like-a-king", "en"),
-};
+  description: "In God’s Kingdom, the Kings are not rulers / They place themselves beneath their people / In God’s Kingdom, the Kings are like servants",
+  poemPath: "/authority/like-a-king",
+  locale: "en",
+});
 
 # Like a King
 

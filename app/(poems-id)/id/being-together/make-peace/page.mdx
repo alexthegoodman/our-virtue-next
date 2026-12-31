@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Buat Damai",
-  description: "> Jangan berperang di dalam diri sendiri atau melawan diri sendiri > Jangan berperang dengan tetangga Anda > Jangan berperang dengan lawan Anda >...",
-  alternates: getPoemAlternates("/being-together/make-peace", "id"),
-};
+  description: "Jangan berperang di dalam diri sendiri atau melawan diri sendiri / Jangan berperang dengan tetangga Anda / Jangan berperang dengan lawan Anda",
+  poemPath: "/being-together/make-peace",
+  locale: "id",
+});
 
 # Buat Damai
 

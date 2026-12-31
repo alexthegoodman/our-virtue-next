@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "अंधेरे भावनाएँ",
-  description: "क्रोध ने अनगिनत लोगों को फंसाया है वास्तव में, क्रोधित लोग अक्सर अपने को सही मानते हैं फिर भी, किसी को अपने क्रोध से दूर रहना चाहिए क्योंकि यह कभी किसी...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/dark-feelings", "hi"),
-};
+  description: "क्रोध ने अनगिनत लोगों को फंसाया है / वास्तव में, क्रोधित लोग अक्सर अपने को सही मानते हैं / फिर भी, किसी को अपने क्रोध से दूर रहना चाहिए",
+  poemPath: "/worry-and-painful-thoughts/dark-feelings",
+  locale: "hi",
+});
 
 # अंधेरे भावनाएँ
 

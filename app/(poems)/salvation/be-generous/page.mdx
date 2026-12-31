@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Be Generous",
-  description: "What is life at all, If you have nothing to remember? Why should a child have no where to turn, Crying out, “Father, help! God, save me!” Words cannot...",
-  alternates: getPoemAlternates("/salvation/be-generous", "en"),
-};
+  description: "What is life at all, / If you have nothing to remember? / Why should a child have no where to turn, / Crying out, “Father, help! God, save me!”",
+  poemPath: "/salvation/be-generous",
+  locale: "en",
+});
 
 # Be Generous
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "相信彼此",
-  description: "信任在四处播撒种子 你将在每一个角落收获成长 信任将一次又一次地倍增 每一年都在前一年之上构建 欺骗和隐瞒困住了许多人 窒息了成长，播下了不信 一个信任的人在他人身上感受不到恶意 他怀疑没有阴险的意图 他相信他人说的是实话 而他自己也说出真相 一个信任的人对他人有着合理的期待...",
-  alternates: getPoemAlternates("/being-together/trust-each-other", "zh"),
-};
+  description: "信任在四处播撒种子 / 你将在每一个角落收获成长 / 信任将一次又一次地倍增 / 每一年都在前一年之上构建 / 欺骗和隐瞒困住了许多人 / 窒息了成长，播下了不信 / 一个信任的人在他人身上感受不到恶意 / 他怀疑没有阴险的意图 / 他相信他人说的是实话 / 而他自己也说出真相 / 一个信任的人对他人有着合理的期待",
+  poemPath: "/being-together/trust-each-other",
+  locale: "zh",
+});
 
 # 相信彼此
 

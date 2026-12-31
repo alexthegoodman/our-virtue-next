@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ہمت رکھو",
-  description: "اس کی رہنمائی والے الفاظ سے، ہمارے خالق نے زمین کو شکل دی اور اپنی اعلیٰ احکامات کے ذریعے وہ طے کرتا ہے جو وہ چاہتا ہے راستے میں کھونے کا خوف کیوں؟...",
-  alternates: getPoemAlternates("/his-design/have-courage", "ur"),
-};
+  description: "اس کی رہنمائی والے الفاظ سے، / ہمارے خالق نے زمین کو شکل دی / اور اپنی اعلیٰ احکامات کے ذریعے / وہ طے کرتا ہے جو وہ چاہتا ہے / راستے میں کھونے کا خوف کیوں؟",
+  poemPath: "/his-design/have-courage",
+  locale: "ur",
+});
 
 # ہمت رکھو
 

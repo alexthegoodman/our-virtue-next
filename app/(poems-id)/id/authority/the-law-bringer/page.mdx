@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Pembawa Hukum",
-  description: "Otoritas menetapkan hukum dan aturan Mereka mengarahkan orang untuk menegakkannya Subjek mereka menyetujui pemerintahan mereka Karena mereka tidak...",
-  alternates: getPoemAlternates("/authority/the-law-bringer", "id"),
-};
+  description: "Otoritas menetapkan hukum dan aturan / Mereka mengarahkan orang untuk menegakkannya / Subjek mereka menyetujui pemerintahan mereka",
+  poemPath: "/authority/the-law-bringer",
+  locale: "id",
+});
 
 # Pembawa Hukum
 

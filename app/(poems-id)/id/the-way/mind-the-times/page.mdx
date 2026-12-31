@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Perhatikan Waktu",
-  description: "Ritual mendekatkan orang-orang Sebagai kebiasaan mereka membangun solidaritas Ditinggikan secara salah sebagai sarana keselamatan Mereka membawa beban...",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "id"),
-};
+  description: "Ritual mendekatkan orang-orang / Sebagai kebiasaan mereka membangun solidaritas / Ditinggikan secara salah sebagai sarana keselamatan",
+  poemPath: "/the-way/mind-the-times",
+  locale: "id",
+});
 
 # Perhatikan Waktu
 

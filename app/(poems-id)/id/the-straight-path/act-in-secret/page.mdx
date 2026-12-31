@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Bertindak dalam Diam",
-  description: "Kami tidak memamerkan keyakinan kami Kami tidak mengenakan iman kami Sungguh, kami tidak melakukan perbuatan baik untuk dilihat Meski kami membiarkan...",
-  alternates: getPoemAlternates("/the-straight-path/act-in-secret", "id"),
-};
+  description: "Kami tidak memamerkan keyakinan kami / Kami tidak mengenakan iman kami / Sungguh, kami tidak melakukan perbuatan baik untuk dilihat",
+  poemPath: "/the-straight-path/act-in-secret",
+  locale: "id",
+});
 
 # Bertindak dalam Diam
 

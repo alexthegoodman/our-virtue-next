@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "一本书",
-  description: "在所有伟大的书籍中 你会发现大卫的诗篇 紧挨着的是所罗门的箴言 召唤所有寻求神与智慧的人 然而，只有福音是永恒的 其他的来自天使或凡人 人们可以从许多先知那里学习 但只有耶稣传递真正的神之道 将耶稣的比喻紧紧靠近你 牢牢扎根，摒弃文字游戏 因为他教导中的光芒比所有星星更亮 而他的爱超越了宇宙的广度",
-  alternates: getPoemAlternates("/the-people/one-book", "zh"),
-};
+  description: "在所有伟大的书籍中 / 你会发现大卫的诗篇 / 紧挨着的是所罗门的箴言 / 召唤所有寻求神与智慧的人 / 然而，只有福音是永恒的 / 其他的来自天使或凡人 / 人们可以从许多先知那里学习 / 但只有耶稣传递真正的神之道 / 将耶稣的比喻紧紧靠近你 / 牢牢扎根，摒弃文字游戏 / 因为他教导中的光芒比所有星星更亮",
+  poemPath: "/the-people/one-book",
+  locale: "zh",
+});
 
 # 一本书
 

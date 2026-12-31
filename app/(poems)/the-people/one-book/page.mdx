@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "One Book",
-  description: "Among the greatest books of all time You will find the Psalms of David Perched next to it are the Proverbs of Solomon Calling all who seek God and wisdom",
-  alternates: getPoemAlternates("/the-people/one-book", "en"),
-};
+  description: "Among the greatest books of all time / You will find the Psalms of David / Perched next to it are the Proverbs of Solomon",
+  poemPath: "/the-people/one-book",
+  locale: "en",
+});
 
 # One Book
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "تحمل الشدائد",
-  description: "أبناء الله مثل الملائكة أكبر في القلب والعقل، مليئون بالحب الهجمات والفخاخ لا تشتت انتباههم هم طيبون، يتمنون البركات في المقابل الجمل الطويلة لا تهلك...",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "ar"),
-};
+  description: "أبناء الله مثل الملائكة / أكبر في القلب والعقل، مليئون بالحب / الهجمات والفخاخ لا تشتت انتباههم / هم طيبون، يتمنون البركات في المقابل",
+  poemPath: "/suffering/endure-affliction",
+  locale: "ar",
+});
 
 # تحمل الشدائد
 

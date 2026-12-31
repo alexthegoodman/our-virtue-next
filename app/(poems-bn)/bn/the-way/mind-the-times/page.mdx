@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "সময়ের প্রতি মনোযোগ দিন",
-  description: "আচার-অনুষ্ঠান মানুষকে একত্রিত করে যেমন অভ্যাস তারা সংহতি গড়ে তোলে মুক্তির একটি উপায় হিসেবে মিথ্যা গর্বিত তারা বোঝা বহন করে এবং তা মুক্ত করে যখন কিছু...",
-  alternates: getPoemAlternates("/the-way/mind-the-times", "bn"),
-};
+  description: "আচার-অনুষ্ঠান মানুষকে একত্রিত করে / যেমন অভ্যাস তারা সংহতি গড়ে তোলে / মুক্তির একটি উপায় হিসেবে মিথ্যা গর্বিত / তারা বোঝা বহন করে এবং তা মুক্ত করে",
+  poemPath: "/the-way/mind-the-times",
+  locale: "bn",
+});
 
 # সময়ের প্রতি মনোযোগ দিন
 

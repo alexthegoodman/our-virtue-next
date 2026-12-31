@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Satu Gereja",
-  description: "Sebagai orang percaya kita berkumpul bersama Bersama kita memuji dan menyembah Tuhan kita dalam kasih Kita berbagi pengajaran dan saling membantu...",
-  alternates: getPoemAlternates("/the-people/one-church", "id"),
-};
+  description: "Sebagai orang percaya kita berkumpul bersama / Bersama kita memuji dan menyembah Tuhan kita dalam kasih",
+  poemPath: "/the-people/one-church",
+  locale: "id",
+});
 
 # Satu Gereja
 

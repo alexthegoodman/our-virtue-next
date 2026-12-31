@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Récompensez-vous Mutuellement",
-  description: "Dieu, Notre Père a envoyé l'Évangile Il a appelé ceux en conflit à la paix Et ce n'est pas la poursuite de vos opposants Sur quoi Il désire que vous...",
-  alternates: getPoemAlternates("/being-together/reward-each-other", "fr"),
-};
+  description: "Dieu, Notre Père a envoyé l'Évangile / Il a appelé ceux en conflit à la paix / Et ce n'est pas la poursuite de vos opposants",
+  poemPath: "/being-together/reward-each-other",
+  locale: "fr",
+});
 
 # Récompensez-vous Mutuellement
 

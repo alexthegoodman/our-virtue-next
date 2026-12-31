@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Evil People",
-  description: "بدعنوان لوگ سمجھنا مشکل ہیں وہ غیر متوقع طور پر عمل کرتے ہیں وہ خوفناک ظلم کرتے ہیں ان میں سے بہت سے شیطانوں سے بھرے ہوئے ہیں بالکل پاگل، اپنی ہی عذاب میں",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "ur"),
-};
+  description: "بدعنوان لوگ سمجھنا مشکل ہیں / وہ غیر متوقع طور پر عمل کرتے ہیں / وہ خوفناک ظلم کرتے ہیں / ان میں سے بہت سے شیطانوں سے بھرے ہوئے ہیں",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "ur",
+});
 
 # Evil People
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "प्रलोभन",
-  description: "सैतान पाप का चालक है वह इसके कल्याण की खोज करता है और इसकी वृद्धि को पोषित करता है हम में कई प्रलोभन हैं हमारे भीतर केवल और प्रलोभन हैं इसलिए सतर्क रहो...",
-  alternates: getPoemAlternates("/worry-and-painful-thoughts/temptations", "hi"),
-};
+  description: "सैतान पाप का चालक है / वह इसके कल्याण की खोज करता है / और इसकी वृद्धि को पोषित करता है / हम में कई प्रलोभन हैं / हमारे भीतर केवल और प्रलोभन हैं",
+  poemPath: "/worry-and-painful-thoughts/temptations",
+  locale: "hi",
+});
 
 # प्रलोभन
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "ایک چرچ",
-  description: "ہم مومن اکٹھے ہوتے ہیں ہم مل کر اپنے خدا کی محبت میں حمد و ثنا کرتے ہیں ہم تعلیم کا اشتراک کرتے ہیں اور ایک دوسرے کی مدد کرتے ہیں کہ کلام میں بڑھیں اور...",
-  alternates: getPoemAlternates("/the-people/one-church", "ur"),
-};
+  description: "ہم مومن اکٹھے ہوتے ہیں / ہم مل کر اپنے خدا کی محبت میں حمد و ثنا کرتے ہیں / ہم تعلیم کا اشتراک کرتے ہیں اور ایک دوسرے کی مدد کرتے ہیں کہ کلام میں بڑھیں",
+  poemPath: "/the-people/one-church",
+  locale: "ur",
+});
 
 # ایک چرچ
 

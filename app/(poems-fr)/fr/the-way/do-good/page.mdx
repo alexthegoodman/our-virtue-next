@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Faites le Bien",
-  description: "Imaginez ce que les gens ont fait pour réussir Pensez aux longueurs qu'ils traversent pour atteindre la richesse Les gens se sont épuisés pour des...",
-  alternates: getPoemAlternates("/the-way/do-good", "fr"),
-};
+  description: "Imaginez ce que les gens ont fait pour réussir / Pensez aux longueurs qu'ils traversent pour atteindre la richesse",
+  poemPath: "/the-way/do-good",
+  locale: "fr",
+});
 
 # Faites le Bien
 

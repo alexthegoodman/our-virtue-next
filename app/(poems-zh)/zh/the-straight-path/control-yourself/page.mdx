@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "控制自己",
-  description: "上帝允许我们在地球上经历困难 愤怒的问题妨碍无辜的人 性欲将人拉入黑暗 贫穷每天都在考验人们 然而我们的父亲是仁慈的 他看见一个在痛苦中的人 那个克服一切的人 行善并展现爱 他奖励那些额外的努力 所以祈求他培养自制力 请求他获得自律 尽管生活的压力 要保持温和与冷静 在任何权威之下都不...",
-  alternates: getPoemAlternates("/the-straight-path/control-yourself", "zh"),
-};
+  description: "上帝允许我们在地球上经历困难 / 愤怒的问题妨碍无辜的人 / 性欲将人拉入黑暗 / 贫穷每天都在考验人们 / 然而我们的父亲是仁慈的 / 他看见一个在痛苦中的人 / 那个克服一切的人 / 行善并展现爱 / 他奖励那些额外的努力 / 所以祈求他培养自制力 / 请求他获得自律 / 尽管生活的压力 / 要保持温和与冷静",
+  poemPath: "/the-straight-path/control-yourself",
+  locale: "zh",
+});
 
 # 控制自己
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { poemList } from "@/content/poems";
 
 export const SITE_URL = (
@@ -25,6 +26,19 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 export const RTL_LOCALES: ReadonlySet<string> = new Set(["ar", "ur"]);
 
+const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
+  en: "en_US",
+  ar: "ar_AR",
+  bn: "bn_BD",
+  es: "es_ES",
+  fr: "fr_FR",
+  hi: "hi_IN",
+  id: "id_ID",
+  ko: "ko_KR",
+  ur: "ur_PK",
+  zh: "zh_CN",
+};
+
 export function getLocalizedPath(poemPath: string, locale: string): string {
   const normalized = poemPath.startsWith("/") ? poemPath : `/${poemPath}`;
   return locale === "en" ? normalized : `/${locale}${normalized}`;
@@ -48,6 +62,47 @@ export function getPoemAlternates(poemPath: string, currentLocale: string) {
   return {
     canonical: getAbsoluteUrl(getLocalizedPath(poemPath, currentLocale)),
     languages: getPoemLanguageMap(poemPath),
+  };
+}
+
+export function getPoemMetadata({
+  title,
+  description,
+  poemPath,
+  locale,
+}: {
+  title: string;
+  description: string;
+  poemPath: string;
+  locale: SupportedLocale;
+}): Metadata {
+  const alternates = getPoemAlternates(poemPath, locale);
+  const socialTitle = `${title} | ${SITE_NAME}`;
+
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title: socialTitle,
+      description,
+      url: alternates.canonical,
+      locale: OG_LOCALE_MAP[locale] ?? "en_US",
+      images: [
+        {
+          url: "/logo.png",
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+      images: ["/logo.png"],
+    },
   };
 }
 

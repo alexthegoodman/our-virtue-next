@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Don't Love Poison",
-  description: "Comme il est facile d'honorer une personne excellente Mais le miroir est plein de désapprobation Pourrais-tu te mépriser pour ta vie ? Pourtant, ton...",
-  alternates: getPoemAlternates("/substances-and-health/dont-love-poison", "fr"),
-};
+  description: "Comme il est facile d'honorer une personne excellente / Mais le miroir est plein de désapprobation / Pourrais-tu te mépriser pour ta vie ?",
+  poemPath: "/substances-and-health/dont-love-poison",
+  locale: "fr",
+});
 
 # Don't Love Poison
 

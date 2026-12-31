@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "اعتدال کا استعمال کریں",
-  description: "انتہائیں بے وقوفوں کے لیے جال ہیں خود نقصان دہ اور بے معنی پھر بھی بے مدد نظر کے لیے بہت دلکش یہ بہتر ہے کہ کچھ بھی زیادہ یا کم نہ ہو دھیان دیں اور...",
-  alternates: getPoemAlternates("/the-straight-path/use-moderation", "ur"),
-};
+  description: "انتہائیں بے وقوفوں کے لیے جال ہیں / خود نقصان دہ اور بے معنی / پھر بھی بے مدد نظر کے لیے بہت دلکش / یہ بہتر ہے کہ کچھ بھی زیادہ یا کم نہ ہو",
+  poemPath: "/the-straight-path/use-moderation",
+  locale: "ur",
+});
 
 # اعتدال کا استعمال کریں
 

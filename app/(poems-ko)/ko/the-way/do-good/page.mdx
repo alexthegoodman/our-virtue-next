@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "선을 행하라",
-  description: "사람들이 성공하기 위해 한 일을 상상해 보라 부를 얻기 위해 그들이 걸어온 길을 생각해 보라 사람들은 세상의 보물을 위해 애쓰고 있다 이 보물들이 죽음이 올 때 사라진다는 것을 알면서도 하지만 영원한 보석은 결코 사라지지 않는다 선한 일을 행하는 것은 가장 가난한...",
-  alternates: getPoemAlternates("/the-way/do-good", "ko"),
-};
+  description: "사람들이 성공하기 위해 한 일을 상상해 보라 / 부를 얻기 위해 그들이 걸어온 길을 생각해 보라 / 사람들은 세상의 보물을 위해 애쓰고 있다 / 이 보물들이 죽음이 올 때 사라진다는 것을 알면서도 / 하지만 영원한 보석은 결코 사라지지 않는다",
+  poemPath: "/the-way/do-good",
+  locale: "ko",
+});
 
 # 선을 행하라
 

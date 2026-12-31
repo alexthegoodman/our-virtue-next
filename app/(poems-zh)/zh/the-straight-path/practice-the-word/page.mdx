@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "实践真理",
-  description: "真理是信徒的归属 他的子民将真理付诸实践 他们不因遵循他的教导而感到压力 因为他们不骄傲，而是宽恕并被他宽恕 我们的父亲教导智慧与善良 并随着时间的推移滋养人们走向它们 真理是为那些迷失的人准备的 因为通过一次祷告或片刻的沉默 人们可以重新踏上上帝的正义之路 没有人会离他太远，无法再次跟随他 -...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "zh"),
-};
+  description: "真理是信徒的归属 / 他的子民将真理付诸实践 / 他们不因遵循他的教导而感到压力 / 因为他们不骄傲，而是宽恕并被他宽恕 / 我们的父亲教导智慧与善良 / 并随着时间的推移滋养人们走向它们 / 真理是为那些迷失的人准备的 / 因为通过一次祷告或片刻的沉默 / 人们可以重新踏上上帝的正义之路",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "zh",
+});
 
 # 实践真理
 

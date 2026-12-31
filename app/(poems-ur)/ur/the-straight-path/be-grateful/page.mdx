@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "شکر گزار رہو",
-  description: "ایک وقت تھا جب ایک خاص عورت یسوع کے پاس آئی اس نے اس کے لیے ایک خوبصورت کام کیا اپنے سر پر خوشبو ڈال کر قدر دانی اور شکرگزاری یہ دل سے آتی ہیں بے حسی...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "ur"),
-};
+  description: "ایک وقت تھا جب / ایک خاص عورت یسوع کے پاس آئی / اس نے اس کے لیے ایک خوبصورت کام کیا / اپنے سر پر خوشبو ڈال کر / قدر دانی اور شکرگزاری / یہ دل سے آتی ہیں",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "ur",
+});
 
 # شکر گزار رہو
 

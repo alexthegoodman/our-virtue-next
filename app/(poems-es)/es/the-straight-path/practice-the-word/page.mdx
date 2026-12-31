@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Practica La Palabra",
-  description: "La Palabra es para los creyentes Su Pueblo pone Su Palabra en práctica No se preocupan por adherirse a Su enseñanza Porque no son orgullosos, sino que...",
-  alternates: getPoemAlternates("/the-straight-path/practice-the-word", "es"),
-};
+  description: "La Palabra es para los creyentes / Su Pueblo pone Su Palabra en práctica / No se preocupan por adherirse a Su enseñanza",
+  poemPath: "/the-straight-path/practice-the-word",
+  locale: "es",
+});
 
 # Practica La Palabra
 

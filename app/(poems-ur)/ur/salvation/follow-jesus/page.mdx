@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "یسوع کی پیروی کریں",
-  description: "بے شک، ہمارے خدا کا ایک بیٹا تھا جو زمین پر رہا وہ بے لوث اور محبت اور امن سے بھرپور تھا پھر بھی اس نے غربت اور مشکلات کی زندگی گزاری ہاں، ہمارے باپ نے...",
-  alternates: getPoemAlternates("/salvation/follow-jesus", "ur"),
-};
+  description: "بے شک، ہمارے خدا کا ایک بیٹا تھا جو زمین پر رہا / وہ بے لوث اور محبت اور امن سے بھرپور تھا / پھر بھی اس نے غربت اور مشکلات کی زندگی گزاری",
+  poemPath: "/salvation/follow-jesus",
+  locale: "ur",
+});
 
 # یسوع کی پیروی کریں
 

@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Have Forgiveness",
-  description: "Our Creator sees what we are unaware of He forgives and shows us mercy every day Yet He does not forgive the unforgiving people So Jesus taught us to...",
-  alternates: getPoemAlternates("/salvation/have-forgiveness", "en"),
-};
+  description: "Our Creator sees what we are unaware of / He forgives and shows us mercy every day / Yet He does not forgive the unforgiving people",
+  poemPath: "/salvation/have-forgiveness",
+  locale: "en",
+});
 
 # Have Forgiveness
 

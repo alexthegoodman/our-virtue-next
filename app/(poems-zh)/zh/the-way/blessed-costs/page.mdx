@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "祝福的代价",
-  description: "如果你真的关心穷人，你就会为他们而工作 如果你真的关心穷人，你就会承担他们的艰辛 如果你真的关心穷人，你就会与他们成为朋友 我们的父亲祝福那些祝福他人的人 他装备他们，建立他们，并给予他们力量 我们的父亲抬起他的孩子，分开善与恶 他使一个人失去自己的一部分，以便他能够成长 行善是为了长期的投资...",
-  alternates: getPoemAlternates("/the-way/blessed-costs", "zh"),
-};
+  description: "如果你真的关心穷人，你就会为他们而工作 / 如果你真的关心穷人，你就会承担他们的艰辛 / 如果你真的关心穷人，你就会与他们成为朋友 / 我们的父亲祝福那些祝福他人的人 / 他装备他们，建立他们，并给予他们力量 / 我们的父亲抬起他的孩子，分开善与恶 / 他使一个人失去自己的一部分，以便他能够成长",
+  poemPath: "/the-way/blessed-costs",
+  locale: "zh",
+});
 
 # 祝福的代价
 

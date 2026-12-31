@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Choose Freely",
-  description: "हमारे पिता ने हर व्यक्ति को बनाया हर एक एक अद्वितीय है उन्होंने हमें अपने मन और दिल दिए सही और गलत के बीच चुनाव करने के लिए वास्तव में, वह आपके लिए एक...",
-  alternates: getPoemAlternates("/his-design/choose-freely", "hi"),
-};
+  description: "हमारे पिता ने हर व्यक्ति को बनाया / हर एक एक अद्वितीय है / उन्होंने हमें अपने मन और दिल दिए / सही और गलत के बीच चुनाव करने के लिए",
+  poemPath: "/his-design/choose-freely",
+  locale: "hi",
+});
 
 # Choose Freely
 

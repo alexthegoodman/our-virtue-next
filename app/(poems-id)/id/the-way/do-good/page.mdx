@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Berbuat Baik",
-  description: "Bayangkan apa yang telah dilakukan orang untuk berhasil Pikirkan betapa jauh mereka melangkah untuk meraih kekayaan Orang-orang telah berjuang untuk...",
-  alternates: getPoemAlternates("/the-way/do-good", "id"),
-};
+  description: "Bayangkan apa yang telah dilakukan orang untuk berhasil / Pikirkan betapa jauh mereka melangkah untuk meraih kekayaan",
+  poemPath: "/the-way/do-good",
+  locale: "id",
+});
 
 # Berbuat Baik
 

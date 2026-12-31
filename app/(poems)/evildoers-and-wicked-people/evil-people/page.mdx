@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Evil People",
-  description: "Evil people are hard to understand They act unpredictably They commit horrible atrocities Many of them are filled with demons Completely insane, under...",
-  alternates: getPoemAlternates("/evildoers-and-wicked-people/evil-people", "en"),
-};
+  description: "Evil people are hard to understand / They act unpredictably / They commit horrible atrocities / Many of them are filled with demons",
+  poemPath: "/evildoers-and-wicked-people/evil-people",
+  locale: "en",
+});
 
 # Evil People
 

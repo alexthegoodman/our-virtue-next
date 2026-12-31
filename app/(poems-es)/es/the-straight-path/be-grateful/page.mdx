@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Sé Agradecido",
-  description: "Hubo un tiempo en que Una cierta mujer vino a Jesús Le hizo algo hermoso Al derramar perfume sobre su cabeza La apreciación y la gratitud Vienen del...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "es"),
-};
+  description: "Hubo un tiempo en que / Una cierta mujer vino a Jesús / Le hizo algo hermoso / Al derramar perfume sobre su cabeza / La apreciación y la gratitud",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "es",
+});
 
 # Sé Agradecido
 

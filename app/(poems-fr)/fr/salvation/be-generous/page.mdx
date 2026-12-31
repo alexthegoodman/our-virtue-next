@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Soyez Généreux",
-  description: "Quelle est la vie, après tout, Si vous n'avez rien à vous souvenir ? Pourquoi un enfant n'aurait-il nulle part où se tourner, Criant, \"Père, aide !...",
-  alternates: getPoemAlternates("/salvation/be-generous", "fr"),
-};
+  description: "Quelle est la vie, après tout, / Si vous n'avez rien à vous souvenir ? / Pourquoi un enfant n'aurait-il nulle part où se tourner,",
+  poemPath: "/salvation/be-generous",
+  locale: "fr",
+});
 
 # Soyez Généreux
 

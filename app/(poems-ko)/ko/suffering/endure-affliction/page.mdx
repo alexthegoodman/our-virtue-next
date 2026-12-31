@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "고난을 견디다",
-  description: "하나님의 자녀들은 천사들처럼 마음과 정신이 더 크고, 사랑으로 가득 차 있다 공격과 함정은 그들을 방해하지 않는다 그들은 친절하며, 보답의 축복을 원한다 긴 문장은 그의 신실한 자들을 망치지 않는다 그들은 인내와 힘을 위해 기도할 것이다 비록 그들은 고통에 무감각해질지라도",
-  alternates: getPoemAlternates("/suffering/endure-affliction", "ko"),
-};
+  description: "하나님의 자녀들은 천사들처럼 / 마음과 정신이 더 크고, 사랑으로 가득 차 있다 / 공격과 함정은 그들을 방해하지 않는다 / 그들은 친절하며, 보답의 축복을 원한다 / 긴 문장은 그의 신실한 자들을 망치지 않는다 / 그들은 인내와 힘을 위해 기도할 것이다",
+  poemPath: "/suffering/endure-affliction",
+  locale: "ko",
+});
 
 # 고난을 견디다
 

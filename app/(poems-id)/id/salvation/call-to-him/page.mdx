@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Panggilan kepada-Nya",
-  description: "> Doa Kebajikan: > Ketika aku berjuang, bantu aku untuk tidak berperang > Ketika aku tidak sabar, bantu aku untuk bersabar > Ketika aku sombong, bantu...",
-  alternates: getPoemAlternates("/salvation/call-to-him", "id"),
-};
+  description: "Doa Kebajikan: / Ketika aku berjuang, bantu aku untuk tidak berperang / Ketika aku tidak sabar, bantu aku untuk bersabar",
+  poemPath: "/salvation/call-to-him",
+  locale: "id",
+});
 
 # Panggilan kepada-Nya
 

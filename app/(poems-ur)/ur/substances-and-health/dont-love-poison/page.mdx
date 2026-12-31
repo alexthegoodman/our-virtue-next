@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Don't Love Poison",
-  description: "کتنا آسان ہے ایک بہترین شخص کی عزت کرنا لیکن آئینہ عدم اطمینان سے بھرا ہوا ہے کیا تم اپنی زندگی کے لیے خود سے نفرت کرتے ہو؟ پھر بھی تمہارا خالق تمہاری...",
-  alternates: getPoemAlternates("/substances-and-health/dont-love-poison", "ur"),
-};
+  description: "کتنا آسان ہے ایک بہترین شخص کی عزت کرنا / لیکن آئینہ عدم اطمینان سے بھرا ہوا ہے / کیا تم اپنی زندگی کے لیے خود سے نفرت کرتے ہو؟",
+  poemPath: "/substances-and-health/dont-love-poison",
+  locale: "ur",
+});
 
 # Don't Love Poison
 

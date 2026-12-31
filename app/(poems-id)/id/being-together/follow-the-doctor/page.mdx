@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Ikuti Dokter",
-  description: "Orang-orang memiliki rambut dan tubuh yang kotor Mereka memiliki penyakit dan sakit Bahkan beberapa tersembunyi di dalam hati mereka Diberikan oleh apa...",
-  alternates: getPoemAlternates("/being-together/follow-the-doctor", "id"),
-};
+  description: "Orang-orang memiliki rambut dan tubuh yang kotor / Mereka memiliki penyakit dan sakit / Bahkan beberapa tersembunyi di dalam hati mereka",
+  poemPath: "/being-together/follow-the-doctor",
+  locale: "id",
+});
 
 # Ikuti Dokter
 

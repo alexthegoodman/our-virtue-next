@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "تحدث بحكمة",
-  description: "كن واعيًا لحديثك فالكلمات قد تقود الناس إلى وجهات سلمية ولها القدرة على تدمير عقود من العمل تذكر ما يفعله أذكى المتحدثين إنهم يمسكون بألسنتهم ويفكرون...",
-  alternates: getPoemAlternates("/the-straight-path/speak-wisely", "ar"),
-};
+  description: "كن واعيًا لحديثك / فالكلمات قد تقود الناس إلى وجهات سلمية / ولها القدرة على تدمير عقود من العمل / تذكر ما يفعله أذكى المتحدثين",
+  poemPath: "/the-straight-path/speak-wisely",
+  locale: "ar",
+});
 
 # تحدث بحكمة
 

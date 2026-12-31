@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "Fear Him",
-  description: "Yet remain on your guard Make sure you are self-aware For Our God is always watching And He is always the winner Be ready, the rich people And the evil...",
-  alternates: getPoemAlternates("/the-way/fear-him", "en"),
-};
+  description: "Yet remain on your guard / Make sure you are self-aware / For Our God is always watching / And He is always the winner / Be ready, the rich people",
+  poemPath: "/the-way/fear-him",
+  locale: "en",
+});
 
 # Fear Him
 

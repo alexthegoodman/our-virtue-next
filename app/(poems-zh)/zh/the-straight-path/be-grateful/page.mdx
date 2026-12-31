@@ -1,10 +1,11 @@
-import { getPoemAlternates } from "@/lib/seo";
+import { getPoemMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = getPoemMetadata({
   title: "感恩",
-  description: "曾经有一个时刻 一个女人来到耶稣面前 她为他做了一件美好的事 将香膏倒在他的头上 感激与感恩 源自内心深处 冷漠则显示出无知 大地的稀缺与健康的珍贵 怎能被忽视？ 确实，耶稣对他的祝福心怀感激 在众人面前尊重她的礼物 义人也将心存感恩 因为我们的父在暗中注视 - ““Leave her alone,”...",
-  alternates: getPoemAlternates("/the-straight-path/be-grateful", "zh"),
-};
+  description: "曾经有一个时刻 / 一个女人来到耶稣面前 / 她为他做了一件美好的事 / 将香膏倒在他的头上 / 感激与感恩 / 源自内心深处 / 冷漠则显示出无知 / 大地的稀缺与健康的珍贵 / 怎能被忽视？ / 确实，耶稣对他的祝福心怀感激 / 在众人面前尊重她的礼物 / 义人也将心存感恩 / 因为我们的父在暗中注视",
+  poemPath: "/the-straight-path/be-grateful",
+  locale: "zh",
+});
 
 # 感恩
 
