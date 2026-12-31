@@ -20,6 +20,37 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: "a-good-name-in-secret",
+    title:
+      "A Good Name in Secret: Reputation, Gossip, and Fearing God Alone",
+    subtitle:
+      "Reflecting on Matthew Lee Anderson’s Christianity Today essay on reputation and God’s glory through Our Virtue’s poems on acting in secret, integrity, wise speech, charitable trust, and fearless obedience.",
+    publishedAt: "2026-12-31",
+    readingTime: "9 min read",
+    excerpt:
+      "A good name is better than riches—yet chasing status hollows out the soul. Reading Matthew Lee Anderson alongside Our Virtue’s poems shows how to guard integrity in private, refuse gossip and evil suspicions, and fear God more than the crowd.",
+    sourceArticle: {
+      title: "The Glory of God and the Good of Reputation",
+      publication: "Christianity Today",
+      author: "Matthew Lee Anderson",
+      publishedAt: "2026-12-30",
+      url: "https://www.christianitytoday.com/2026/12/glory-of-god-good-of-reputation-honor-theology/",
+    },
+    referencedPoems: [
+      { title: "Act in Secret", path: "/the-straight-path/act-in-secret" },
+      { title: "Be Humble", path: "/the-straight-path/be-humble" },
+      { title: "Act Honorably", path: "/the-straight-path/act-honorably" },
+      { title: "Speak Wisely", path: "/the-straight-path/speak-wisely" },
+      { title: "Trust Each Other", path: "/being-together/trust-each-other" },
+      { title: "Judge Righteously", path: "/the-straight-path/judge-righteously" },
+      { title: "Walk Straight", path: "/the-straight-path/walk-straight" },
+      { title: "Blame Yourself", path: "/being-together/blame-yourself" },
+      { title: "Being Hated", path: "/evildoers-and-wicked-people/being-hated" },
+      { title: "Have Courage", path: "/his-design/have-courage" },
+      { title: "Fear Him", path: "/the-way/fear-him" },
+    ],
+  },
+  {
     slug: "the-cost-of-staying",
     title:
       "The Cost of Staying: Caregiving, Lament, and Being Seen in the Low Spot",
