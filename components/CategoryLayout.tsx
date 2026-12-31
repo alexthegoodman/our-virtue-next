@@ -125,11 +125,10 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
             </section>
             <section className={styles.alert}>
               <h1>Are you called to be a Dove?</h1>
-              <p>We cannot be lukewarm and argumentative like the Christians. Adopt Our Virtue and become like Doves.</p>
-              <p>The Christians only concern themselves with dogma and tradition. They care more about the trinity than they do
-                about love, peace, and forgiveness. They concern themselves with the cross and resurrection, rather than the precepts of God.
+              <p>We cannot be lukewarm and argumentative like the others. Adopt Our Virtue and become like Doves.</p>
+              <p>The others only concern themselves with dogma and tradition. They care more about Jesus supernatural qualities than they do
+                about love, peace, and forgiveness. They concern themselves with Jesus resurrection, but ignore the precepts of God.
               </p>
-              <p>If that is you, as is most likely the case, then you will find nothing in Our Virtue!</p>
               <p>Rather, if you hunger for righteousness, yet hate obligation, rituals, and false unity, then Our Virtue could be a home for you.</p>
             </section>
           </aside>
