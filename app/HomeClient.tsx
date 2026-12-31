@@ -48,8 +48,6 @@ export default function Home() {
 
   const sermon = sermons.find((s) => s.slug === "peace-over-success");
 
-  console.info('sermin', sermon)
-
   const totalPoems = poemList.reduce(
     (sum, chapter) => sum + chapter.items.length,
     0
