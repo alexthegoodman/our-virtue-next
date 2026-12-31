@@ -187,6 +187,10 @@ article.fullContent {
     padding: 0;
   }
 
+  .sidebar ul li {
+    font-size: 12px;
+  }
+
   .content {
     max-width: 100%;
   }
@@ -194,6 +198,7 @@ article.fullContent {
   .chapterList {
     width: calc(100vw - 60px);
     overflow-x: scroll;
+    padding: 5px;
   }
 }
 
@@ -208,6 +213,7 @@ article.fullContent {
   .poemList {
     width: calc(100vw - 60px);
     overflow-x: scroll;
+    padding: 5px;
   }
 }
 
@@ -262,6 +268,17 @@ article.fullContent {
   color: rgb(38, 38, 38);
   font-size: 1.1rem;
   border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 1200px) {
+  .mobileNavLinks {
+    gap: 6px;
+    margin-bottom: 0px;
+  }
+  .mobileNavLinks a,
+  .mobileNavLinks span {
+    padding: 6px 0;
+  }
 }
 
 .mobileSearchContainer {
