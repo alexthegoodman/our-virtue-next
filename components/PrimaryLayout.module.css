@@ -8,7 +8,6 @@
   flex-shrink: 0;
   /* width: 280px; */
   padding-left: 8px;
-  overflow: hidden;
 }
 
 .content {
@@ -184,7 +183,7 @@ article.fullContent {
   }
 
   .sidebar {
-    width: 100%;
+    width: 95%;
     padding: 0;
   }
 
@@ -193,7 +192,7 @@ article.fullContent {
   }
 
   .chapterList {
-    width: calc(100vw - 40px);
+    width: calc(100vw - 60px);
     overflow-x: scroll;
   }
 }
@@ -207,7 +206,7 @@ article.fullContent {
 
 @media (max-width: 1200px) {
   .poemList {
-    width: calc(100vw - 40px);
+    width: calc(100vw - 60px);
     overflow-x: scroll;
   }
 }

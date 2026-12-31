@@ -341,3 +341,34 @@
     justify-content: flex-end;
   }
 }
+
+.alert {
+  border: 2px rgba(150, 116, 47, 0.35) solid;
+  border-radius: 5px;
+  background-color: rgba(150, 116, 47, 0.1);
+  padding: 16px;
+  max-width: 470px;
+  line-height: 150%;
+  margin-top: 24px;
+  margin-bottom: 16px;  
+  flex-direction: column;
+}
+
+.alert h2 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  margin: 0 0 0 8px;
+  color: #96742f;
+  padding: 0;
+  font-family: serif;
+}
+
+.alert p {
+     font-size: 0.82rem;
+  line-height: 1.55;
+  color: #3a362e;
+  max-width: 620px;
+  margin: 0 auto 0 6px;
+  }

@@ -365,6 +365,15 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
           <DiscussionPanel stanzaPath={stanzaPath} />
         </Suspense>
 
+        <section className={styles.alert}>
+          <h2>Are you called to be a Dove?</h2>
+          <p>We cannot be lukewarm and argumentative like the others. Adopt Our Virtue and become like Doves.</p>
+          <p>The others only concern themselves with dogma and tradition. They care more about Jesus supernatural qualities than they do
+            about love, peace, and forgiveness. They concern themselves with Jesus resurrection, but ignore the precepts of God.
+          </p>
+          <p>Rather, if you hunger for righteousness, yet hate obligation, rituals, and false unity, then Our Virtue could be a home for you.</p>
+        </section>
+
         <div className={styles.sidebarLinks}>
           <Link href="/poverty-data/">Poverty Data</Link>
           <Link href="/free-book/">Free Book</Link>
