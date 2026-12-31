@@ -118,6 +118,19 @@ export default function SermonDetailPage({
       </header>
 
       <SermonPlayer sermon={sermon} showTranscripts={true} />
+
+      {sermon.referencedPoems.length > 0 && (
+        <aside className={styles.poemsFooter}>
+          <h2>Related Poems from Our Virtue</h2>
+          <div className={styles.poemChips}>
+            {sermon.referencedPoems.map((poem) => (
+              <Link key={poem.path} href={poem.path} className={styles.poemChip}>
+                {poem.title}
+              </Link>
+            ))}
+          </div>
+        </aside>
+      )}
     </div>
   );
 }

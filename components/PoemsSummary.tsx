@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { poemList } from "@/content/poems";
 import { categorySummaries } from "@/content/categorySummaries";
 import styles from "./PoemsSummary.module.css";
 
@@ -31,9 +30,7 @@ export default function PoemsSummary() {
         <h2>Explore by Category</h2>
         <div className={styles.categoryGrid}>
           {categorySummaries.map((category) => {
-            const firstPoem = poemList.find((c) => c.key === category.key)
-              ?.items[0];
-            const href = firstPoem?.path || "/summary";
+            const href = `/${category.key}`;
             return (
               <Link
                 key={category.key}

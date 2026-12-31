@@ -77,11 +77,12 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
                 <ul>
                   {poemList.map((chapter, i) => {
                     const firstPoemPath = chapter.items[0]?.path;
-                    const localizedFirstPath = firstPoemPath
-                      ? currentLanguage === "en"
-                        ? firstPoemPath
-                        : `/${currentLanguage}${firstPoemPath}`
-                      : "/summary";
+                    const localizedChapterPath =
+                      currentLanguage === "en"
+                        ? `/${chapter.key}`
+                        : firstPoemPath
+                        ? `/${currentLanguage}${firstPoemPath}`
+                        : "/summary";
                     return (
                       <li
                         key={`chapter${i}`}
@@ -90,7 +91,7 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
                         }
                       >
                         <NextLink
-                          href={localizedFirstPath}
+                          href={localizedChapterPath}
                           style={{
                             display: "block",
                             color: "inherit",

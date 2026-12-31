@@ -14,6 +14,10 @@ export interface SermonMeta {
   youtubeId: string;
   embedUrl: string;
   excerpt: string;
+  referencedPoems: {
+    title: string;
+    path: string;
+  }[];
   transcript: SermonTranscriptParagraph[];
 }
 
@@ -29,6 +33,15 @@ export const sermons: SermonMeta[] = [
     embedUrl: "https://www.youtube.com/embed/ScUFy-gV9tc?si=9_G_UAchOZ8f105N",
     excerpt:
       "The devil grants success while God grants peace. A direct reflection on money, earthly desires, relying on God, and letting Jesus into your world.",
+    referencedPoems: [
+      { title: "Seek Not Earth", path: "/the-way/seek-not-earth" },
+      { title: "Peace with Less", path: "/worry-and-painful-thoughts/peace-with-less" },
+      { title: "Be Generous", path: "/salvation/be-generous" },
+      { title: "Do Good", path: "/the-way/do-good" },
+      { title: "Peaceful Thoughts", path: "/worry-and-painful-thoughts/peaceful-thoughts" },
+      { title: "Temptations", path: "/worry-and-painful-thoughts/temptations" },
+      { title: "Follow Jesus", path: "/salvation/follow-jesus" },
+    ],
     transcript: [
       {
         time: "0:03",

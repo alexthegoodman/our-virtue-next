@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blogPosts";
+import { poemList } from "@/content/poems";
 import { sermons } from "@/content/sermons";
 import {
   passesCountryIndexGate,
@@ -84,6 +85,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const chapterHubRoutes: MetadataRoute.Sitemap = poemList.map((chapter) => ({
+    url: getAbsoluteUrl(`/${chapter.key}`),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   const poemRoutes: MetadataRoute.Sitemap = [];
   for (const poem of getAllPoemEntries()) {
     const languages = getPoemLanguageMap(poem.path);
@@ -157,6 +164,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...datasetRoutes,
     ...blogRoutes,
     ...sermonRoutes,
+    ...chapterHubRoutes,
     ...poemRoutes,
   ];
 }
