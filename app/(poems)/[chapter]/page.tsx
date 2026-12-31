@@ -43,6 +43,7 @@ export function generateMetadata({
     summary?.description ||
     `Read all ${chapter.items.length} poems in the ${chapter.title} chapter of Our Virtue.`;
   const url = getAbsoluteUrl(`/${chapter.key}`);
+  const ogImageUrl = `/og?chapter=${encodeURIComponent(chapter.key)}`;
 
   return {
     title,
@@ -58,7 +59,9 @@ export function generateMetadata({
       url,
       images: [
         {
-          url: "/logo.png",
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
           alt: `${chapter.title} — ${SITE_NAME}`,
         },
       ],
@@ -67,7 +70,7 @@ export function generateMetadata({
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: ["/logo.png"],
+      images: [ogImageUrl],
     },
   };
 }

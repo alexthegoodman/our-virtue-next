@@ -78,6 +78,14 @@ export function getPoemMetadata({
 }): Metadata {
   const alternates = getPoemAlternates(poemPath, locale);
   const socialTitle = `${title} | ${SITE_NAME}`;
+  const ogImageUrl =
+    locale === "en"
+      ? `/og?path=${encodeURIComponent(poemPath)}`
+      : "/logo.png";
+  const ogImage =
+    locale === "en"
+      ? { url: ogImageUrl, width: 1200, height: 630, alt: title }
+      : { url: ogImageUrl, alt: title };
 
   return {
     title,
@@ -90,18 +98,13 @@ export function getPoemMetadata({
       description,
       url: alternates.canonical,
       locale: OG_LOCALE_MAP[locale] ?? "en_US",
-      images: [
-        {
-          url: "/logo.png",
-          alt: title,
-        },
-      ],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: ["/logo.png"],
+      images: [ogImageUrl],
     },
   };
 }

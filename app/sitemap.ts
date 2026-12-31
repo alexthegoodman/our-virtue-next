@@ -22,30 +22,50 @@ import {
 
 export const dynamic = "force-dynamic";
 
+// Update when poem composition, metadata, or chapter content changes.
+// Kept explicit so serverless deploys do not stamp fake timestamps on unchanged URLs.
+const POEMS_LAST_MODIFIED = new Date("2026-12-31T20:27:35Z");
+
+function latestDate(dates: string[]): Date | undefined {
+  if (dates.length === 0) return undefined;
+  const max = dates
+    .map((d) => new Date(`${d}T12:00:00Z`).getTime())
+    .reduce((a, b) => Math.max(a, b), 0);
+  return max > 0 ? new Date(max) : undefined;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const latestBlogDate = latestDate(blogPosts.map((p) => p.publishedAt));
+  const latestSermonDate = latestDate(sermons.map((s) => s.publishedAt));
+
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: getAbsoluteUrl("/"),
+      lastModified: POEMS_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: getAbsoluteUrl("/select-language"),
+      lastModified: POEMS_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: getAbsoluteUrl("/summary"),
+      lastModified: POEMS_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: getAbsoluteUrl("/blog"),
+      lastModified: latestBlogDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: getAbsoluteUrl("/sermons"),
+      lastModified: latestSermonDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -87,6 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const chapterHubRoutes: MetadataRoute.Sitemap = poemList.map((chapter) => ({
     url: getAbsoluteUrl(`/${chapter.key}`),
+    lastModified: POEMS_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
@@ -97,6 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of SUPPORTED_LOCALES) {
       poemRoutes.push({
         url: getAbsoluteUrl(getLocalizedPath(poem.path, locale)),
+        lastModified: POEMS_LAST_MODIFIED,
         changeFrequency: "monthly",
         priority: locale === "en" ? 0.9 : 0.7,
         alternates: {
