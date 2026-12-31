@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Map, {
+import Link from "next/link";
+import MapGL, {
   Layer,
   MapMouseEvent,
   MapRef,
@@ -9,10 +10,16 @@ import Map, {
   ScaleControl,
   Source,
 } from "react-map-gl/mapbox";
-import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification, SymbolLayerSpecification } from "mapbox-gl";
+import type {
+  ExpressionSpecification,
+  FillLayerSpecification,
+  LineLayerSpecification,
+  SymbolLayerSpecification,
+} from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import {
   ArrowCounterClockwise,
+  BookOpen,
   CaretDown,
   CaretLeft,
   CaretRight,
@@ -50,14 +57,32 @@ import {
   SubRegionName,
   summarizeRegions,
 } from "@/lib/povertyMapData";
+import {
+  CountryProfileRecord,
+  DEFAULT_COUNTRY_INDICATOR,
+  downloadCountryIndicatorsCsv,
+  formatCompactNumber,
+  formatIndicatorValue,
+  getIndicatorColor,
+  getIndicatorLegendStops,
+  INDICATOR_DEFINITIONS,
+  INDICATOR_MAP,
+  IndicatorObservationRecord,
+  NO_DATA_COLOR,
+} from "@/lib/povertyIndicators";
 import styles from "./PovertyMap.module.css";
+
+type MapViewMode = "countries" | "regions";
 
 interface PovertyMapProps {
   data: PovertyMapRecord[];
+  countries?: CountryProfileRecord[];
+  observations?: IndicatorObservationRecord[];
 }
 
 interface HoverInfo {
   region: SubRegionName;
+  iso3: string;
   countryName: string;
   x: number;
   y: number;
@@ -68,6 +93,46 @@ const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
 const ALL_REGIONS_ORDER: CanonicalRegionName[] = [
   ...SUBREGION_NAMES,
   ...BROAD_SCOPE_NAMES,
+];
+
+const COUNTRY_INDICATOR_GROUPS: Array<{
+  title: string;
+  category: Exclude<DataCategoryId, "all">;
+  keys: string[];
+}> = [
+  {
+    title: "Poverty, Food & Inequality",
+    category: "poverty_ag",
+    keys: [
+      "poverty_300_2021ppp",
+      "poverty_420_2021ppp",
+      "mpm_headcount",
+      "poverty_national",
+      "undernourishment",
+      "gini_index",
+    ],
+  },
+  {
+    title: "Health, Water & Sanitation",
+    category: "health",
+    keys: [
+      "u5_mortality",
+      "maternal_mortality",
+      "life_expectancy",
+      "basic_water",
+      "basic_sanitation",
+    ],
+  },
+  {
+    title: "Education, Energy & Digital",
+    category: "other",
+    keys: ["adult_literacy", "electricity_access", "internet_users", "rural_population_pct"],
+  },
+  {
+    title: "Economy & Agriculture",
+    category: "economy",
+    keys: ["gdp_per_capita", "agriculture_gdp_share"],
+  },
 ];
 
 function buildInitialViewState() {
@@ -88,10 +153,26 @@ function getDrawerAwarePadding() {
   return { top: 64, bottom: 64, left: 64, right: 460 };
 }
 
-export default function PovertyMap({ data }: PovertyMapProps) {
+export default function PovertyMap({
+  data,
+  countries = [],
+  observations = [],
+}: PovertyMapProps) {
+  const hasCountryData = countries.length > 0 && observations.length > 0;
+
   const mapRef = useRef<MapRef | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+
+  const [viewMode, setViewMode] = useState<MapViewMode>(
+    hasCountryData ? "countries" : "regions"
+  );
+  const [selectedIndicator, setSelectedIndicator] = useState<string>(
+    DEFAULT_COUNTRY_INDICATOR
+  );
+  const [selectedCountryIso, setSelectedCountryIso] = useState<string | null>(
+    null
+  );
 
   const [selectedCategory, setSelectedCategory] =
     useState<DataCategoryId>("all");
@@ -107,7 +188,108 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     () => new Set()
   );
 
-  // Records matching active filters (category, specific data type, verified)
+  // Lookup maps for fast country-level rendering
+  const countryByIso = useMemo(() => {
+    const map = new Map<string, CountryProfileRecord>();
+    for (const c of countries) map.set(c.iso3, c);
+    return map;
+  }, [countries]);
+
+  const observationsByCountry = useMemo(() => {
+    const map = new Map<string, Map<string, IndicatorObservationRecord>>();
+    for (const obs of observations) {
+      if (!map.has(obs.countryIso3)) {
+        map.set(obs.countryIso3, new Map());
+      }
+      map.get(obs.countryIso3)!.set(obs.indicatorKey, obs);
+    }
+    return map;
+  }, [observations]);
+
+  const indicatorByCountry = useMemo(() => {
+    const map = new Map<string, IndicatorObservationRecord>();
+    for (const obs of observations) {
+      if (obs.indicatorKey === selectedIndicator) {
+        map.set(obs.countryIso3, obs);
+      }
+    }
+    return map;
+  }, [observations, selectedIndicator]);
+
+  const sortedCountryIsoList = useMemo(() => {
+    return countries.map((c) => c.iso3);
+  }, [countries]);
+
+  // Compute subregion averages for the active indicator (contextual comparison)
+  const regionIndicatorAverages = useMemo(() => {
+    const totals = new Map<string, { sum: number; count: number }>();
+    for (const c of countries) {
+      const obs = observationsByCountry.get(c.iso3)?.get(selectedIndicator);
+      if (!obs) continue;
+      const entry = totals.get(c.region) ?? { sum: 0, count: 0 };
+      entry.sum += obs.value;
+      entry.count += 1;
+      totals.set(c.region, entry);
+    }
+    const averages = new Map<string, number>();
+    for (const [region, { sum, count }] of Array.from(totals.entries())) {
+      if (count > 0) averages.set(region, sum / count);
+    }
+    return averages;
+  }, [countries, observationsByCountry, selectedIndicator]);
+
+  // Read deep-link query params once on client mount
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const viewParam = params.get("view");
+    const regionParam = params.get("region");
+    const countryParam = params.get("country");
+    const indicatorParam = params.get("indicator");
+    const categoryParam = params.get("category") as DataCategoryId | null;
+    const metricParam = params.get("metric");
+
+    if (indicatorParam && INDICATOR_MAP[indicatorParam]) {
+      setSelectedIndicator(indicatorParam);
+    }
+    if (
+      categoryParam &&
+      ["all", "health", "poverty_ag", "economy", "other"].includes(categoryParam)
+    ) {
+      setSelectedCategory(categoryParam);
+    }
+    if (metricParam === "severity" || metricParam === "coverage") {
+      setMetric(metricParam);
+    }
+    if (countryParam && hasCountryData) {
+      const iso = countryParam.toUpperCase();
+      if (countryByIso.has(iso)) {
+        setViewMode("countries");
+        setSelectedCountryIso(iso);
+        setSelectedRegion(null);
+        return;
+      }
+    }
+    if (regionParam) {
+      const normalized = normalizeGeographicScope(regionParam);
+      if (normalized) {
+        setViewMode("regions");
+        setSelectedRegion(normalized);
+        setSelectedCountryIso(null);
+        return;
+      }
+    }
+    if (viewParam === "regions" || viewParam === "region") {
+      setViewMode("regions");
+    } else if (
+      (viewParam === "countries" || viewParam === "country") &&
+      hasCountryData
+    ) {
+      setViewMode("countries");
+    }
+  }, [countryByIso, hasCountryData]);
+
+  // Records matching active filters (for Regions mode)
   const filteredRecords = useMemo(() => {
     return data.filter((record) => {
       if (verifiedOnly && !record.isVerified) return false;
@@ -141,7 +323,24 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     return counts;
   }, [data, verifiedOnly]);
 
-  // Specific indicator types available for the selected category
+  // Available country indicators filtered by category chip
+  const availableIndicators = useMemo(() => {
+    if (selectedCategory === "all") return INDICATOR_DEFINITIONS;
+    return INDICATOR_DEFINITIONS.filter((d) => d.category === selectedCategory);
+  }, [selectedCategory]);
+
+  // Ensure selectedIndicator stays valid when category changes in Countries mode
+  useEffect(() => {
+    if (
+      viewMode === "countries" &&
+      availableIndicators.length > 0 &&
+      !availableIndicators.some((d) => d.key === selectedIndicator)
+    ) {
+      setSelectedIndicator(availableIndicators[0].key);
+    }
+  }, [availableIndicators, selectedIndicator, viewMode]);
+
+  // Specific indicator types available for the selected category (Regions mode)
   const availableDataTypes = useMemo(() => {
     const types = new Set<string>();
     for (const record of data) {
@@ -153,30 +352,24 @@ export default function PovertyMap({ data }: PovertyMapProps) {
       }
       types.add(record.dataType);
     }
-    return Array.from(types).sort((a, b) =>
-      getSeverityScore(b) - getSeverityScore(a) || a.localeCompare(b)
+    return Array.from(types).sort(
+      (a, b) => getSeverityScore(b) - getSeverityScore(a) || a.localeCompare(b)
     );
   }, [data, selectedCategory]);
 
-  // Canonical summaries by region (both 5 subregions and 2 broad scopes)
   const regionSummaries = useMemo(
     () => summarizeRegions(filteredRecords),
     [filteredRecords]
   );
 
-  // Track any custom/non-Africa scopes so nothing is silently dropped
   const unmappedRecords = useMemo(() => {
     return filteredRecords.filter(
       (record) => normalizeGeographicScope(record.geographicScope) === null
     );
   }, [filteredRecords]);
 
-  // Reset indicator dropdown if switching category invalidates it
   useEffect(() => {
-    if (
-      selectedDataType &&
-      !availableDataTypes.includes(selectedDataType)
-    ) {
+    if (selectedDataType && !availableDataTypes.includes(selectedDataType)) {
       setSelectedDataType("");
     }
   }, [availableDataTypes, selectedDataType]);
@@ -199,40 +392,89 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     });
   }, []);
 
-  const focusRegion = useCallback(
-    (regionName: CanonicalRegionName) => {
-      setSelectedRegion(regionName);
+  const focusRegion = useCallback((regionName: CanonicalRegionName) => {
+    setViewMode("regions");
+    setSelectedCountryIso(null);
+    setSelectedRegion(regionName);
+    setHoverInfo(null);
+    const meta = REGION_META[regionName];
+    mapRef.current?.fitBounds(meta.bounds, {
+      padding: getDrawerAwarePadding(),
+      maxZoom: meta.kind === "broad" ? 3.1 : 4.2,
+      duration: 700,
+    });
+  }, []);
+
+  const focusCountry = useCallback(
+    (iso3: string) => {
+      const country = countryByIso.get(iso3);
+      if (!country) return;
+      setViewMode("countries");
+      setSelectedRegion(null);
+      setSelectedCountryIso(iso3);
       setHoverInfo(null);
-      const meta = REGION_META[regionName];
-      mapRef.current?.fitBounds(meta.bounds, {
-        padding: getDrawerAwarePadding(),
-        maxZoom: meta.kind === "broad" ? 3.1 : 4.2,
-        duration: 700,
-      });
+      const regionMeta = REGION_META[country.region as CanonicalRegionName];
+      if (regionMeta) {
+        mapRef.current?.fitBounds(regionMeta.bounds, {
+          padding: getDrawerAwarePadding(),
+          maxZoom: 4.5,
+          duration: 650,
+        });
+      }
     },
-    []
+    [countryByIso]
   );
 
   const clearSelection = useCallback(() => {
     setSelectedRegion(null);
+    setSelectedCountryIso(null);
     fitToAfrica(600);
   }, [fitToAfrica]);
 
-  // Keyboard Escape closes the drawer
+  const switchViewMode = useCallback(
+    (nextMode: MapViewMode) => {
+      setViewMode(nextMode);
+      setHoverInfo(null);
+      if (nextMode === "countries") {
+        setSelectedRegion(null);
+      } else {
+        setSelectedCountryIso(null);
+      }
+    },
+    []
+  );
+
+  // Sync Mapbox country label opacity with view mode
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || !mapLoaded) return;
+    try {
+      if (map.getLayer("country-label")) {
+        map.setPaintProperty(
+          "country-label",
+          "text-opacity",
+          viewMode === "countries" ? 0.68 : 0.32
+        );
+      }
+    } catch {
+      // Ignore
+    }
+  }, [viewMode, mapLoaded]);
+
+  // Keyboard Escape closes whichever drawer is open
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && selectedRegion) {
+      if (e.key === "Escape" && (selectedRegion || selectedCountryIso)) {
         clearSelection();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedRegion, clearSelection]);
+  }, [selectedRegion, selectedCountryIso, clearSelection]);
 
   const handleMapLoad = useCallback(() => {
     const map = mapRef.current?.getMap();
     if (map) {
-      // Soften noisy base map layers so regional choropleth fills stand out cleanly
       const layersToMute = [
         "poi-label",
         "transit-label",
@@ -250,10 +492,9 @@ export default function PovertyMap({ data }: PovertyMapProps) {
             map.setLayoutProperty(layerId, "visibility", "none");
           }
         } catch {
-          // Ignore style-specific layer misses
+          // Ignore
         }
       }
-
       try {
         if (map.getLayer("water")) {
           map.setPaintProperty("water", "fill-color", "#d8e4ea");
@@ -270,7 +511,11 @@ export default function PovertyMap({ data }: PovertyMapProps) {
       }
       try {
         if (map.getLayer("country-label")) {
-          map.setPaintProperty("country-label", "text-opacity", 0.32);
+          map.setPaintProperty(
+            "country-label",
+            "text-opacity",
+            viewMode === "countries" ? 0.68 : 0.32
+          );
         }
       } catch {
         // Ignore
@@ -279,10 +524,60 @@ export default function PovertyMap({ data }: PovertyMapProps) {
 
     fitToAfrica(0);
     setMapLoaded(true);
-  }, [fitToAfrica]);
+  }, [fitToAfrica, viewMode]);
 
-  // Build dynamic choropleth fill expression
+  // Build dynamic choropleth fill expression (Regions or Countries)
   const fillLayerStyle = useMemo<FillLayerSpecification>(() => {
+    const hoveredRegion = hoverInfo?.region || "";
+    const hoveredIso = hoverInfo?.iso3 || "";
+
+    if (viewMode === "countries") {
+      const pairs: string[] = [];
+      for (const c of countries) {
+        const obs = indicatorByCountry.get(c.iso3);
+        pairs.push(
+          c.iso3,
+          getIndicatorColor(selectedIndicator, obs?.value ?? null)
+        );
+      }
+
+      const colorExpression: ExpressionSpecification =
+        pairs.length > 0
+          ? ["match", ["get", "iso3"], ...pairs, NO_DATA_COLOR]
+          : ["literal", NO_DATA_COLOR];
+
+      let opacityExpression: number | ExpressionSpecification = 0.9;
+      if (selectedCountryIso) {
+        opacityExpression = [
+          "case",
+          ["==", ["get", "iso3"], selectedCountryIso],
+          0.98,
+          ["==", ["get", "iso3"], hoveredIso],
+          0.9,
+          0.46,
+        ];
+      } else if (hoveredIso) {
+        opacityExpression = [
+          "case",
+          ["==", ["get", "iso3"], hoveredIso],
+          0.98,
+          0.8,
+        ];
+      }
+
+      return {
+        id: "africa-regions-fill",
+        type: "fill",
+        source: "africa-regions",
+        paint: {
+          "fill-color": colorExpression,
+          "fill-opacity": opacityExpression,
+          "fill-color-transition": { duration: 240 },
+          "fill-opacity-transition": { duration: 160 },
+        },
+      };
+    }
+
     const colorExpression: ExpressionSpecification = [
       "match",
       ["get", "region"],
@@ -290,12 +585,11 @@ export default function PovertyMap({ data }: PovertyMapProps) {
         name,
         getChoroplethColor(regionSummaries[name], metric),
       ]),
-      "#eae4d8",
+      NO_DATA_COLOR,
     ];
 
     const isBroadSubSaharan = selectedRegion === "Sub-Saharan Africa";
     const isBroadContinental = selectedRegion === "Continental Africa";
-    const hoveredRegion = hoverInfo?.region || "";
 
     let opacityExpression: number | ExpressionSpecification = 0.85;
     if (selectedRegion) {
@@ -345,7 +639,18 @@ export default function PovertyMap({ data }: PovertyMapProps) {
         "fill-opacity-transition": { duration: 180 },
       },
     };
-  }, [regionSummaries, metric, selectedRegion, hoverInfo?.region]);
+  }, [
+    viewMode,
+    countries,
+    indicatorByCountry,
+    selectedIndicator,
+    selectedCountryIso,
+    regionSummaries,
+    metric,
+    selectedRegion,
+    hoverInfo?.region,
+    hoverInfo?.iso3,
+  ]);
 
   const countryBorderLayer = useMemo<LineLayerSpecification>(
     () => ({
@@ -354,14 +659,53 @@ export default function PovertyMap({ data }: PovertyMapProps) {
       source: "africa-regions",
       paint: {
         "line-color": "#faf8f4",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.55, 5, 1.1],
-        "line-opacity": 0.65,
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          2,
+          viewMode === "countries" ? 0.75 : 0.55,
+          5,
+          1.2,
+        ],
+        "line-opacity": viewMode === "countries" ? 0.85 : 0.65,
       },
     }),
-    []
+    [viewMode]
   );
 
   const regionHighlightLayer = useMemo<LineLayerSpecification>(() => {
+    if (viewMode === "countries") {
+      const hoveredIso = hoverInfo?.iso3 || "";
+      const activeIso = selectedCountryIso || "";
+      return {
+        id: "africa-region-highlight",
+        type: "line",
+        source: "africa-regions",
+        paint: {
+          "line-color": [
+            "case",
+            [
+              "any",
+              ["==", ["get", "iso3"], activeIso],
+              ["==", ["get", "iso3"], hoveredIso],
+            ],
+            "#1f1b16",
+            "rgba(0,0,0,0)",
+          ],
+          "line-width": [
+            "case",
+            ["==", ["get", "iso3"], activeIso],
+            2.2,
+            ["==", ["get", "iso3"], hoveredIso],
+            1.4,
+            0.8,
+          ],
+          "line-opacity": 0.75,
+        },
+      };
+    }
+
     const activeSubRegion =
       selectedRegion && isSubRegion(selectedRegion) ? selectedRegion : "";
     const hoveredRegion = hoverInfo?.region || "";
@@ -397,9 +741,8 @@ export default function PovertyMap({ data }: PovertyMapProps) {
         "line-opacity": 0.45,
       },
     };
-  }, [selectedRegion, hoverInfo?.region]);
+  }, [viewMode, selectedCountryIso, selectedRegion, hoverInfo?.region, hoverInfo?.iso3]);
 
-  // Inline label GeoJSON positioned cleanly inside each of the 5 subregions
   const regionLabelsGeoJson = useMemo(() => {
     return {
       type: "FeatureCollection" as const,
@@ -439,14 +782,24 @@ export default function PovertyMap({ data }: PovertyMapProps) {
       type: "symbol",
       source: "africa-region-labels",
       layout: {
+        visibility: viewMode === "regions" ? "visible" : "none",
         "text-field": [
           "format",
           ["get", "title"],
-          { "font-scale": 1.05, "text-font": ["literal", ["Open Sans Bold", "Arial Unicode MS Bold"]] },
+          {
+            "font-scale": 1.05,
+            "text-font": ["literal", ["Open Sans Bold", "Arial Unicode MS Bold"]],
+          },
           "\n",
           {},
           ["get", "subtitle"],
-          { "font-scale": 0.82, "text-font": ["literal", ["Open Sans Regular", "Arial Unicode MS Regular"]] },
+          {
+            "font-scale": 0.82,
+            "text-font": [
+              "literal",
+              ["Open Sans Regular", "Arial Unicode MS Regular"],
+            ],
+          },
         ],
         "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11.5, 4, 14],
         "text-anchor": "center",
@@ -461,7 +814,7 @@ export default function PovertyMap({ data }: PovertyMapProps) {
         "text-halo-blur": 0.4,
       },
     }),
-    []
+    [viewMode]
   );
 
   const handleMouseMove = useCallback((event: MapMouseEvent) => {
@@ -476,6 +829,7 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     if (map) map.getCanvas().style.cursor = "pointer";
     setHoverInfo({
       region: feature.properties.region as SubRegionName,
+      iso3: String(feature.properties.iso3 || ""),
       countryName: String(feature.properties.name || ""),
       x: event.point.x,
       y: event.point.y,
@@ -492,34 +846,40 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     (event: MapMouseEvent) => {
       const feature = event.features?.[0];
       if (!feature?.properties?.region) {
-        if (selectedRegion) {
+        if (selectedRegion || selectedCountryIso) {
           clearSelection();
         }
         return;
       }
 
-      const clickedRegion = feature.properties.region as SubRegionName;
-      if (selectedRegion === clickedRegion) {
+      if (viewMode === "countries" && feature.properties.iso3) {
+        const iso = String(feature.properties.iso3);
+        if (selectedCountryIso === iso) return;
+        focusCountry(iso);
         return;
       }
+
+      const clickedRegion = feature.properties.region as SubRegionName;
+      if (selectedRegion === clickedRegion) return;
       focusRegion(clickedRegion);
     },
-    [selectedRegion, clearSelection, focusRegion]
+    [viewMode, selectedRegion, selectedCountryIso, clearSelection, focusRegion, focusCountry]
   );
 
   const toggleSourceExpanded = (id: string) => {
     setExpandedSourceIds((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
 
-  const activeSummary = selectedRegion ? regionSummaries[selectedRegion] : null;
+  const activeSummary =
+    viewMode === "regions" && selectedRegion
+      ? regionSummaries[selectedRegion]
+      : null;
+
   const activeDrawerSources = useMemo(() => {
     if (!activeSummary) return [];
     const q = drawerSearch.trim().toLowerCase();
@@ -534,6 +894,23 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     });
   }, [activeSummary, drawerSearch]);
 
+  const activeCountry =
+    viewMode === "countries" && selectedCountryIso
+      ? countryByIso.get(selectedCountryIso) ?? null
+      : null;
+  const activeCountryObsMap = activeCountry
+    ? observationsByCountry.get(activeCountry.iso3)
+    : undefined;
+  const activeCountryObsList = useMemo(() => {
+    if (!activeCountryObsMap) return [];
+    return Array.from(activeCountryObsMap.values());
+  }, [activeCountryObsMap]);
+  const activeIndicatorDef = INDICATOR_MAP[selectedIndicator];
+  const activeCountryHeadlineObs = activeCountryObsMap?.get(selectedIndicator);
+  const activeCountryRegionAvg = activeCountry
+    ? regionIndicatorAverages.get(activeCountry.region)
+    : undefined;
+
   const stepRegion = (direction: -1 | 1) => {
     const currentIdx = selectedRegion
       ? ALL_REGIONS_ORDER.indexOf(selectedRegion)
@@ -544,8 +921,31 @@ export default function PovertyMap({ data }: PovertyMapProps) {
     focusRegion(ALL_REGIONS_ORDER[nextIdx]);
   };
 
-  const legendStops = metric === "severity" ? SEVERITY_STOPS : COVERAGE_STOPS;
+  const stepCountry = (direction: -1 | 1) => {
+    if (sortedCountryIsoList.length === 0) return;
+    const currentIdx = selectedCountryIso
+      ? sortedCountryIsoList.indexOf(selectedCountryIso)
+      : 0;
+    const nextIdx =
+      (currentIdx + direction + sortedCountryIsoList.length) %
+      sortedCountryIsoList.length;
+    focusCountry(sortedCountryIsoList[nextIdx]);
+  };
+
+  const legendStops =
+    viewMode === "countries"
+      ? getIndicatorLegendStops(selectedIndicator)
+      : metric === "severity"
+        ? SEVERITY_STOPS
+        : COVERAGE_STOPS;
+
   const hoveredSummary = hoverInfo ? regionSummaries[hoverInfo.region] : null;
+  const hoveredCountryObs =
+    hoverInfo && viewMode === "countries"
+      ? indicatorByCountry.get(hoverInfo.iso3)
+      : undefined;
+
+  const countryCoverageCount = indicatorByCountry.size;
 
   if (!MAPBOX_TOKEN) {
     return (
@@ -562,7 +962,7 @@ export default function PovertyMap({ data }: PovertyMapProps) {
 
   return (
     <div className={styles.wrapper}>
-      {/* Clean Filter & Broad-Scope Toolbar (outside overflow:hidden map canvas) */}
+      {/* Filter & View-Mode Toolbar */}
       <div className={styles.toolbar}>
         <div className={styles.toolbarRow}>
           <div className={styles.chipGroup} role="group" aria-label="Filter by topic">
@@ -582,103 +982,180 @@ export default function PovertyMap({ data }: PovertyMapProps) {
                     style={{ backgroundColor: category.color }}
                   />
                   <span>{category.label}</span>
-                  <span className={styles.chipCount}>
-                    {categoryCounts[category.id]}
-                  </span>
+                  {viewMode === "regions" && (
+                    <span className={styles.chipCount}>
+                      {categoryCounts[category.id]}
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div
-            className={styles.broadScopeGroup}
-            role="group"
-            aria-label="Continental and Sub-Saharan data"
-          >
-            {BROAD_SCOPE_NAMES.map((scopeName) => {
-              const summary = regionSummaries[scopeName];
-              const isActive = selectedRegion === scopeName;
-              return (
+          <div className={styles.toolbarRightCluster}>
+            {hasCountryData && (
+              <div
+                className={styles.segmented}
+                role="group"
+                aria-label="Map granularity"
+              >
                 <button
-                  key={scopeName}
                   type="button"
-                  onClick={() =>
-                    isActive ? clearSelection() : focusRegion(scopeName)
-                  }
-                  className={`${styles.broadScopePill} ${
-                    isActive ? styles.broadScopePillActive : ""
+                  onClick={() => switchViewMode("countries")}
+                  className={`${styles.segmentBtn} ${
+                    viewMode === "countries" ? styles.segmentBtnActive : ""
                   }`}
                 >
-                  <GlobeHemisphereEast size={15} weight={isActive ? "fill" : "regular"} />
-                  <span>{scopeName}</span>
-                  <span className={styles.broadScopeCount}>
-                    {summary.sourceCount}
-                  </span>
+                  Countries
                 </button>
-              );
-            })}
+                <button
+                  type="button"
+                  onClick={() => switchViewMode("regions")}
+                  className={`${styles.segmentBtn} ${
+                    viewMode === "regions" ? styles.segmentBtnActive : ""
+                  }`}
+                >
+                  Regions
+                </button>
+              </div>
+            )}
+
+            <div
+              className={styles.broadScopeGroup}
+              role="group"
+              aria-label="Continental and Sub-Saharan data"
+            >
+              {BROAD_SCOPE_NAMES.map((scopeName) => {
+                const summary = regionSummaries[scopeName];
+                const isActive =
+                  viewMode === "regions" && selectedRegion === scopeName;
+                return (
+                  <button
+                    key={scopeName}
+                    type="button"
+                    onClick={() =>
+                      isActive ? clearSelection() : focusRegion(scopeName)
+                    }
+                    className={`${styles.broadScopePill} ${
+                      isActive ? styles.broadScopePillActive : ""
+                    }`}
+                  >
+                    <GlobeHemisphereEast
+                      size={15}
+                      weight={isActive ? "fill" : "regular"}
+                    />
+                    <span>{scopeName}</span>
+                    <span className={styles.broadScopeCount}>
+                      {summary.sourceCount}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         <div className={styles.toolbarSecondary}>
           <div className={styles.controlCluster}>
-            <div className={styles.segmented} role="group" aria-label="Shading metric">
-              <button
-                type="button"
-                onClick={() => setMetric("severity")}
-                className={`${styles.segmentBtn} ${
-                  metric === "severity" ? styles.segmentBtnActive : ""
-                }`}
-              >
-                Severity
-              </button>
-              <button
-                type="button"
-                onClick={() => setMetric("coverage")}
-                className={`${styles.segmentBtn} ${
-                  metric === "coverage" ? styles.segmentBtnActive : ""
-                }`}
-              >
-                Source Count
-              </button>
-            </div>
+            {viewMode === "countries" ? (
+              <>
+                <select
+                  aria-label="Select country indicator"
+                  value={selectedIndicator}
+                  onChange={(e) => setSelectedIndicator(e.target.value)}
+                  className={styles.indicatorSelectWide}
+                >
+                  {availableIndicators.map((def) => (
+                    <option key={def.key} value={def.key}>
+                      {def.label}
+                    </option>
+                  ))}
+                </select>
+                <span className={styles.coverageNote}>
+                  {countryCoverageCount} of {countries.length} countries reported
+                </span>
+              </>
+            ) : (
+              <>
+                <div
+                  className={styles.segmented}
+                  role="group"
+                  aria-label="Shading metric"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMetric("severity")}
+                    className={`${styles.segmentBtn} ${
+                      metric === "severity" ? styles.segmentBtnActive : ""
+                    }`}
+                  >
+                    Severity
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMetric("coverage")}
+                    className={`${styles.segmentBtn} ${
+                      metric === "coverage" ? styles.segmentBtnActive : ""
+                    }`}
+                  >
+                    Source Count
+                  </button>
+                </div>
 
-            <select
-              aria-label="Filter by specific indicator"
-              value={selectedDataType}
-              onChange={(e) => setSelectedDataType(e.target.value)}
-              className={styles.indicatorSelect}
-            >
-              <option value="">All indicators ({availableDataTypes.length})</option>
-              {availableDataTypes.map((type) => (
-                <option key={type} value={type}>
-                  {formatDataTypeLabel(type)}
-                </option>
-              ))}
-            </select>
+                <select
+                  aria-label="Filter by specific indicator"
+                  value={selectedDataType}
+                  onChange={(e) => setSelectedDataType(e.target.value)}
+                  className={styles.indicatorSelect}
+                >
+                  <option value="">
+                    All indicators ({availableDataTypes.length})
+                  </option>
+                  {availableDataTypes.map((type) => (
+                    <option key={type} value={type}>
+                      {formatDataTypeLabel(type)}
+                    </option>
+                  ))}
+                </select>
 
-            <button
-              type="button"
-              onClick={() => setVerifiedOnly((prev) => !prev)}
-              className={`${styles.togglePill} ${
-                verifiedOnly ? styles.togglePillActive : ""
-              }`}
-              aria-pressed={verifiedOnly}
-            >
-              <CheckCircle size={15} weight={verifiedOnly ? "fill" : "regular"} />
-              Verified only
-            </button>
+                <button
+                  type="button"
+                  onClick={() => setVerifiedOnly((prev) => !prev)}
+                  className={`${styles.togglePill} ${
+                    verifiedOnly ? styles.togglePillActive : ""
+                  }`}
+                  aria-pressed={verifiedOnly}
+                >
+                  <CheckCircle
+                    size={15}
+                    weight={verifiedOnly ? "fill" : "regular"}
+                  />
+                  Verified only
+                </button>
+              </>
+            )}
           </div>
 
           <div className={styles.quickRegionJump}>
             <span className={styles.jumpLabel}>Jump:</span>
             {SUBREGION_NAMES.map((name) => {
-              const isActive = selectedRegion === name;
+              const isActive =
+                viewMode === "regions" && selectedRegion === name;
               return (
                 <button
                   key={name}
                   type="button"
-                  onClick={() => focusRegion(name)}
+                  onClick={() => {
+                    if (viewMode === "countries") {
+                      mapRef.current?.fitBounds(REGION_META[name].bounds, {
+                        padding: getDrawerAwarePadding(),
+                        maxZoom: 4.2,
+                        duration: 650,
+                      });
+                    } else {
+                      focusRegion(name);
+                    }
+                  }}
                   className={`${styles.jumpBtn} ${
                     isActive ? styles.jumpBtnActive : ""
                   }`}
@@ -687,7 +1164,7 @@ export default function PovertyMap({ data }: PovertyMapProps) {
                 </button>
               );
             })}
-            {unmappedRecords.length > 0 && (
+            {unmappedRecords.length > 0 && viewMode === "regions" && (
               <span
                 className={styles.unmappedBadge}
                 title={unmappedRecords.map((r) => r.geographicScope).join(", ")}
@@ -704,11 +1181,11 @@ export default function PovertyMap({ data }: PovertyMapProps) {
         {!mapLoaded && (
           <div className={styles.loadingOverlay}>
             <div className={styles.loadingSpinner} />
-            <p>Loading Africa regional choropleth...</p>
+            <p>Loading Africa poverty map...</p>
           </div>
         )}
 
-        <Map
+        <MapGL
           ref={mapRef}
           initialViewState={buildInitialViewState()}
           onLoad={handleMapLoad}
@@ -744,13 +1221,14 @@ export default function PovertyMap({ data }: PovertyMapProps) {
 
           <NavigationControl position="top-left" showCompass={false} />
           <ScaleControl position="bottom-right" unit="metric" />
-        </Map>
+        </MapGL>
 
         {/* Reset View Button */}
         <button
           type="button"
           onClick={() => {
             setSelectedRegion(null);
+            setSelectedCountryIso(null);
             fitToAfrica(600);
           }}
           className={styles.resetViewBtn}
@@ -761,73 +1239,116 @@ export default function PovertyMap({ data }: PovertyMapProps) {
         </button>
 
         {/* Hover Tooltip (desktop pointer) */}
-        {hoverInfo && hoveredSummary && (() => {
-          const stageWidth = stageRef.current?.clientWidth || 800;
-          const stageHeight = stageRef.current?.clientHeight || 600;
-          const maxLeft = Math.max(12, stageWidth - (selectedRegion ? 700 : 276));
-          const left =
-            hoverInfo.x + 16 > maxLeft
-              ? Math.max(12, hoverInfo.x - 252)
-              : hoverInfo.x + 16;
-          const top = Math.min(
-            Math.max(hoverInfo.y - 12, 12),
-            Math.max(12, stageHeight - 130)
-          );
-          return (
-            <div
-              className={styles.tooltip}
-              style={{ left, top }}
-            >
-            <div className={styles.tooltipHeader}>
-              <span className={styles.tooltipRegion}>{hoverInfo.region}</span>
-              {hoveredSummary.sourceCount > 0 && (
-                <span className={styles.tooltipTier}>
-                  {metric === "severity"
-                    ? `${getSeverityLabel(hoveredSummary.maxSeverity)}`
-                    : `${hoveredSummary.sourceCount} ${
-                        hoveredSummary.sourceCount === 1 ? "source" : "sources"
-                      }`}
-                </span>
-              )}
-            </div>
-            {hoverInfo.countryName && (
-              <div className={styles.tooltipCountry}>
-                {hoverInfo.countryName}
-              </div>
-            )}
-            <div className={styles.tooltipStats}>
-              <span>
-                <strong>{hoveredSummary.sourceCount}</strong>{" "}
-                {hoveredSummary.sourceCount === 1 ? "dataset" : "datasets"}
-              </span>
-              <span>·</span>
-              <span>
-                <strong>{hoveredSummary.verifiedCount}</strong> verified
-              </span>
-              {metric === "severity" && hoveredSummary.sourceCount > 0 && (
-                <>
+        {hoverInfo &&
+          (() => {
+            const stageWidth = stageRef.current?.clientWidth || 800;
+            const stageHeight = stageRef.current?.clientHeight || 600;
+            const hasDrawer = Boolean(selectedRegion || selectedCountryIso);
+            const maxLeft = Math.max(12, stageWidth - (hasDrawer ? 700 : 276));
+            const left =
+              hoverInfo.x + 16 > maxLeft
+                ? Math.max(12, hoverInfo.x - 252)
+                : hoverInfo.x + 16;
+            const top = Math.min(
+              Math.max(hoverInfo.y - 12, 12),
+              Math.max(12, stageHeight - 135)
+            );
+
+            if (viewMode === "countries") {
+              return (
+                <div className={styles.tooltip} style={{ left, top }}>
+                  <div className={styles.tooltipHeader}>
+                    <span className={styles.tooltipRegion}>
+                      {hoverInfo.countryName || hoverInfo.iso3}
+                    </span>
+                    {hoveredCountryObs && (
+                      <span className={styles.tooltipTier}>
+                        {hoveredCountryObs.isEstimate ? "Estimate" : "Survey"}
+                      </span>
+                    )}
+                  </div>
+                  <div className={styles.tooltipCountry}>{hoverInfo.region}</div>
+                  {hoveredCountryObs ? (
+                    <>
+                      <div className={styles.tooltipValue}>
+                        {formatIndicatorValue(
+                          hoveredCountryObs.value,
+                          selectedIndicator
+                        )}
+                      </div>
+                      <div className={styles.tooltipHint}>
+                        {activeIndicatorDef?.shortLabel} ·{" "}
+                        {hoveredCountryObs.year} · {hoveredCountryObs.sourceOrg}
+                      </div>
+                    </>
+                  ) : (
+                    <div className={styles.tooltipHint}>
+                      No reported value for this indicator · Click for profile
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            if (!hoveredSummary) return null;
+            return (
+              <div className={styles.tooltip} style={{ left, top }}>
+                <div className={styles.tooltipHeader}>
+                  <span className={styles.tooltipRegion}>
+                    {hoverInfo.region}
+                  </span>
+                  {hoveredSummary.sourceCount > 0 && (
+                    <span className={styles.tooltipTier}>
+                      {metric === "severity"
+                        ? getSeverityLabel(hoveredSummary.maxSeverity)
+                        : `${hoveredSummary.sourceCount} ${
+                            hoveredSummary.sourceCount === 1
+                              ? "source"
+                              : "sources"
+                          }`}
+                    </span>
+                  )}
+                </div>
+                {hoverInfo.countryName && (
+                  <div className={styles.tooltipCountry}>
+                    {hoverInfo.countryName}
+                  </div>
+                )}
+                <div className={styles.tooltipStats}>
+                  <span>
+                    <strong>{hoveredSummary.sourceCount}</strong>{" "}
+                    {hoveredSummary.sourceCount === 1 ? "dataset" : "datasets"}
+                  </span>
                   <span>·</span>
-                  <span>Priority {hoveredSummary.maxSeverity}</span>
-                </>
-              )}
-            </div>
-            {hoveredSummary.topCategory && (
-              <div className={styles.tooltipHint}>
-                Top topic:{" "}
-                {getCategoryMeta(hoveredSummary.topCategory).label} · Click to
-                inspect
+                  <span>
+                    <strong>{hoveredSummary.verifiedCount}</strong> verified
+                  </span>
+                  {metric === "severity" && hoveredSummary.sourceCount > 0 && (
+                    <>
+                      <span>·</span>
+                      <span>Priority {hoveredSummary.maxSeverity}</span>
+                    </>
+                  )}
+                </div>
+                {hoveredSummary.topCategory && (
+                  <div className={styles.tooltipHint}>
+                    Top topic:{" "}
+                    {getCategoryMeta(hoveredSummary.topCategory).label} · Click
+                    to inspect
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          );
-        })()}
+            );
+          })()}
 
         {/* Compact Floating Legend */}
         <div className={styles.legendCard}>
           <div className={styles.legendTitle}>
-            {metric === "severity"
-              ? "Priority / Severity Score"
-              : "Data Sources per Region"}
+            {viewMode === "countries"
+              ? activeIndicatorDef?.shortLabel || "Indicator"
+              : metric === "severity"
+                ? "Priority / Severity Score"
+                : "Data Sources per Region"}
           </div>
           <div className={styles.legendRamp}>
             {legendStops.map((stop) => (
@@ -841,6 +1362,278 @@ export default function PovertyMap({ data }: PovertyMapProps) {
             ))}
           </div>
         </div>
+
+        {/* Country Inspector Drawer */}
+        {activeCountry && (
+          <aside
+            className={styles.drawer}
+            aria-label={`${activeCountry.name} indicators`}
+          >
+            <div className={styles.drawerHeader}>
+              <div className={styles.drawerHeaderTop}>
+                <div className={styles.drawerBadge}>
+                  <MapPin size={13} weight="fill" />
+                  <span>{activeCountry.region}</span>
+                </div>
+                <div className={styles.drawerHeaderActions}>
+                  <button
+                    type="button"
+                    onClick={() => stepCountry(-1)}
+                    className={styles.iconBtn}
+                    title="Previous country"
+                    aria-label="Previous country"
+                  >
+                    <CaretLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepCountry(1)}
+                    className={styles.iconBtn}
+                    title="Next country"
+                    aria-label="Next country"
+                  >
+                    <CaretRight size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearSelection}
+                    className={styles.iconBtn}
+                    title="Close panel"
+                    aria-label="Close panel"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 4l8 8M12 4l-8 8" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <h2 className={styles.drawerTitle}>{activeCountry.name}</h2>
+              <p className={styles.drawerDesc}>
+                {activeCountry.isSubSaharan
+                  ? "Sub-Saharan Africa"
+                  : "North Africa"}{" "}
+                · ISO {activeCountry.iso3}
+              </p>
+
+              <div className={styles.drawerStats}>
+                <div className={styles.drawerStat}>
+                  <span className={styles.drawerStatVal}>
+                    {activeCountry.population
+                      ? formatCompactNumber(activeCountry.population)
+                      : "—"}
+                  </span>
+                  <span className={styles.drawerStatLbl}>Population</span>
+                </div>
+                <div className={styles.drawerStat}>
+                  <span className={styles.drawerStatVal}>
+                    {activeCountry.gdpPerCapita
+                      ? `$${Math.round(activeCountry.gdpPerCapita).toLocaleString("en-US")}`
+                      : "—"}
+                  </span>
+                  <span className={styles.drawerStatLbl}>GDP / Capita</span>
+                </div>
+                <div className={styles.drawerStat}>
+                  <span className={styles.drawerStatVal}>
+                    {activeCountryObsList.length}
+                  </span>
+                  <span className={styles.drawerStatLbl}>Indicators</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.drawerBody}>
+              {/* Active Headline Metric Card */}
+              {activeIndicatorDef && (
+                <div className={styles.headlineCard}>
+                  <span className={styles.headlineLabel}>
+                    {activeIndicatorDef.label}
+                  </span>
+                  {activeCountryHeadlineObs ? (
+                    <>
+                      <div className={styles.headlineValueRow}>
+                        <span className={styles.headlineValue}>
+                          {formatIndicatorValue(
+                            activeCountryHeadlineObs.value,
+                            activeIndicatorDef.key
+                          )}
+                        </span>
+                        <span
+                          className={
+                            activeCountryHeadlineObs.isEstimate
+                              ? styles.estimateBadge
+                              : styles.surveyBadge
+                          }
+                        >
+                          {activeCountryHeadlineObs.isEstimate
+                            ? `Estimate · ${activeCountryHeadlineObs.year}`
+                            : `Survey · ${activeCountryHeadlineObs.year}`}
+                        </span>
+                      </div>
+                      {activeCountryRegionAvg !== undefined && (
+                        <p className={styles.headlineComparison}>
+                          {activeCountry.region} avg:{" "}
+                          <strong>
+                            {formatIndicatorValue(
+                              activeCountryRegionAvg,
+                              activeIndicatorDef.key
+                            )}
+                          </strong>{" "}
+                          (
+                          {activeCountryHeadlineObs.value >=
+                          activeCountryRegionAvg
+                            ? "+"
+                            : ""}
+                          {(
+                            activeCountryHeadlineObs.value -
+                            activeCountryRegionAvg
+                          ).toFixed(activeIndicatorDef.decimals ?? 1)}{" "}
+                          {activeIndicatorDef.unit === "%"
+                            ? "pp"
+                            : activeIndicatorDef.unit}
+                          )
+                        </p>
+                      )}
+                      <a
+                        href={activeCountryHeadlineObs.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.sourceLinkBtn}
+                      >
+                        {activeCountryHeadlineObs.sourceOrg} ↗
+                      </a>
+                    </>
+                  ) : (
+                    <p className={styles.headlineEmpty}>
+                      No verified value reported yet for{" "}
+                      {activeIndicatorDef.shortLabel}.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Grouped Country Indicator Lists */}
+              {activeCountryObsList.length === 0 ? (
+                <div className={styles.emptyDrawer}>
+                  <Database size={28} />
+                  <p>
+                    Quantitative indicators are not yet available for{" "}
+                    {activeCountry.name}. View its regional datasets instead.
+                  </p>
+                </div>
+              ) : (
+                COUNTRY_INDICATOR_GROUPS.map((group) => {
+                  const items = group.keys
+                    .map((key) => activeCountryObsMap?.get(key))
+                    .filter(
+                      (obs): obs is IndicatorObservationRecord => Boolean(obs)
+                    );
+                  if (items.length === 0) return null;
+                  return (
+                    <section key={group.title} className={styles.indicatorGroup}>
+                      <h3 className={styles.indicatorGroupTitle}>
+                        {group.title}
+                      </h3>
+                      <div className={styles.indicatorList}>
+                        {items.map((obs) => {
+                          const isSelectedRow =
+                            obs.indicatorKey === selectedIndicator;
+                          return (
+                            <button
+                              key={obs.id}
+                              type="button"
+                              onClick={() =>
+                                setSelectedIndicator(obs.indicatorKey)
+                              }
+                              className={`${styles.indicatorRow} ${
+                                isSelectedRow ? styles.indicatorRowActive : ""
+                              }`}
+                            >
+                              <div className={styles.indicatorRowLeft}>
+                                <span className={styles.indicatorRowName}>
+                                  {INDICATOR_MAP[obs.indicatorKey]?.shortLabel ||
+                                    obs.label}
+                                </span>
+                                <span className={styles.indicatorRowMeta}>
+                                  {obs.year} ·{" "}
+                                  {obs.isEstimate ? "Estimate" : "Survey"} ·{" "}
+                                  {obs.sourceOrg}
+                                </span>
+                              </div>
+                              <span className={styles.indicatorRowVal}>
+                                {formatIndicatorValue(
+                                  obs.value,
+                                  obs.indicatorKey
+                                )}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })
+              )}
+
+              {/* Actions: CSV + Switch to Regional Sources */}
+              <div className={styles.countryDrawerActions}>
+                {activeCountryObsList.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadCountryIndicatorsCsv(
+                        activeCountry.name,
+                        activeCountryObsList
+                      )
+                    }
+                    className={styles.csvBtn}
+                  >
+                    <DownloadSimple size={14} />
+                    Download Country CSV
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const normalized = normalizeGeographicScope(
+                      activeCountry.region
+                    );
+                    if (normalized) focusRegion(normalized);
+                  }}
+                  className={styles.footerScopeBtn}
+                >
+                  Open {activeCountry.region} Reports →
+                </button>
+              </div>
+
+              {/* Mission Tie-In */}
+              <div className={styles.missionCard}>
+                <div className={styles.missionCardHead}>
+                  <BookOpen size={14} weight="fill" />
+                  <span>Reflect &amp; Act</span>
+                </div>
+                <p>
+                  Behind every statistic is a family made in God&apos;s image.
+                  Read{" "}
+                  <Link href="/salvation/be-generous">Be Generous</Link> or{" "}
+                  <Link href="/blog/scripture-under-bamboo-stalks">
+                    Scripture Under Bamboo Stalks
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </aside>
+        )}
 
         {/* Regional Slide-Over Drawer / Mobile Bottom Sheet */}
         {activeSummary && (
@@ -935,7 +1728,10 @@ export default function PovertyMap({ data }: PovertyMapProps) {
 
             {activeSummary.sources.length > 1 && (
               <div className={styles.drawerSearchWrap}>
-                <MagnifyingGlass size={15} className={styles.drawerSearchIcon} />
+                <MagnifyingGlass
+                  size={15}
+                  className={styles.drawerSearchIcon}
+                />
                 <input
                   type="search"
                   value={drawerSearch}

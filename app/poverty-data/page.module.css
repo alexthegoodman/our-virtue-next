@@ -163,3 +163,76 @@
     gap: 32px;
   }
 }
+
+.readingsSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.readingsHeading {
+  margin: 0 0 8px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1f1b16;
+  text-align: center;
+}
+
+.readingsSub,
+.readingsSub:nth-of-type(2n) {
+  margin: 0 auto 28px;
+  max-width: 600px;
+  text-align: center;
+  font-size: 14.5px;
+  color: #5e5548;
+  line-height: 1.55;
+}
+
+.readingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.readingCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #e4ddcd;
+  background: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.15s ease;
+}
+
+.readingCard:hover {
+  border-color: #afa469;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(44, 36, 25, 0.08);
+}
+
+.readingKind {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6e6424;
+}
+
+.readingCard h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f1b16;
+  line-height: 1.3;
+}
+
+.readingCard p,
+.readingCard p:nth-of-type(2n) {
+  margin: 0;
+  font-size: 13px;
+  color: #5e5548;
+  line-height: 1.5;
+}

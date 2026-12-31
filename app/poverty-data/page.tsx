@@ -1,92 +1,86 @@
-'use client';
+import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import PovertyDataPageClient from "./PovertyDataPageClient";
+import {
+  getInitialRepositoryList,
+  getPovertyMapPayload,
+} from "@/lib/povertyQueries";
+import { RELATED_VIRTUE_READINGS } from "@/lib/povertyIndicators";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import styles from "./page.module.css";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { useAuth } from '@/hooks/useAuth';
-import PovertyDataForm from '@/components/poverty-data/PovertyDataForm';
-import PovertyDataList from '@/components/poverty-data/PovertyDataList';
-import AuthModal from '@/components/auth/AuthModal';
-import styles from './page.module.css';
+export const dynamic = "force-dynamic";
 
-export default function PovertyDataPage() {
-  const { user } = useAuth();
-  const [showForm, setShowForm] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [refreshList, setRefreshList] = useState(0);
+export default async function PovertyDataPage() {
+  const [initialRepo, mapPayload] = await Promise.all([
+    getInitialRepositoryList(10),
+    getPovertyMapPayload(),
+  ]);
 
-  const handleSubmitClick = () => {
-    if (!user) {
-      setShowAuthModal(true);
-    } else {
-      setShowForm(true);
-    }
-  };
-
-  const handleFormSubmit = () => {
-    setShowForm(false);
-    setRefreshList(prev => prev + 1);
-  };
-
-  const handleAuthSuccess = (token: string, user: any) => {
-    setShowAuthModal(false);
-    setShowForm(true);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Poverty Data Repository",
+            item: `${SITE_URL}/poverty-data`,
+          },
+        ],
+      },
+      {
+        "@type": "DataCatalog",
+        name: "Our Virtue Poverty Data Repository",
+        description:
+          "Verified poverty, health, water, sanitation, food security, and enterprise datasets powering the Our Virtue interactive poverty map.",
+        url: `${SITE_URL}/poverty-data`,
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+      },
+    ],
   };
 
   return (
     <div className={styles.container}>
-      <div className={styles.hero}>
-        <h1 className={styles.heroTitle}>Poverty Data Repository</h1>
-        <p className={styles.heroDescription}>
-          A crowdsourced collection of poverty data sources that will power our interactive 
-          poverty map. Help us build a comprehensive view of poverty patterns worldwide by 
-          contributing verified data sources with proper attribution.
+      <JsonLd data={jsonLd} />
+
+      <PovertyDataPageClient
+        initialDataSources={initialRepo.dataSources}
+        initialPagination={initialRepo.pagination}
+        countryCount={mapPayload.countries.length}
+        observationCount={mapPayload.observations.length}
+      />
+
+      <section className={styles.readingsSection} aria-labelledby="repo-readings-heading">
+        <h2 id="repo-readings-heading" className={styles.readingsHeading}>
+          Reflections &amp; Essays on Serving the Poor
+        </h2>
+        <p className={styles.readingsSub}>
+          Pair empirical data with Our Virtue poems and essays on generosity,
+          endurance, and practical love.
         </p>
-        
-        <div className={styles.heroActions}>
-          <div className={styles.actionButtons}>
-            <Link href="/poverty-data/map" className={styles.mapButton}>
-              View Interactive Map
+        <div className={styles.readingsGrid}>
+          {RELATED_VIRTUE_READINGS.slice(0, 4).map((item) => (
+            <Link key={item.href} href={item.href} className={styles.readingCard}>
+              <span className={styles.readingKind}>{item.kind}</span>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
             </Link>
-            <button 
-              onClick={handleSubmitClick}
-              className={styles.submitButton}
-            >
-              Contribute Data Source
-            </button>
-          </div>
-          <div className={styles.heroStats}>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>Community-Driven</span>
-              <span className={styles.statLabel}>Crowdsourced approach ensures diverse data sources</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>Verified Sources</span>
-              <span className={styles.statLabel}>All submissions include proper attribution links</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>Interactive Map</span>
-              <span className={styles.statLabel}>Data will be integrated into a visual poverty map</span>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
-
-      {showForm && user && (
-        <PovertyDataForm 
-          onSubmit={handleFormSubmit}
-          onCancel={() => setShowForm(false)}
-        />
-      )}
-
-      <PovertyDataList key={refreshList} />
-
-      {showAuthModal && (
-        <AuthModal 
-          isOpen={showAuthModal}
-          onClose={() => setShowAuthModal(false)}
-          onLogin={handleAuthSuccess}
-        />
-      )}
+      </section>
     </div>
   );
 }

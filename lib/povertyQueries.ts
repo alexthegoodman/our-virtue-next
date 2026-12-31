@@ -1,0 +1,142 @@
+import { prisma } from "@/lib/db";
+import type { PovertyMapRecord } from "@/lib/povertyMapData";
+import type {
+  CountryProfileRecord,
+  IndicatorObservationRecord,
+} from "@/lib/povertyIndicators";
+
+export interface PovertyMapPayload {
+  sources: PovertyMapRecord[];
+  countries: CountryProfileRecord[];
+  observations: IndicatorObservationRecord[];
+}
+
+export async function getPovertyMapPayload(): Promise<PovertyMapPayload> {
+  try {
+    const [rawSources, rawCountries, rawObservations] = await Promise.all([
+      prisma.povertyDataSource.findMany({
+        where: { isActive: true },
+        include: {
+          submitter: {
+            select: {
+              id: true,
+              username: true,
+            },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.countryProfile.findMany({
+        orderBy: { name: "asc" },
+      }),
+      prisma.indicatorObservation.findMany({
+        orderBy: [{ indicatorKey: "asc" }, { value: "desc" }],
+      }),
+    ]);
+
+    const sources: PovertyMapRecord[] = rawSources.map((s) => ({
+      id: s.id,
+      title: s.title,
+      description: s.description,
+      sourceUrl: s.sourceUrl,
+      sourceOrg: s.sourceOrg,
+      dataTable: s.dataTable,
+      geographicScope: s.geographicScope,
+      timeRange: s.timeRange,
+      dataType: s.dataType,
+      isVerified: s.isVerified,
+      submissionNotes: s.submissionNotes,
+      createdAt: s.createdAt.toISOString(),
+      submitter: s.submitter
+        ? { username: s.submitter.username }
+        : null,
+    }));
+
+    const countries: CountryProfileRecord[] = rawCountries.map((c) => ({
+      id: c.id,
+      iso3: c.iso3,
+      slug: c.slug,
+      name: c.name,
+      continent: c.continent,
+      region: c.region,
+      isSubSaharan: c.isSubSaharan,
+      population: c.population,
+      gdpPerCapita: c.gdpPerCapita,
+      summary: c.summary,
+      dataUpdatedAt: c.dataUpdatedAt ? c.dataUpdatedAt.toISOString() : null,
+    }));
+
+    const observations: IndicatorObservationRecord[] = rawObservations.map(
+      (o) => ({
+        id: o.id,
+        countryIso3: o.countryIso3,
+        indicatorKey: o.indicatorKey,
+        label: o.label,
+        category: o.category,
+        value: o.value,
+        unit: o.unit,
+        year: o.year,
+        isEstimate: o.isEstimate,
+        sourceOrg: o.sourceOrg,
+        sourceUrl: o.sourceUrl,
+        sourceCode: o.sourceCode,
+        fetchedAt: o.fetchedAt.toISOString(),
+      })
+    );
+
+    return { sources, countries, observations };
+  } catch (error) {
+    console.error("Failed to load poverty map payload on server:", error);
+    return { sources: [], countries: [], observations: [] };
+  }
+}
+
+export async function getInitialRepositoryList(limit = 10) {
+  try {
+    const [rows, total] = await Promise.all([
+      prisma.povertyDataSource.findMany({
+        where: { isActive: true },
+        take: limit,
+        include: {
+          submitter: {
+            select: {
+              id: true,
+              username: true,
+            },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.povertyDataSource.count({ where: { isActive: true } }),
+    ]);
+
+    return {
+      dataSources: rows.map((s) => ({
+        id: s.id,
+        title: s.title,
+        description: s.description ?? undefined,
+        sourceUrl: s.sourceUrl,
+        sourceOrg: s.sourceOrg ?? undefined,
+        dataTable: s.dataTable as { columns: string[]; data: string[][] } | null,
+        geographicScope: s.geographicScope,
+        timeRange: s.timeRange ?? undefined,
+        dataType: s.dataType,
+        isVerified: s.isVerified,
+        createdAt: s.createdAt.toISOString(),
+        submitter: s.submitter,
+      })),
+      pagination: {
+        page: 1,
+        limit,
+        total,
+        pages: Math.ceil(total / limit),
+      },
+    };
+  } catch (error) {
+    console.error("Failed to load initial poverty repository list:", error);
+    return {
+      dataSources: [],
+      pagination: { page: 1, limit, total: 0, pages: 0 },
+    };
+  }
+}

@@ -11,13 +11,18 @@ interface PovertyDataFormProps {
 }
 
 const DATA_TYPES = [
-  { value: "poverty_rate", label: "Poverty Rate" },
-  { value: "income_distribution", label: "Income Distribution" },
+  { value: "poverty_rate", label: "Poverty Rate & Benchmarks" },
+  { value: "income_distribution", label: "Income Distribution & Inequality" },
+  { value: "food_insecurity", label: "Food Insecurity & Nutrition" },
+  { value: "agricultural_profile", label: "Agriculture & Rural Livelihoods" },
+  { value: "mortality_statistics", label: "Mortality & Disease Burden" },
+  { value: "healthcare", label: "Healthcare & WASH Access" },
+  { value: "sme_finance_analysis", label: "SME & Enterprise Finance" },
+  { value: "informal_economy_analysis", label: "Informal Economy" },
+  { value: "digital_investment_analysis", label: "Digital Economy & Access" },
   { value: "housing_cost", label: "Housing Cost" },
-  { value: "food_insecurity", label: "Food Insecurity" },
   { value: "employment", label: "Employment Data" },
-  { value: "education", label: "Education Access" },
-  { value: "healthcare", label: "Healthcare Access" },
+  { value: "education", label: "Education & Literacy" },
   { value: "other", label: "Other" },
 ];
 

@@ -923,3 +923,234 @@
     height: 70%;
   }
 }
+
+/* Country-Level View Enhancements */
+.toolbarRightCluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicatorSelectWide {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #dfd8c7;
+  background: #ffffff;
+  color: #241f18;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 240px;
+  max-width: 360px;
+  cursor: pointer;
+}
+
+.indicatorSelectWide:focus {
+  outline: none;
+  border-color: #8f8431;
+  box-shadow: 0 0 0 3px rgba(143, 132, 49, 0.16);
+}
+
+.coverageNote {
+  font-size: 12px;
+  color: #776e5f;
+  font-weight: 500;
+}
+
+.tooltipValue {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fffdf7;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.headlineCard {
+  background: linear-gradient(135deg, #f8f5e8 0%, #f1ecda 100%);
+  border: 1px solid #e0d8bc;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.headlineLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b6127;
+}
+
+.headlineValueRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.headlineValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1f1b16;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.surveyBadge,
+.estimateBadge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.surveyBadge {
+  background: #e2f2eb;
+  color: #1c5a46;
+}
+
+.estimateBadge {
+  background: #fef0d3;
+  color: #82510d;
+}
+
+.headlineComparison {
+  margin: 0;
+  font-size: 12px;
+  color: #544c3e;
+}
+
+.headlineEmpty {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b6254;
+}
+
+.indicatorGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.indicatorGroupTitle {
+  margin: 2px 0 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b6254;
+}
+
+.indicatorList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.indicatorRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid #e6e0d2;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.indicatorRow:hover {
+  border-color: #c5ba9f;
+  background: #faf8f2;
+}
+
+.indicatorRowActive {
+  border-color: #7c7224;
+  background: #f6f3e3;
+}
+
+.indicatorRowLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.indicatorRowName {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f1b16;
+}
+
+.indicatorRowMeta {
+  font-size: 11px;
+  color: #7c7365;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indicatorRowVal {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f1b16;
+  white-space: nowrap;
+}
+
+.countryDrawerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.missionCard {
+  background: #f7f4ec;
+  border: 1px solid #e4dcc6;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.missionCardHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6e6424;
+  margin-bottom: 4px;
+}
+
+.missionCard p {
+  margin: 0;
+  font-size: 12px;
+  color: #544c3e;
+  line-height: 1.5;
+}
+
+.missionCard a {
+  color: #6e6424;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .indicatorSelectWide {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}

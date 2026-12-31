@@ -5,7 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 import DataTableViewer from './DataTableViewer';
 import styles from './PovertyDataList.module.css';
 
-interface PovertyDataSource {
+export interface PovertyDataSourceItem {
   id: string;
   title: string;
   description?: string;
@@ -27,13 +27,29 @@ interface PovertyDataSource {
 }
 
 interface PovertyDataListProps {
-  onEdit?: (source: PovertyDataSource) => void;
+  onEdit?: (source: PovertyDataSourceItem) => void;
+  initialDataSources?: PovertyDataSourceItem[];
+  initialPagination?: {
+    page: number;
+    limit: number;
+    total: number;
+    pages: number;
+  };
 }
 
-export default function PovertyDataList({ onEdit }: PovertyDataListProps) {
+export default function PovertyDataList({
+  onEdit,
+  initialDataSources,
+  initialPagination,
+}: PovertyDataListProps) {
   const { user } = useAuth();
-  const [dataSources, setDataSources] = useState<PovertyDataSource[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [dataSources, setDataSources] = useState<PovertyDataSourceItem[]>(
+    initialDataSources ?? []
+  );
+  const [loading, setLoading] = useState(!initialDataSources);
+  const [hasHydratedInitial, setHasHydratedInitial] = useState(
+    Boolean(initialDataSources)
+  );
   const [error, setError] = useState('');
   const [filters, setFilters] = useState({
     search: '',
@@ -41,12 +57,14 @@ export default function PovertyDataList({ onEdit }: PovertyDataListProps) {
     geographicScope: '',
     verified: '',
   });
-  const [pagination, setPagination] = useState({
-    page: 1,
-    limit: 10,
-    total: 0,
-    pages: 0,
-  });
+  const [pagination, setPagination] = useState(
+    initialPagination ?? {
+      page: 1,
+      limit: 10,
+      total: 0,
+      pages: 0,
+    }
+  );
 
   const fetchDataSources = async () => {
     try {
@@ -77,6 +95,10 @@ export default function PovertyDataList({ onEdit }: PovertyDataListProps) {
   };
 
   useEffect(() => {
+    if (hasHydratedInitial) {
+      setHasHydratedInitial(false);
+      return;
+    }
     fetchDataSources();
   }, [pagination.page, filters]);
 
@@ -147,13 +169,18 @@ export default function PovertyDataList({ onEdit }: PovertyDataListProps) {
             className={styles.filterSelect}
           >
             <option value="">All Data Types</option>
-            <option value="poverty_rate">Poverty Rate</option>
-            <option value="income_distribution">Income Distribution</option>
+            <option value="poverty_rate">Poverty Rate &amp; Benchmarks</option>
+            <option value="income_distribution">Income Distribution &amp; Inequality</option>
+            <option value="food_insecurity">Food Insecurity &amp; Nutrition</option>
+            <option value="agricultural_profile">Agriculture &amp; Rural</option>
+            <option value="mortality">Health &amp; Mortality</option>
+            <option value="healthcare">Healthcare Access</option>
+            <option value="sme">SME &amp; Enterprise</option>
+            <option value="informal_economy">Informal Economy</option>
+            <option value="digital_investment">Digital Economy</option>
             <option value="housing_cost">Housing Cost</option>
-            <option value="food_insecurity">Food Insecurity</option>
             <option value="employment">Employment</option>
             <option value="education">Education</option>
-            <option value="healthcare">Healthcare</option>
             <option value="other">Other</option>
           </select>
 
