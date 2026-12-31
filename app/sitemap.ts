@@ -2,6 +2,16 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blogPosts";
 import { sermons } from "@/content/sermons";
 import {
+  passesCountryIndexGate,
+  passesDatasetIndexGate,
+  REGION_PAGES,
+  TOPIC_PAGES,
+} from "@/lib/povertyPseo";
+import {
+  getAllDatasetsWithSlugs,
+  getPovertyMapPayload,
+} from "@/lib/povertyQueries";
+import {
   SUPPORTED_LOCALES,
   getAbsoluteUrl,
   getAllPoemEntries,
@@ -9,7 +19,9 @@ import {
   getPoemLanguageMap,
 } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: getAbsoluteUrl("/"),
@@ -44,12 +56,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: getAbsoluteUrl("/poverty-data"),
       changeFrequency: "weekly",
-      priority: 0.7,
+      priority: 0.8,
     },
     {
       url: getAbsoluteUrl("/poverty-data/map"),
       changeFrequency: "weekly",
-      priority: 0.6,
+      priority: 0.8,
     },
     {
       url: getAbsoluteUrl("/churches"),
@@ -87,5 +99,64 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  return [...staticRoutes, ...blogRoutes, ...sermonRoutes, ...poemRoutes];
+  // Programmatic SEO routes for the Poverty Map & Data Repository
+  const regionRoutes: MetadataRoute.Sitemap = REGION_PAGES.map((r) => ({
+    url: getAbsoluteUrl(`/poverty-data/regions/${r.slug}`),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const topicRoutes: MetadataRoute.Sitemap = TOPIC_PAGES.map((t) => ({
+    url: getAbsoluteUrl(`/poverty-data/topics/${t.slug}`),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  let countryRoutes: MetadataRoute.Sitemap = [];
+  let datasetRoutes: MetadataRoute.Sitemap = [];
+
+  try {
+    const [payload, datasets] = await Promise.all([
+      getPovertyMapPayload(),
+      getAllDatasetsWithSlugs(),
+    ]);
+
+    const obsByIso = new Map<string, typeof payload.observations>();
+    for (const o of payload.observations) {
+      const list = obsByIso.get(o.countryIso3) ?? [];
+      list.push(o);
+      obsByIso.set(o.countryIso3, list);
+    }
+
+    countryRoutes = payload.countries
+      .filter((c) => passesCountryIndexGate(obsByIso.get(c.iso3) ?? []))
+      .map((c) => ({
+        url: getAbsoluteUrl(`/poverty-data/countries/${c.slug}`),
+        lastModified: c.dataUpdatedAt ? new Date(c.dataUpdatedAt) : undefined,
+        changeFrequency: "monthly" as const,
+        priority: 0.75,
+      }));
+
+    datasetRoutes = datasets
+      .filter((d) => passesDatasetIndexGate(d))
+      .map((d) => ({
+        url: getAbsoluteUrl(`/poverty-data/datasets/${d.slug}`),
+        lastModified: new Date(d.updatedAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      }));
+  } catch (err) {
+    console.warn("Skipping dynamic poverty sitemap routes:", err);
+  }
+
+  return [
+    ...staticRoutes,
+    ...regionRoutes,
+    ...topicRoutes,
+    ...countryRoutes,
+    ...datasetRoutes,
+    ...blogRoutes,
+    ...sermonRoutes,
+    ...poemRoutes,
+  ];
 }

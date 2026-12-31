@@ -6,7 +6,13 @@ import {
   getPovertyMapPayload,
 } from "@/lib/povertyQueries";
 import { RELATED_VIRTUE_READINGS } from "@/lib/povertyIndicators";
+import {
+  passesCountryIndexGate,
+  REGION_PAGES,
+  TOPIC_PAGES,
+} from "@/lib/povertyPseo";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import pseoStyles from "@/components/poverty-data/PovertyPseo.module.css";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +22,16 @@ export default async function PovertyDataPage() {
     getInitialRepositoryList(10),
     getPovertyMapPayload(),
   ]);
+
+  const obsByIso = new Map<string, typeof mapPayload.observations>();
+  for (const o of mapPayload.observations) {
+    const list = obsByIso.get(o.countryIso3) ?? [];
+    list.push(o);
+    obsByIso.set(o.countryIso3, list);
+  }
+  const indexableCountries = mapPayload.countries.filter((c) =>
+    passesCountryIndexGate(obsByIso.get(c.iso3) ?? [])
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -62,6 +78,72 @@ export default async function PovertyDataPage() {
         countryCount={mapPayload.countries.length}
         observationCount={mapPayload.observations.length}
       />
+
+      {/* Hub-and-Spoke Directory Links (Zero Orphan Pages) */}
+      <div className={pseoStyles.page} style={{ paddingTop: 24, paddingBottom: 12 }}>
+        <section className={pseoStyles.section}>
+          <h2 className={pseoStyles.sectionTitle}>Browse by Region</h2>
+          <p className={pseoStyles.sectionSubtitle}>
+            Open regional briefs combining World Bank country averages with
+            verified research reports and CSV downloads.
+          </p>
+          <div className={pseoStyles.pillRow}>
+            {REGION_PAGES.map((region) => (
+              <Link
+                key={region.slug}
+                href={`/poverty-data/regions/${region.slug}`}
+                className={pseoStyles.pillLink}
+              >
+                {region.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className={pseoStyles.section}>
+          <h2 className={pseoStyles.sectionTitle}>Browse by Topic &amp; Ranking</h2>
+          <p className={pseoStyles.sectionSubtitle}>
+            Compare African countries side by side on extreme poverty, child and
+            maternal mortality, clean water, food insecurity, literacy, energy,
+            and economic opportunity.
+          </p>
+          <div className={pseoStyles.pillRow}>
+            {TOPIC_PAGES.map((topic) => (
+              <Link
+                key={topic.slug}
+                href={`/poverty-data/topics/${topic.slug}`}
+                className={pseoStyles.pillLink}
+              >
+                {topic.shortTitle}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {indexableCountries.length > 0 && (
+          <section className={pseoStyles.section}>
+            <h2 className={pseoStyles.sectionTitle}>
+              Country Profiles ({indexableCountries.length})
+            </h2>
+            <p className={pseoStyles.sectionSubtitle}>
+              Each country page compiles verified indicators, regional peer
+              comparisons, survey vs. estimate badges, copyable citations, and
+              one-click CSV exports.
+            </p>
+            <div className={pseoStyles.pillRow}>
+              {indexableCountries.map((country) => (
+                <Link
+                  key={country.iso3}
+                  href={`/poverty-data/countries/${country.slug}`}
+                  className={pseoStyles.pillLink}
+                >
+                  {country.name}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
 
       <section className={styles.readingsSection} aria-labelledby="repo-readings-heading">
         <h2 id="repo-readings-heading" className={styles.readingsHeading}>

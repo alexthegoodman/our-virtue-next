@@ -10,7 +10,9 @@ import {
   formatIndicatorValue,
   RELATED_VIRTUE_READINGS,
 } from "@/lib/povertyIndicators";
+import { getRegionSlug, TOPIC_PAGES } from "@/lib/povertyPseo";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import pseoStyles from "@/components/poverty-data/PovertyPseo.module.css";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -208,7 +210,7 @@ export default async function PovertyMapPage() {
                   <tr key={row.region}>
                     <td>
                       <Link
-                        href={`/poverty-data/map?view=regions&region=${encodeURIComponent(row.region)}`}
+                        href={`/poverty-data/regions/${getRegionSlug(row.region)}`}
                         className={styles.regionTableLink}
                       >
                         {row.region}
@@ -250,6 +252,20 @@ export default async function PovertyMapPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div style={{ marginTop: 20 }}>
+            <div className={pseoStyles.pillRow}>
+              {TOPIC_PAGES.map((topic) => (
+                <Link
+                  key={topic.slug}
+                  href={`/poverty-data/topics/${topic.slug}`}
+                  className={pseoStyles.pillLink}
+                >
+                  {topic.shortTitle} →
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}

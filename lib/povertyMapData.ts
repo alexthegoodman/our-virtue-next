@@ -25,6 +25,7 @@ export interface PovertyDataTable {
 
 export interface PovertyMapRecord {
   id: string;
+  slug?: string | null;
   title: string;
   description: string | null;
   sourceUrl: string;

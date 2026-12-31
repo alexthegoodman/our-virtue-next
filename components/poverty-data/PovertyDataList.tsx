@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import DataTableViewer from './DataTableViewer';
 import styles from './PovertyDataList.module.css';
 
 export interface PovertyDataSourceItem {
   id: string;
+  slug?: string;
   title: string;
   description?: string;
   sourceUrl: string;
@@ -217,7 +219,16 @@ export default function PovertyDataList({
               <div key={source.id} className={styles.dataSourceCard}>
                 <div className={styles.cardHeader}>
                   <h3 className={styles.cardTitle}>
-                    {source.title}
+                    {source.slug ? (
+                      <Link
+                        href={`/poverty-data/datasets/${source.slug}`}
+                        style={{ color: 'inherit', textDecoration: 'none' }}
+                      >
+                        {source.title}
+                      </Link>
+                    ) : (
+                      source.title
+                    )}
                     {source.isVerified && (
                       <span className={styles.verifiedBadge}>✓ Verified</span>
                     )}

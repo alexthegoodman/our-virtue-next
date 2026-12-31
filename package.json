@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build:search": "tsx scripts/build-search-index.ts",
-    "build": "npm run build:search && prisma migrate deploy && next build",
+    "seed:poverty-data": "tsx scripts/data/seed-poverty-from-snapshot.ts",
+    "refresh:poverty-data": "tsx scripts/data/ingest-africa-countries.ts && tsx scripts/data/ingest-worldbank-wdi.ts && tsx scripts/data/ingest-worldbank-pip.ts && tsx scripts/data/export-poverty-snapshot.ts",
+    "build": "npm run build:search && prisma migrate deploy && npm run seed:poverty-data && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate"

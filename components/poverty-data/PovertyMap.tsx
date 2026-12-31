@@ -70,6 +70,7 @@ import {
   IndicatorObservationRecord,
   NO_DATA_COLOR,
 } from "@/lib/povertyIndicators";
+import { getRegionSlug } from "@/lib/povertyPseo";
 import styles from "./PovertyMap.module.css";
 
 type MapViewMode = "countries" | "regions";
@@ -1584,8 +1585,14 @@ export default function PovertyMap({
                 })
               )}
 
-              {/* Actions: CSV + Switch to Regional Sources */}
+              {/* Actions: Profile + CSV + Switch to Regional Sources */}
               <div className={styles.countryDrawerActions}>
+                <Link
+                  href={`/poverty-data/countries/${activeCountry.slug}`}
+                  className={styles.footerScopeBtn}
+                >
+                  Full {activeCountry.name} Profile →
+                </Link>
                 {activeCountryObsList.length > 0 && (
                   <button
                     type="button"
@@ -1598,7 +1605,7 @@ export default function PovertyMap({
                     className={styles.csvBtn}
                   >
                     <DownloadSimple size={14} />
-                    Download Country CSV
+                    CSV
                   </button>
                 )}
                 <button
@@ -1611,7 +1618,7 @@ export default function PovertyMap({
                   }}
                   className={styles.footerScopeBtn}
                 >
-                  Open {activeCountry.region} Reports →
+                  {activeCountry.region} Reports
                 </button>
               </div>
 
@@ -1724,6 +1731,14 @@ export default function PovertyMap({
                   <span className={styles.drawerStatLbl}>Peak Priority</span>
                 </div>
               </div>
+              <div style={{ marginTop: 10 }}>
+                <Link
+                  href={`/poverty-data/regions/${getRegionSlug(activeSummary.name)}`}
+                  className={styles.footerScopeBtn}
+                >
+                  Open Full {activeSummary.name} Brief →
+                </Link>
+              </div>
             </div>
 
             {activeSummary.sources.length > 1 && (
@@ -1788,7 +1803,18 @@ export default function PovertyMap({
                         )}
                       </div>
 
-                      <h3 className={styles.sourceTitle}>{source.title}</h3>
+                      <h3 className={styles.sourceTitle}>
+                        {source.slug ? (
+                          <Link
+                            href={`/poverty-data/datasets/${source.slug}`}
+                            style={{ color: "inherit", textDecoration: "none" }}
+                          >
+                            {source.title}
+                          </Link>
+                        ) : (
+                          source.title
+                        )}
+                      </h3>
 
                       <div className={styles.sourceSubMeta}>
                         {source.sourceOrg && <span>{source.sourceOrg}</span>}
