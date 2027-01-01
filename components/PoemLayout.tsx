@@ -20,24 +20,17 @@ import {
   getPoemStats,
   getSermonsForPoem,
 } from "@/lib/poemNavigation";
+import {
+  LOCALE_LABELS,
+  getLocalizedChapterTitle,
+  getLocalizedPoemTitle,
+  getPoemUiStrings,
+} from "@/lib/poemI18n";
 import styles from "./PoemLayout.module.css";
 
 interface PoemLayoutProps {
   children: ReactNode;
 }
-
-const LOCALE_LABELS: Record<string, string> = {
-  en: "English",
-  ar: "العربية",
-  bn: "বাংলা",
-  es: "Español",
-  fr: "Français",
-  hi: "हिन्दी",
-  id: "Bahasa Indonesia",
-  ko: "한국어",
-  ur: "اردو",
-  zh: "中文",
-};
 
 export default function PoemLayout({ children }: PoemLayoutProps) {
   const pathname = usePathname() || "";
@@ -50,11 +43,24 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
     segments[0] !== "en";
   const locale = hasLocalePrefix ? segments[0] : "en";
   const isEnglish = locale === "en";
+  const ui = getPoemUiStrings(locale);
 
   const poemSegments = hasLocalePrefix ? segments.slice(1) : segments;
   const poemPath =
     poemSegments.length >= 2 ? `/${poemSegments[0]}/${poemSegments[1]}` : "";
   const nav = poemPath ? getPoemNavigation(poemPath) : null;
+  const localizedCurrentTitle = nav
+    ? getLocalizedPoemTitle(poemPath, locale, nav.current.title)
+    : "";
+  const localizedChapterTitle = nav
+    ? getLocalizedChapterTitle(nav.chapter.key, locale, nav.chapter.title)
+    : "";
+  const localizedPrevTitle = nav?.prev
+    ? getLocalizedPoemTitle(nav.prev.path, locale, nav.prev.title)
+    : "";
+  const localizedNextTitle = nav?.next
+    ? getLocalizedPoemTitle(nav.next.path, locale, nav.next.title)
+    : "";
   const stats = poemPath ? getPoemStats(poemPath) : undefined;
   const companion = poemPath && isEnglish ? getPoemCompanion(poemPath) : undefined;
   const verseRefs = poemPath && isEnglish ? getAllVerseRefsForPoem(poemPath) : [];
@@ -73,8 +79,8 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
   const creativeWork: Record<string, unknown> = nav
     ? {
         "@type": "CreativeWork",
-        headline: nav.current.title,
-        name: nav.current.title,
+        headline: localizedCurrentTitle,
+        name: localizedCurrentTitle,
         url: pageUrl,
         genre: "Poetry",
         inLanguage: locale,
@@ -135,13 +141,13 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
                   {
                     "@type": "ListItem",
                     position: 2,
-                    name: nav.chapter.title,
+                    name: localizedChapterTitle,
                     item: chapterHubUrl,
                   },
                   {
                     "@type": "ListItem",
                     position: 3,
-                    name: nav.current.title,
+                    name: localizedCurrentTitle,
                     item: pageUrl,
                   },
                 ],
@@ -297,7 +303,7 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
         {nav && (
           <nav
             className={styles.seqNav}
-            aria-label={isEnglish ? "Poem navigation" : "Navigation"}
+            aria-label={ui.navigationLabel}
           >
             {nav.prev ? (
               <Link
@@ -306,8 +312,8 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
               >
                 <ArrowLeft size={16} aria-hidden="true" />
                 <span>
-                  {isEnglish && <small>Previous Poem</small>}
-                  <strong>{nav.prev.title}</strong>
+                  <small>{ui.previousPoem}</small>
+                  <strong>{localizedPrevTitle}</strong>
                 </span>
               </Link>
             ) : (
@@ -320,8 +326,8 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
                 className={`${styles.seqLink} ${styles.seqNext}`}
               >
                 <span>
-                  {isEnglish && <small>Next Poem</small>}
-                  <strong>{nav.next.title}</strong>
+                  <small>{ui.nextPoem}</small>
+                  <strong>{localizedNextTitle}</strong>
                 </span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -332,11 +338,9 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
         {nav && (
           <nav
             className={styles.langSwitcher}
-            aria-label="Language editions"
+            aria-label={ui.languageEditionsLabel}
           >
-            {isEnglish && (
-              <span className={styles.langLabel}>Read this poem in:</span>
-            )}
+            <span className={styles.langLabel}>{ui.readIn}</span>
             <div className={styles.langList}>
               {SUPPORTED_LOCALES.map((loc) => {
                 const href = getLocalizedPath(poemPath, loc);
@@ -361,23 +365,21 @@ export default function PoemLayout({ children }: PoemLayoutProps) {
       </div>
 
       <div className={styles.discussionSidebar}>
-        <Suspense fallback={<div>Loading discussions...</div>}>
+        <Suspense fallback={<div>{ui.discussionLoading}</div>}>
           <DiscussionPanel stanzaPath={stanzaPath} />
         </Suspense>
 
         <section className={styles.alert}>
-          <h2>Are you called to be a Dove?</h2>
-          <p>We cannot be lukewarm and argumentative like the others. Adopt Our Virtue and become like Doves.</p>
-          <p>The others only concern themselves with dogma and tradition. They care more about Jesus supernatural qualities than they do
-            about love, peace, and forgiveness. They concern themselves with Jesus resurrection, but ignore the precepts of God.
-          </p>
-          <p>Rather, if you hunger for righteousness, yet hate obligation, rituals, and false unity, then Our Virtue could be a home for you.</p>
+          <h2>{ui.doveHeading}</h2>
+          <p>{ui.doveParagraphs[0]}</p>
+          <p>{ui.doveParagraphs[1]}</p>
+          <p>{ui.doveParagraphs[2]}</p>
         </section>
 
         <div className={styles.sidebarLinks}>
-          <Link href="/poverty-data/">Poverty Data</Link>
-          <Link href="/free-book/">Free Book</Link>
-          <Link href="/summary/">All Chapters</Link>
+          <Link href="/poverty-data/">{ui.povertyData}</Link>
+          <Link href="/free-book/">{ui.freeBook}</Link>
+          <Link href="/summary/">{ui.allChapters}</Link>
         </div>
       </div>
     </div>

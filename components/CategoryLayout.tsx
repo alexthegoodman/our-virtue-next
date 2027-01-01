@@ -1,6 +1,10 @@
 "use client";
 
 import { poemList } from "@/content/poems";
+import {
+  getLocalizedChapterTitle,
+  getLocalizedPoemTitle,
+} from "@/lib/poemI18n";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
@@ -98,7 +102,11 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
                             textDecoration: "none",
                           }}
                         >
-                          {chapter.title}
+                          {getLocalizedChapterTitle(
+                            chapter.key,
+                            currentLanguage,
+                            chapter.title
+                          )}
                         </NextLink>
                       </li>
                     );
@@ -130,7 +138,11 @@ export default function CategoryLayout({ children }: { children: ReactNode }) {
                             textDecoration: "none",
                           }}
                         >
-                          {poem.title}
+                          {getLocalizedPoemTitle(
+                            poem.path,
+                            currentLanguage,
+                            poem.title
+                          )}
                         </NextLink>
                       </li>
                     );

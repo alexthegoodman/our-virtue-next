@@ -45,7 +45,7 @@ async function translateText(text, targetLanguage, languageName) {
       messages: [
         {
           role: "system",
-          content: `You are a skilled translator specializing in religious and spiritual poetry. Translate the following poem from English to ${languageName}. Maintain the spiritual meaning, poetic structure, and emotional depth. Keep HTML tags and markdown formatting exactly as they appear. Preserve line breaks and spacing. Do not translate the "Supporting Verses" section title or Bible verse references.`,
+          content: `You are a skilled translator specializing in religious and spiritual poetry. Translate the following poem from English to ${languageName}, including the "Supporting Verses" section title and the quoted verse text. Maintain the spiritual meaning, poetic structure, and emotional depth. Keep HTML tags and markdown formatting exactly as they appear. Preserve line breaks and spacing.`,
         },
         {
           role: "user",
