@@ -36,7 +36,7 @@ const LANGUAGES = {
   // th: "Thai",
 };
 
-const POEMS_DIR = path.join(__dirname, "..", "app", "(poems)");
+const POEMS_DIR = path.join(__dirname, "..", "app", "(site)", "(poems)");
 
 async function translateText(text, targetLanguage, languageName) {
   try {

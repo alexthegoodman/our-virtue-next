@@ -76,7 +76,7 @@ export default function PrimaryLayout({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className={styles.header} dir="ltr">
         <div className={styles.left}>
           <Link href="/" className={styles.brand}>
             <img src="/logo.png" alt="Our Virtue Logo" width={40} height={40} />

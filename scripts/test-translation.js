@@ -10,7 +10,7 @@ async function testTranslation() {
   }
 
   // Test with one poem to Hindi
-  const testPoemPath = path.join(__dirname, '..', 'app', '(poems)', 'salvation', 'love-one-another', 'page.mdx');
+  const testPoemPath = path.join(__dirname, '..', 'app', '(site)', '(poems)', 'salvation', 'love-one-another', 'page.mdx');
   
   console.log('Testing translation of "Love One Another" to Hindi...');
   const success = await translatePoem(testPoemPath, 'hi', 'Hindi');

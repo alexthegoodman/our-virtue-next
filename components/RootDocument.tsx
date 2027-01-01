@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
-import { ClientProviders } from "./providers";
+import "@/app/globals.css";
+import { ClientProviders } from "@/app/providers";
 import PrimaryLayout from "@/components/PrimaryLayout";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -15,7 +15,7 @@ import MetaPixel from "@/components/MetaPixel";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} — An Introduction to God`,
@@ -97,13 +97,17 @@ const siteJsonLd = {
   ],
 };
 
-export default function RootLayout({
+export default function RootDocument({
   children,
+  lang,
+  dir,
 }: Readonly<{
   children: React.ReactNode;
+  lang: string;
+  dir?: "ltr" | "rtl";
 }>) {
   return (
-    <html lang="en">
+    <html lang={lang} {...(dir ? { dir } : {})}>
       <body className={inter.className}>
         <JsonLd data={siteJsonLd} />
         <ClientProviders>

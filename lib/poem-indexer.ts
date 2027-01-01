@@ -10,7 +10,7 @@ import { generateEmbeddingsBatch, generateEmbedding } from "./embeddings";
 import { poemList } from "../content/poems";
 
 const LANGUAGE_MAP = {
-  "(poems)": "en",
+  "(site)/(poems)": "en",
   "(poems-ar)": "ar",
   "(poems-bn)": "bn",
   "(poems-es)": "es",

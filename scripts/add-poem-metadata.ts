@@ -4,7 +4,7 @@ import path from "node:path";
 const APP_DIR = path.join(process.cwd(), "app");
 
 const LOCALE_DIRS: { locale: string; dir: string }[] = [
-  { locale: "en", dir: path.join(APP_DIR, "(poems)") },
+  { locale: "en", dir: path.join(APP_DIR, "(site)", "(poems)") },
   { locale: "ar", dir: path.join(APP_DIR, "(poems-ar)", "ar") },
   { locale: "bn", dir: path.join(APP_DIR, "(poems-bn)", "bn") },
   { locale: "es", dir: path.join(APP_DIR, "(poems-es)", "es") },

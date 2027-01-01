@@ -13,7 +13,7 @@ export interface PoemSearchEntry {
 }
 
 const ROUTE_GROUPS: Array<{ dir: string; lang: string }> = [
-  { dir: "(poems)", lang: "en" },
+  { dir: path.join("(site)", "(poems)"), lang: "en" },
   { dir: "(poems-ar)", lang: "ar" },
   { dir: "(poems-bn)", lang: "bn" },
   { dir: "(poems-es)", lang: "es" },

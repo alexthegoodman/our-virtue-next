@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const POEMS_DIR = path.join(process.cwd(), 'app', '(poems)');
+const POEMS_DIR = path.join(process.cwd(), 'app', '(site)', '(poems)');
 const OUTPUT_FILE = path.join(process.cwd(), 'content', 'stanzas.json');
 
 interface Stanza {
